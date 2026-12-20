@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>中文插件市场 - Antigravity</title>
+<title>MaomaoLaw · 中文法律插件市场</title>
 <style>
   :root {
     --bg-primary: var(--color-background-primary, #ffffff);
@@ -952,6 +952,32 @@
 #finder [hidden],#finder[hidden],.focusFind #finder~*,#panel-skills>.banner.banner-success{display:none!important}
 .pairFilters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 </style>
+<style>
+.ml-bar,.ml-dialog{font:13px/1.55 "Microsoft YaHei UI",system-ui,sans-serif}
+.ml-bar{margin:0 auto 14px;max-width:1180px;color:#f5f8fa;background:#122c48;padding:12px 16px;border-radius:12px;border-left:4px solid #d5ae65;flex:none;width:100%;box-sizing:border-box}
+.ml-bar>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ml-bar b{font-size:14px;color:#f4d293;margin-right:auto}
+.ml-bar label{display:flex;align-items:center;gap:6px;cursor:pointer;color:white;margin:0}
+.ml-bar input{accent-color:#daae61;width:16px;height:16px}
+.ml-bar small{display:block;font-size:12px;color:#d1dce9;overflow-wrap:anywhere}
+.ml-bar button,.ml-dialog button{border-radius:7px;padding:5px 10px;border:1px solid #617892;color:inherit;background:transparent;cursor:pointer;font:inherit}
+.ml-bar button:hover{background:#2a4869}
+.ml-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:9px 0}
+.ml-links button{text-align:left}
+.ml-links span{display:block;color:#f1cf95;font-size:11px}
+.ml-dialog{max-width:min(490px,92vw);max-height:85vh;color:#142c43;background:#fff;border:1px solid #cad4de;border-radius:16px;margin:auto;padding:20px;box-sizing:border-box;box-shadow:0 22px 68px #071d3933}
+.ml-dialog::backdrop{background:#081c35a6}
+.ml-dialog h3{font-size:17px;margin:0 0 10px}
+.ml-dialog strong{color:#99430c;display:block;margin:10px 0}
+.ml-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:38vh;overflow:auto;padding:12px;background:#eef3f7;color:#102c46;border-radius:9px;font:inherit}
+.ml-dialog>div{display:flex;justify-content:flex-end;gap:12px;margin-top:12px}
+.ml-dialog button.ml-ok{background:#173858;color:white}
+.ml-dialog button[hidden]{display:none}
+.brand-logo,.brand-icon{background:#122c48!important;color:#efce91!important;border-radius:10px!important}
+.brand-title{letter-spacing:-.25px;white-space:normal!important;line-height:1.3!important}
+.brand-logo svg,.brand-icon svg{width:100%;height:100%}
+@media(max-width:500px){.ml-bar{padding:10px 12px}.ml-links{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-links button{font-size:12px;padding:5px}.brand-title{font-size:14px!important}}
+</style>
 </head>
 <body>
 <div class="app-shell">
@@ -959,14 +985,14 @@
     <div class="topbar-main">
       <div class="brand-row">
         <div class="brand">
-          <div class="brand-icon">中</div>
+          <div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#122c48"/><g fill="none" stroke="#f3ce87" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 23V11l12 7a24 24 0 0 1 14 0l12-7v12"/><path d="M12 30l20-7 20 7-20 7zM12 38l20 7 20-7M12 46l20 7 20-7"/></g></svg></div>
           <div>
-            <h1 class="brand-title">中文插件与技能市场</h1>
-            <p class="brand-sub">增强版 · 法律与办公 · 腾讯 SkillHub · SkillsMP/Skills.sh · 魔搭广场 · GitHub/Cline 国际市场 · 安装前安全体检</p>
+            <h1 class="brand-title">MaomaoLaw · 中文法律插件市场</h1>
+            <p class="brand-sub">浏览法律资源入口，检索并评估第三方技能与 MCP 服务。</p>
           </div>
         </div>
         <div class="status-bar" id="runtimeBar">
-          <span class="env-pill"><span class="env-dot ok"></span>云端直连可用</span>
+          <span class="env-pill"><span class="env-dot ok"></span>云端连接待核实</span>
           <button class="btn btn-sm" id="btnRefreshAll" title="重新扫描本地插件、个人技能与运行环境">↻ 刷新状态</button>
         </div>
       </div>
@@ -983,6 +1009,7 @@
   </header>
 
   <main class="content">
+<section class="ml-bar"><div><b>法律资源导航</b><label><input type="checkbox" checked id="mlStrict">保密模式</label></div><div class="ml-links"><button type="button" data-ml-site="https://flk.npc.gov.cn/"><span>官方 · 法规</span>国家法律法规数据库 ↗</button><button type="button" data-ml-site="https://rmfyalk.court.gov.cn/"><span>官方 · 案例</span>人民法院案例库 ↗</button><button type="button" data-ml-site="https://wenshu.court.gov.cn/"><span>官方 · 裁判文书</span>中国裁判文书网 ↗</button><button type="button" data-ml-site="https://www.gsxt.gov.cn/"><span>官方 · 企业</span>国家企业信用信息公示系统 ↗</button><button type="button" data-ml-site="https://www.pkulaw.com/"><span>专业数据库 · 可能收费</span>北大法宝 ↗</button><button type="button" data-ml-site="https://www.faxin.cn/"><span>专业数据库 · 可能收费</span>法信 ↗</button></div><small>以上仅为网站入口，未接入账户。下方可搜索插件。保密模式拦截含常见敏感格式的检索词。</small></section>
     <!-- 0. Agent Skills 技能市场 -->
     <section class="panel active" id="panel-skills"><section id="finder" aria-label="跨来源搜索">
 <div class="frow"><strong>查找技能与服务</strong><button id="classic">分来源浏览</button><button id="manageBoth">双端管理</button></div>
@@ -1525,6 +1552,71 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
+// No payload is sent to a tool for this check.
+function mlSignals(text) {
+  const patterns = [
+    ['手机号', /(?:^|\D)1[3-9](?:[ -]?\d){9}(?!\d)/],
+    ['证件号', /(?:^|\D)\d{17}[\dXx](?!\d)/],
+    ['邮箱', /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/],
+    ['长账号', /\d{16,19}/],
+    ['访问凭据', /(?:Bearer\s+\S{8,}|(?:sk-|ghp_|github_pat_)[\w-]{12,}|(?:password|密码|api[_ -]?key)\s*[:=：]\s*\S+)/i],
+    ['案号', /[（(]\d{4}[）)][^\n]{1,24}号/]
+  ];
+  return patterns.filter(([,r])=>r.test(text)).map(([label])=>label);
+}
+function mlCheck(text, target, note, scan=true) {
+  const hits=scan ? mlSignals(text) : [];
+  const block=hits.length && document.getElementById('mlStrict').checked;
+  const dialog=document.createElement('dialog');
+  dialog.className='ml-dialog';
+  dialog.innerHTML='<h3></h3><p></p><strong></strong><pre></pre><div><button>返回</button><button class="ml-ok">确认继续</button></div>';
+  dialog.querySelector('h3').textContent=target;
+  dialog.querySelector('p').textContent=note;
+  dialog.querySelector('strong').textContent=hits.length ?
+    '疑似'+hits.join('、')+(block?'。保密模式已拦截，请先脱敏。':'。请确认有权披露。') :
+    (scan?'规则无法识别所有姓名、单位或隐私，请人工复核。':'');
+  dialog.querySelector('pre').textContent=text;
+  const ok=dialog.querySelector('.ml-ok');
+  ok.hidden=!!block;
+  document.body.append(dialog);
+  return new Promise(resolve=>{
+    dialog.onclose=()=>{const allow=dialog.returnValue==='allow'&&!block;dialog.remove();resolve(allow)};
+    dialog.querySelector('button').onclick=()=>dialog.close('back');
+    ok.onclick=()=>dialog.close('allow');
+    dialog.showModal();
+  });
+}
+
+
+const mlApproved=new WeakSet();
+function mlQuery(args){mlApproved.add(args);return args}
+async function mlMarket(name,args) {
+  if(mlApproved.delete(args))return true;
+  if(name==='search_market'||name.startsWith('market_search_')){
+    const source=args.source||name.replace('market_search_','');
+    const labels={official:'MCP Registry',github:'GitHub MCP',cline:'Cline',skills_sh:'Skills.sh',modelscope:'魔搭',skillsmp:'SkillsMP',skillhub:'SkillHub',tencent:'SkillHub'};
+    return mlCheck(args.query||'（空关键词，获取公开列表）','在线检索 · '+(labels[source]||source),
+      '将向该服务发送检索词、分组和分页参数。不要输入案情或当事人信息。收费和额度由服务方决定。');
+  }
+  if(['market_inspect_mcp','market_install_plugin','market_get_modelscope_detail','market_get_github_mcp_detail','market_preview_skill','market_install_skill','review_skill','apply_skill','market_pair'].includes(name)){
+    if(name==='market_pair'&&['list','inventory','status'].includes(args.action))return true;
+    const host=JSON.stringify(args).match(/https?:\/\/([a-zA-Z0-9.-]+)(?=[:/"\\])/);
+    return mlCheck('操作 '+name+(host?'\n目标域名 '+host[1]:'')+'\n参数字段 '+Object.keys(args).join('、'),
+      '确认工具操作','可能连接第三方、使用配置中的凭据、消耗额度或修改本机文件。请先核对来源、权限和费用。此处不展示密钥值。',false);
+  }
+  return true;
+}
+document.querySelectorAll('[data-ml-site]').forEach(button=>{
+  button.onclick=async()=>{
+    const url=button.dataset.mlSite;
+    if(!await mlCheck(url,'打开外部网站','只打开入口，不附加关键词。网站可能要求登录或收费。',false))return;
+    try{await openExternal(url)}
+    catch{button.parentElement.querySelector('small').textContent=url}
+  };
+});
+
+
+
 /*__MCP_APPS_SDK__*/
 
 const { App, applyDocumentTheme, applyHostStyleVariables, applyHostFonts } = __MCP_APPS_SDK__;
@@ -1612,7 +1704,7 @@ function applyThemeFromContext(ctx) {
 }
 
 // 初始化官方 MCP Apps 客户端
-const app = new App({ name: "中文插件市场", version: "1.0.0" }, {});
+const app = new App({ name: "MaomaoLaw 中文法律插件市场", version: "0.2.0" }, {});
 
 // 仅缓存公开目录，状态、审查与安装始终实时请求。
 const searches=new Map()
@@ -1629,6 +1721,7 @@ function callTool(name,args={}) {
   return promise
 }
 async function requestTool(name, args = {}) {
+ if(!await mlMarket(name,args))throw Error('操作已取消');
   const res = await app.callServerTool({ name, arguments: args });
   const data = res?.structuredContent || {};
   if (res?.isError || data.ok === false) {
@@ -3834,6 +3927,8 @@ function launchFinder(codex){
    const box=el(grid,'article','')
    el(box,'b',r.k+' · '+r.labels.join(' / '))
    el(box,'h3',r.name)
+   const tags=(r.x.tags||[]).filter(v=>['第三方技能','检查脚本权限','云端服务','数据外发','本机启动','核对运行方式','免密钥','需核对密钥','费用待核实'].includes(v))
+   el(box,'small',tags.length?tags.join(' · '):'第三方来源 · 费用及数据流向待核实').style.color='var(--text-muted, #896327)'
    el(box,'p',r.desc||'暂无介绍')
    const info=el(box,'details','')
    el(info,'summary',ready.options[r.mode].text+' · '+(r.a===3?'授权待核实':auth.options[r.a].text))
@@ -3866,16 +3961,17 @@ function launchFinder(codex){
  $('onlineFind').onclick=async()=>{
   const query=find.value.trim()
   if(!query||query.length>80){$('summaryFind').textContent='请填写 1 至 80 字的公开关键词';return}
+  if(!await mlCheck(query,'联网搜索 · 腾讯 SkillHub、SkillsMP、Skills.sh','将向三个服务发送以下关键词和分页参数。费用和额度由各站决定。'))return;
   const id=++serial;fetched=[];limit=12;const states=sources.map(s=>s+' 查询中');notice=states.join(' · ');draw()
-  await Promise.all(sources.map(async(s,i)=>{
+  for(const [i,s] of sources.entries()){
    try{
-    const result=codex?await rpc('search_market',{source:['tencent','skillsmp','skills_sh'][i],query,page:1}):await callTool('market_search_skills',{source:['skillhub','skillsmp','skills_sh'][i],query,page:1,limit:16})
+    const result=codex?await rpc('search_market',mlQuery({source:['tencent','skillsmp','skills_sh'][i],query,page:1})):await callTool('market_search_skills',mlQuery({source:['skillhub','skillsmp','skills_sh'][i],query,page:1,limit:16}))
     if(id!==serial)return
     if(!Array.isArray(result.items)||result.error)throw Error()
     fetched.push(...result.items.map(x=>[x,i]));states[i]=s+' '+result.items.length
    }catch{states[i]=s+' 未完成'}
    if(id===serial){notice=states.join(' · ');draw()}
-  }))
+  }
  }
  sync()
 }

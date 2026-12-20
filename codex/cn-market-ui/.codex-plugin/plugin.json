@@ -1,15 +1,15 @@
 {
   "name": "cn-market-ui",
-  "version": "0.5.0",
-  "description": "在侧边栏浏览中文插件、技能与 MCP。",
+  "version": "0.2.0",
+  "description": "浏览法律资源入口，检索并评估第三方技能与 MCP 服务。",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "中文插件市场",
-    "shortDescription": "在一个页面中搜索法律、办公和文档工具",
-    "longDescription": "中文技能与 MCP 分区市场，支持多源检索、文档技能评估和管理、自定义 MCP 配置预览。",
-    "developerName": "中文助手",
+    "displayName": "MaomaoLaw · 中文法律插件市场",
+    "shortDescription": "中文法律插件市场",
+    "longDescription": "浏览法律资源入口，检索并评估第三方技能与 MCP 服务。",
+    "developerName": "MaomaoLaw",
     "category": "Productivity",
-    "brandColor": "#3b63f6",
+    "brandColor": "#153858",
     "logo": "./market.svg",
     "composerIcon": "./market.svg"
   }

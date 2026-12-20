@@ -6,7 +6,15 @@
     "subtitle": "语义检索法条、精确调取现行/历史条文原文、AI 幻觉校验与法律引用 6 大工具",
     "category": "legal",
     "badge": "法律精选",
-    "tags": ["中国法规", "防幻觉校验", "云端直连"],
+    "tags": [
+      "云端服务",
+      "数据外发",
+      "需核对密钥",
+      "费用待核实",
+      "中国法规",
+      "防幻觉校验",
+      "云端直连"
+    ],
     "transport_hint": "http",
     "runtime_need": "none",
     "auth_hint": "云端 Streamable HTTP 直连，支持 OAuth 或前往 open.law-star.com 获取 Bearer API Key",
@@ -27,7 +35,14 @@
     "subtitle": "中国专业律师团队沉淀的标准合同范本与条款参考库，起草审合同直接调取",
     "category": "legal",
     "badge": "法律精选",
-    "tags": ["合同范本", "起草参考", "云端直连"],
+    "tags": [
+      "云端服务",
+      "数据外发",
+      "费用待核实",
+      "合同范本",
+      "起草参考",
+      "云端直连"
+    ],
     "transport_hint": "http",
     "runtime_need": "none",
     "auth_hint": "云端 Streamable HTTP 直连，无需本地 Node/Python 环境",
@@ -47,7 +62,16 @@
     "subtitle": "查询企业工商信息、股权穿透、失信被执行、司法涉诉与经营异常，审合同尽调利器",
     "category": "diligence",
     "badge": "尽调必备",
-    "tags": ["企业征信", "司法涉诉", "股权穿透", "可转云端直连"],
+    "tags": [
+      "云端服务",
+      "数据外发",
+      "需核对密钥",
+      "费用待核实",
+      "企业征信",
+      "司法涉诉",
+      "股权穿透",
+      "可转云端直连"
+    ],
     "transport_hint": "http",
     "runtime_need": "none",
     "auth_hint": "需前往 ai.tianyancha.com 获取 API Key；已自动优化为 Antigravity 免 Node 云端直连",
@@ -78,7 +102,12 @@
     "subtitle": "面向法务与律师的合同主体核验与审核辅助工具",
     "category": "legal",
     "badge": "合同审查",
-    "tags": ["主体核验", "法务实务"],
+    "tags": [
+      "核对运行方式",
+      "费用待核实",
+      "主体核验",
+      "法务实务"
+    ],
     "transport_hint": "modelscope_fetch",
     "runtime_need": "check",
     "auth_hint": "点击安装将实时拉取魔搭广场最新接入配置与说明",
@@ -92,7 +121,12 @@
     "subtitle": "针对中文法律文书、条款结构进行规范化整理与排版格式化",
     "category": "legal",
     "badge": "文书排版",
-    "tags": ["法律文书", "格式化"],
+    "tags": [
+      "核对运行方式",
+      "费用待核实",
+      "法律文书",
+      "格式化"
+    ],
     "transport_hint": "modelscope_fetch",
     "runtime_need": "check",
     "auth_hint": "点击安装将实时拉取魔搭广场最新接入配置与说明",
@@ -106,7 +140,13 @@
     "subtitle": "开源中国法律法规本地检索 MCP 项目，适合配合本地法规库使用",
     "category": "legal",
     "badge": "开源项目",
-    "tags": ["中国法规", "本地部署", "开源"],
+    "tags": [
+      "本机启动",
+      "费用待核实",
+      "中国法规",
+      "本地部署",
+      "开源"
+    ],
     "transport_hint": "stdio",
     "runtime_need": "python",
     "auth_hint": "需先克隆开源仓库后填写本地脚本路径，点击查看详情与源码地址",
@@ -120,7 +160,13 @@
     "subtitle": "直接读写飞书云文档、知识库、多维表格、群消息与日程审批，打通团队办公流",
     "category": "office",
     "badge": "办公热门",
-    "tags": ["飞书文档", "知识库", "多维表格"],
+    "tags": [
+      "本机启动",
+      "费用待核实",
+      "飞书文档",
+      "知识库",
+      "多维表格"
+    ],
     "transport_hint": "stdio",
     "runtime_need": "npx",
     "auth_hint": "需在飞书开放平台创建自建应用获取 App ID 与 App Secret，且本机需安装 Node.js (npx)",
@@ -134,7 +180,13 @@
     "subtitle": "轻量接入飞书云文档读取、消息发送、电子表格与日历事件查询",
     "category": "office",
     "badge": "办公协同",
-    "tags": ["飞书", "云文档", "轻量"],
+    "tags": [
+      "核对运行方式",
+      "费用待核实",
+      "飞书",
+      "云文档",
+      "轻量"
+    ],
     "transport_hint": "modelscope_fetch",
     "runtime_need": "check",
     "auth_hint": "点击查看魔搭实时接入配置与凭证说明",
@@ -148,7 +200,14 @@
     "subtitle": "通过自然语言直接读取、创建和修改本地 Microsoft Word (.docx) 文档",
     "category": "docs",
     "badge": "文本必备",
-    "tags": ["Word", "DOCX", "文档编辑"],
+    "tags": [
+      "本机启动",
+      "免密钥",
+      "费用待核实",
+      "Word",
+      "DOCX",
+      "文档编辑"
+    ],
     "transport_hint": "stdio",
     "runtime_need": "npx",
     "auth_hint": "本地运行无需 API Key，需本机安装 Node.js (npx)",
@@ -162,7 +221,15 @@
     "subtitle": "保留文档结构，在 Markdown、Word (.docx)、PDF、HTML、LaTeX 之间一键互转",
     "category": "docs",
     "badge": "格式转换",
-    "tags": ["Pandoc", "DOCX", "PDF", "Markdown"],
+    "tags": [
+      "本机启动",
+      "免密钥",
+      "费用待核实",
+      "Pandoc",
+      "DOCX",
+      "PDF",
+      "Markdown"
+    ],
     "transport_hint": "stdio",
     "runtime_need": "uvx",
     "auth_hint": "支持通过本机 uvx 运行（需系统已安装 Pandoc），免 API Key",
@@ -172,7 +239,9 @@
       "server_key": "mcp-pandoc",
       "transport": "stdio",
       "command": "uvx",
-      "args": ["mcp-pandoc"],
+      "args": [
+        "mcp-pandoc"
+      ],
       "env": {}
     }
   },
@@ -183,7 +252,14 @@
     "subtitle": "高效安全提取本地或网络 PDF 文本、页码与元数据，配合 docling 互补使用",
     "category": "docs",
     "badge": "高人气",
-    "tags": ["PDF", "文本提取", "卷宗处理"],
+    "tags": [
+      "本机启动",
+      "免密钥",
+      "费用待核实",
+      "PDF",
+      "文本提取",
+      "卷宗处理"
+    ],
     "transport_hint": "stdio",
     "runtime_need": "npx",
     "auth_hint": "免 API Key，需本机安装 Node.js (npx)",
@@ -197,17 +273,25 @@
     "subtitle": "在对话中直接检索魔搭生态模型、数据集、论文、MCP 服务与 AIGC 能力",
     "category": "search",
     "badge": "本机即用",
-    "tags": ["魔搭官方", "uvx", "生态检索"],
+    "tags": [
+      "本机启动",
+      "费用待核实",
+      "魔搭官方",
+      "uvx",
+      "生态检索"
+    ],
     "transport_hint": "stdio",
     "runtime_need": "uvx",
-    "auth_hint": "本机已装 uv/uvx 可直接运行！填入魔搭 Access Token 即可解锁全部能力",
+    "auth_hint": "需安装 uv，并配置魔搭访问令牌。",
     "apply_url": "https://www.modelscope.cn/my/myaccesstoken",
     "modelscope_url": "https://www.modelscope.cn/mcp",
     "fallback_config": {
       "server_key": "modelscope-hub",
       "transport": "stdio",
       "command": "uvx",
-      "args": ["modelscope-mcp-server"],
+      "args": [
+        "modelscope-mcp-server"
+      ],
       "env": {
         "MODELSCOPE_API_TOKEN": ""
       },

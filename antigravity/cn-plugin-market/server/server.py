@@ -1,7 +1,7 @@
-"""中文插件市场（Antigravity MCP App）后端服务。
+"""MaomaoLaw · 中文法律插件市场（Antigravity MCP App）后端服务。
 
 提供：
-1. 挂载于左侧边栏（global）与右侧辅助面板（aux_pane）的「中文插件市场」交互界面；
+1. 挂载于左侧边栏（global）与右侧辅助面板（aux_pane）的「MaomaoLaw · 中文法律插件市场」交互界面；
 2. 精选国内法律、企业尽调、文本处理与办公协同 MCP 目录；
 3. 实时在线检索魔搭（ModelScope）MCP 广场与全球官方 MCP Registry；
 4. 智能解析配置模板（支持将 mcp-remote 转为免 Node 云端直连 Streamable HTTP）；
@@ -548,7 +548,7 @@ def _build_app_html() -> str:
 @mcp.resource(
     APP_URI,
     name="cn_plugin_market_app",
-    title="中文插件市场界面",
+    title="MaomaoLaw · 中文法律插件市场界面",
     description="Antigravity 中文插件 / MCP 市场交互式单页应用",
     mime_type="text/html;profile=mcp-app",
     meta={
@@ -575,14 +575,14 @@ def get_market_ui() -> str:
 
 @mcp.tool(
     name="open_market",
-    title="中文插件市场",
+    title="MaomaoLaw · 中文法律插件市场",
     description="打开 Antigravity 中文插件与技能市场（支持精选法律/文本 Skills 与 MCP、腾讯 SkillHub、SkillsMP/Skills.sh、魔搭 MCP 广场、GitHub 官方 MCP、Cline 严选市场与安装前质量安全体检）。",
     meta={
         "ui": {"resourceUri": APP_URI},
         "com.google.antigravity/ui": {
             "entrypoints": [
-                {"type": "global", "title": "中文插件市场"},
-                {"type": "aux_pane", "title": "中文插件市场"},
+                {"type": "global", "title": "MaomaoLaw · 中文法律插件市场"},
+                {"type": "aux_pane", "title": "MaomaoLaw · 中文法律插件市场"},
             ]
         },
     },
@@ -591,7 +591,7 @@ async def open_market(tab: str = "skills", query: str = "") -> CallToolResult:
     """打开中文插件与技能市场页面并返回初始数据。"""
     payload = _build_initial_payload(tab=tab, query=query, force_runtime=False)
     summary = (
-        f"已打开「中文插件市场」（含 Agent Skills 技能市场）。精选 MCP {len(payload['curated'])} 项、"
+        f"已打开「MaomaoLaw · 中文法律插件市场」（含 Agent Skills 技能市场）。精选 MCP {len(payload['curated'])} 项、"
         f"精选技能 {len(payload['curated_skills'])} 项，本机已安装 {len(payload['installed'])} 个插件、{len(payload['installed_skills'])} 个个人技能。"
     )
     return CallToolResult(
@@ -1552,7 +1552,7 @@ async def market_install_plugin(
     if target_dir.exists() and not overwrite:
         meta_file = target_dir / ".cn_market_meta.json"
         if not meta_file.exists():
-            err = f"目录「{clean_dir}」已存在且不是通过中文插件市场安装的插件，为避免覆盖请更换目录名。"
+            err = f"目录「{clean_dir}」已存在且不是通过MaomaoLaw · 中文法律插件市场安装的插件，为避免覆盖请更换目录名。"
             return CallToolResult(
                 content=[TextContent(type="text", text=err)],
                 structured_content={"ok": False, "error": err},
@@ -1664,7 +1664,7 @@ async def market_install_plugin(
     try:
         (target_dir / "assets").mkdir(parents=True, exist_ok=True)
         nice_name = (display_name or clean_dir).strip()
-        nice_desc = (description or f"通过中文插件市场安装的 {nice_name} MCP 插件").strip()
+        nice_desc = (description or f"通过MaomaoLaw · 中文法律插件市场安装的 {nice_name} MCP 插件").strip()
 
         manifest: dict[str, Any] = {
             "name": clean_dir,
@@ -1733,7 +1733,7 @@ async def market_install_plugin(
 @mcp.tool(
     name="market_uninstall_plugin",
     title="卸载已安装本地插件",
-    description="从 ~/.gemini/config/plugins/ 移除通过中文插件市场安装的插件目录。",
+    description="从 ~/.gemini/config/plugins/ 移除通过MaomaoLaw · 中文法律插件市场安装的插件目录。",
     meta={"ui": {"visibility": ["app"]}},
 )
 async def market_uninstall_plugin(plugin_dir: str, force_unmanaged: bool = False) -> CallToolResult:
@@ -1769,7 +1769,7 @@ async def market_uninstall_plugin(plugin_dir: str, force_unmanaged: bool = False
 
     is_managed = (target / ".cn_market_meta.json").exists()
     if not is_managed and not force_unmanaged:
-        err = f"「{name}」不是由中文插件市场安装的插件，请在 Customizations 页面管理或显式确认后再移除。"
+        err = f"「{name}」不是由MaomaoLaw · 中文法律插件市场安装的插件，请在 Customizations 页面管理或显式确认后再移除。"
         return CallToolResult(
             content=[TextContent(type="text", text=err)],
             structured_content={"ok": False, "error": err},
@@ -2018,7 +2018,7 @@ def _warmup_background() -> None:
 
 def main() -> None:
     global _DATA_DIR
-    parser = argparse.ArgumentParser(description="Antigravity 中文插件市场 MCP Server")
+    parser = argparse.ArgumentParser(description="Antigravity MaomaoLaw · 中文法律插件市场 MCP Server")
     parser.add_argument("--data-dir", default=str(PLUGIN_ROOT / "data"))
     parsed, _ = parser.parse_known_args()
     _DATA_DIR = Path(parsed.data_dir)

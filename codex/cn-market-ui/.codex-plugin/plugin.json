@@ -1,0 +1,16 @@
+{
+  "name": "cn-market-ui",
+  "version": "0.5.0",
+  "description": "在侧边栏浏览中文插件、技能与 MCP。",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "中文插件市场",
+    "shortDescription": "在一个页面中搜索法律、办公和文档工具",
+    "longDescription": "中文技能与 MCP 分区市场，支持多源检索、文档技能评估和管理、自定义 MCP 配置预览。",
+    "developerName": "中文助手",
+    "category": "Productivity",
+    "brandColor": "#3b63f6",
+    "logo": "./market.svg",
+    "composerIcon": "./market.svg"
+  }
+}

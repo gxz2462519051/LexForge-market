@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+data/
+*.log
+*.pyc
+.env*
+*.bak
+*.zip
+.mcp.json
+mcp_config.json
+hooks.json
+app-with-deps.js
+user_store.json

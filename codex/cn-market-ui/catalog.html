@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>中文插件市场</title>
+<style>
+  :root {
+    --bg-primary: var(--color-background-primary, #ffffff);
+    --bg-secondary: var(--color-background-secondary, #f6f7f9);
+    --bg-tertiary: var(--color-background-tertiary, #eef0f4);
+    --text-primary: var(--color-text-primary, #171923);
+    --text-secondary: var(--color-text-secondary, #4a5568);
+    --text-tertiary: var(--color-text-tertiary, #718096);
+    --border-primary: var(--color-border-primary, #e2e6ee);
+    --border-secondary: var(--color-border-secondary, #edf0f5);
+    --accent: #3b63f6;
+    --accent-hover: #2950e6;
+    --accent-soft: rgba(59, 99, 246, 0.10);
+    --success: #0d9488;
+    --success-soft: rgba(13, 148, 136, 0.12);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.10);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font: var(--font-sans, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif);
+    --mono: ui-monospace, "Cascadia Code", "Consolas", monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg-primary: var(--color-background-primary, #14161b);
+    --bg-secondary: var(--color-background-secondary, #1c1f26);
+    --bg-tertiary: var(--color-background-tertiary, #252932);
+    --text-primary: var(--color-text-primary, #eef1f6);
+    --text-secondary: var(--color-text-secondary, #a8b1c2);
+    --text-tertiary: var(--color-text-tertiary, #788296);
+    --border-primary: var(--color-border-primary, #2c313d);
+    --border-secondary: var(--color-border-secondary, #232732);
+    --accent: #6085ff;
+    --accent-hover: #7898ff;
+    --accent-soft: rgba(96, 133, 255, 0.16);
+    --success: #2dd4bf;
+    --success-soft: rgba(45, 212, 191, 0.15);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* 顶部栏 */
+  .topbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 22px 0;
+    border-bottom: 1px solid var(--border-primary);
+    background: var(--bg-primary);
+  }
+
+  .topbar-main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 58%, #7c3aed 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-sub {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .env-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    color: var(--text-secondary);
+  }
+
+  .env-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+  }
+  .env-dot.ok { background: var(--success); }
+  .env-dot.warn { background: var(--warn); }
+
+  /* 导航 Tabs */
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 9px 14px 11px;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: color 0.15s, background 0.15s;
+  }
+  .tab-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+  }
+  .tab-btn.active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2.5px;
+    border-radius: 2px 2px 0 0;
+    background: var(--accent);
+  }
+
+  .tab-count {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .tab-btn.active .tab-count {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* 主内容滚动区 */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 22px 40px;
+  }
+
+  .panel { display: none; max-width: 1180px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* 工具栏与搜索 */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: 10px;
+    padding: 0 12px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    background: var(--bg-primary);
+  }
+  .search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 13.5px;
+    padding: 9px 0;
+  }
+
+  .select-input, .text-input, .textarea-input {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 13px;
+    padding: 8px 11px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .select-input:focus, .text-input:focus, .textarea-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    background: var(--bg-primary);
+  }
+  .textarea-input {
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.5;
+  }
+
+  /* 按钮体系 */
+  .btn {
+    border: 1px solid var(--border-primary);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.1s, border-color 0.1s, color 0.1s;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--bg-secondary);
+    border-color: var(--text-tertiary);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--text-secondary);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: transparent;
+  }
+  .btn-danger {
+    color: var(--danger);
+    border-color: var(--danger-soft);
+    background: var(--danger-soft);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 7px;
+  }
+
+  /* 分类/热词胶囊 */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .chip-label {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-right: 2px;
+  }
+  .chip {
+    border: 1px solid var(--border-primary);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.1s, background-color 0.1s, color 0.1s;
+  }
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* 提示横幅 */
+  .banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .banner-info {
+    background: var(--accent-soft);
+    border: 1px solid rgba(59, 99, 246, 0.22);
+    color: var(--text-primary);
+  }
+  .banner-success {
+    background: var(--success-soft);
+    border: 1px solid rgba(13, 148, 136, 0.25);
+    color: var(--text-primary);
+  }
+  .banner-warn {
+    background: var(--warn-soft);
+    border: 1px solid rgba(217, 119, 6, 0.28);
+    color: var(--text-primary);
+  }
+
+  /* 卡片网格 */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    padding: 15px 16px;
+    contain: layout style paint;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 192px;
+    transition: border-color 0.1s;
+  }
+  .card:hover {
+    border-color: var(--accent);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 9px;
+  }
+
+  .card-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    background: linear-gradient(135deg, #3b63f6, #6366f1);
+  }
+  .card-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-title-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 650;
+    color: var(--text-primary);
+    word-break: break-word;
+  }
+  .card-id {
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    font-family: var(--mono);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-accent { background: var(--accent-soft); color: var(--accent); }
+  .badge-ok { background: var(--success-soft); color: var(--success); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+  .badge-muted { background: var(--bg-tertiary); color: var(--text-secondary); }
+
+  .card-desc {
+    margin: 0 0 10px;
+    font-size: 12.8px;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 38px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-secondary);
+  }
+
+  .card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-meta {
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* 列表布局（已安装插件） */
+  .installed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .installed-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    contain: layout style paint;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 96px;
+  }
+  .installed-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .installed-code {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-secondary);
+    font-family: var(--mono);
+    font-size: 12px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: var(--text-secondary);
+    display: none;
+  }
+  .installed-code.open { display: block; }
+
+  /* 表单布局 */
+  .form-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    max-width: 780px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .field-hint {
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+  }
+
+  .kv-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+  .kv-row input { flex: 1; }
+
+  .mode-switch {
+    display: inline-flex;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+    margin-bottom: 14px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: var(--bg-primary);
+    color: var(--accent);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* 弹窗 Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .modal-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .modal-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .modal-foot {
+    padding: 13px 20px;
+    border-top: 1px solid var(--border-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-secondary);
+  }
+
+  .readme-box {
+    margin-top: 12px;
+    border: 1px solid var(--border-primary);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .readme-box summary {
+    padding: 9px 12px;
+    background: var(--bg-secondary);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  .readme-content {
+    padding: 12px;
+    max-height: 220px;
+    overflow-y: auto;
+    font-size: 12px;
+    font-family: var(--mono);
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+  }
+
+  /* 空状态 / 加载中 / Toast */
+  .empty {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-tertiary);
+    border: 1px dashed var(--border-primary);
+    border-radius: var(--radius-md);
+  }
+  .spinner {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border: 2px solid var(--border-primary);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: 420px;
+    padding: 11px 15px;
+    border-radius: 10px;
+    background: #1e293b;
+    color: #fff;
+    font-size: 13px;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.err { background: #b91c1c; }
+  .toast.ok { background: #0f766e; }
+
+  .load-more-wrap {
+    text-align: center;
+    margin-top: 18px;
+  }
+
+  .section-heading {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--text-secondary);
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 安装前质量与能力体检报告卡片 */
+  .inspect-box {
+    margin: 0 0 14px;
+    border: 1px solid var(--border-primary);
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    padding: 13px 14px;
+  }
+  .inspect-box.grade-good { border-color: rgba(13, 148, 136, 0.45); }
+  .inspect-box.grade-warn { border-color: rgba(217, 119, 6, 0.48); }
+  .inspect-box.grade-block { border-color: rgba(220, 38, 38, 0.52); }
+
+  .inspect-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .inspect-score {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    line-height: 1.1;
+  }
+  .inspect-score .num { font-size: 18px; }
+  .inspect-score .lbl { font-size: 10px; opacity: 0.85; font-weight: 500; }
+  .grade-good .inspect-score { background: var(--success-soft); color: var(--success); }
+  .grade-warn .inspect-score { background: var(--warn-soft); color: var(--warn); }
+  .grade-block .inspect-score { background: var(--danger-soft); color: var(--danger); }
+
+  .inspect-verdict {
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+  .inspect-meta {
+    font-size: 11.8px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .inspect-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .inspect-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-secondary);
+    font-size: 12.2px;
+    line-height: 1.45;
+  }
+  .inspect-row.lvl-fail {
+    border-color: rgba(220, 38, 38, 0.35);
+    background: var(--danger-soft);
+  }
+  .inspect-row.lvl-warn {
+    border-color: rgba(217, 119, 6, 0.35);
+  }
+  .inspect-ico { flex-shrink: 0; font-size: 13px; margin-top: 1px; }
+  .inspect-row-title { font-weight: 650; color: var(--text-primary); }
+  .inspect-row-detail { color: var(--text-secondary); }
+
+  .inspect-tools {
+    margin-top: 9px;
+    border: 1px solid var(--border-primary);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    overflow: hidden;
+  }
+  .inspect-tools summary {
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    background: var(--bg-tertiary);
+  }
+  .inspect-tools-list {
+    padding: 8px 10px;
+    max-height: 150px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .inspect-tool-item {
+    font-size: 11.8px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+  .inspect-tool-item code {
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--accent);
+    margin-right: 6px;
+  }
+
+  /* 右侧窄辅助面板（aux_pane）紧凑适配 */
+  @media (max-width: 520px) {
+    .topbar { padding: 10px 12px 0; }
+    .topbar-main { gap: 8px; }
+    .brand-sub { display: none; }
+    .brand-icon { width: 28px; height: 28px; font-size: 13px; }
+    .brand-title { font-size: 15px; }
+    .content { padding: 12px 12px 28px; }
+    .grid { grid-template-columns: 1fr; gap: 10px; }
+    .card { padding: 12px 13px; }
+    .mode-switch { flex-wrap: wrap; }
+  }
+
+[hidden]{display:none!important}.mode-switch{max-width:100%;flex-wrap:wrap}.tabs{overflow:auto;max-width:100%;flex-wrap:wrap}.tab-btn{white-space:nowrap}.topbar-main{min-width:0;width:100%}.card-title{overflow-wrap:anywhere}.card{min-width:0}.card-meta{min-width:0}.card-avatar{color:white}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,318px),1fr))}.content{min-height:0}.brand-sub{line-height:1.6}.line,.tools{display:flex;gap:8px;align-items:center;justify-content:space-between}.muted,small{color:var(--text-secondary)}dialog{width:min(550px,95vw);border:1px solid var(--border-primary);background:var(--bg-primary);color:var(--text-primary);padding:22px;border-radius:16px;max-height:85vh;overflow:auto;overflow-wrap:anywhere}dialog::backdrop{background:#10182866}dialog button,.primary{border:1px solid var(--border-primary);border-radius:8px;padding:8px 13px;cursor:pointer;color:inherit;background:var(--bg-secondary);margin:4px}.primary{background:var(--accent);color:white}dialog h2{font-size:18px}#management{padding:12px 0}dialog p,pre{white-space:pre-line;margin:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg-secondary);padding:14px;max-height:220px;overflow:auto;border-radius:10px}#customArea{max-width:800px}#customArea input,#customArea textarea{width:100%;display:block;border:1px solid var(--border-primary);border-radius:8px;padding:10px;margin:8px 0 14px;background:var(--bg-secondary);color:inherit}#refreshMsg{font-size:12px;color:var(--text-secondary)}.banner{margin-bottom:14px}.card-title-row{flex-wrap:wrap}#more{margin:18px auto;display:block}.toolbar{flex-wrap:wrap}.search-box{min-width:0}.card-foot{flex-wrap:wrap}.card-meta{flex:1}.brand-row{flex-wrap:wrap}.tabs .tab-btn{padding:10px 12px}
+@media(max-width:650px){.brand-sub,.status-bar .env-pill{display:none}.topbar{padding:10px 12px 0}.tabs{gap:0}.tabs .tab-btn{font-size:12px;padding:7px}.mode-btn{white-space:normal}.content{padding:12px}.brand-row{gap:6px}.brand-title{font-size:16px}}
+ 
+.metrics{display:flex;align-items:center;flex-wrap:wrap;margin-bottom:10px;gap:5px 12px;color:var(--text-secondary);font-size:12px;font-variant-numeric:tabular-nums}
+.metrics b{font-weight:600;color:var(--text-primary)}
+.metrics i{font-style:normal;color:var(--accent);margin-right:4px}
+.metrics span:nth-child(2) i{color:var(--warn)}
+.card-foot .card-meta{flex:1;min-width:0}
+.card-foot button{white-space:nowrap}
+.card{min-width:0}
+#sort{background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border-primary);padding:7px 9px;border-radius:8px;font:inherit;font-size:12px}
+.rank{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}
+#refreshMsg{margin:0;min-height:0}
+#management .check{border-left:3px solid var(--warn);padding:6px 12px;background:var(--bg-secondary);margin:6px 0;border-radius:4px;font-size:13px;overflow-wrap:anywhere}
+#management .pass{border-color:var(--success)}
+#management .block{border-color:var(--danger)}
+#management p{white-space:pre-line}
+#management details{margin:10px 0}
+#management summary{cursor:pointer}
+#detail{max-height:90vh;overflow:auto}
+#detail h2{overflow-wrap:anywhere}
+#detail .line{position:sticky;top:0;background:var(--bg-primary);z-index:1}
+@media(max-width:480px){.metrics{gap:8px}.card-foot{gap:5px}.rank{flex-wrap:wrap}}
+.install-guide{font-size:12px;line-height:1.55;overflow-wrap:anywhere;margin:6px 0;opacity:.85}#finder{margin:0 0 16px;font-size:13px;color:var(--text-primary)}
+#finder .frow{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#finder strong{font-size:18px;margin-right:auto}
+#finder :is(input,button,select),.pairFilters :is(input,select){font:inherit;color:inherit;background:var(--bg-primary);border:1px solid var(--border-primary);border-radius:9px;padding:7px 10px;max-width:100%}
+#finder button{cursor:pointer}#finder button:hover{border-color:var(--accent)}
+#finder #need{flex:1;min-width:min(180px,100%);padding:11px;font-size:14px}
+#finder .major{background:#2259b6;color:white;border-color:transparent}
+#finder small,#summaryFind,#finder p{color:var(--text-secondary);line-height:1.6}
+#summaryFind{margin:14px 0 8px}
+#found{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+#found article{border:1px solid var(--border-primary);border-radius:14px;background:var(--bg-primary);padding:15px;display:flex;flex-direction:column;gap:9px;overflow-wrap:anywhere;min-width:0}
+#found h3{font-size:15px;margin:0;line-height:1.45}
+#found p{margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#found details[open] p{display:block}#found summary{cursor:pointer}
+#found .frow{margin:auto 0 0;padding-top:6px}
+#found b{color:var(--accent);font-size:12px}
+#nextFind{display:block;margin:14px auto}
+#finder [hidden],#finder[hidden],.focusFind #finder~*,#panel-skills>.banner.banner-success{display:none!important}
+.pairFilters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+</style><link rel="icon" href="__ICON__">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon">中</div>
+          <div>
+            <h1 class="brand-title">中文插件与技能市场</h1>
+            <p class="brand-sub">法律与办公精选 · 国内外多源搜索 · 安装前体检</p>
+          </div>
+        </div>
+        <div class="status-bar" id="runtimeBar">
+          <span class="env-pill"><span class="env-dot ok"></span>Codex · 0.5.0</span>
+          <button class="btn btn-sm" id="btnRefreshAll" title="重新扫描本地插件、个人技能与运行环境">↻ 刷新状态</button>
+        </div>
+      </div>
+
+      <nav class="tabs" id="mainTabs">
+        <button class="tab-btn active" data-tab="skills">⚡ Skills 技能市场 <span class="tab-count" id="cntSkills">0</span></button>
+        <button class="tab-btn" data-tab="curated">法律与文本 MCP <span class="tab-count" id="cntCurated">0</span></button>
+        <button class="tab-btn" data-tab="modelscope">魔搭 MCP 广场</button>
+        <button class="tab-btn" data-tab="registry">🌍 国际多源市场</button>
+        <button class="tab-btn" data-tab="custom">自定义 MCP</button>
+        <button class="tab-btn" data-tab="installed">已安装管理 <span class="tab-count" id="cntInstalled">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+<main class="content"><section id="finder" aria-label="跨来源搜索">
+<div class="frow"><strong>查找技能与服务</strong><button id="classic">分来源浏览</button><button id="manageBoth">双端管理</button></div>
+<div id="discover">
+<div class="frow"><input id="need" type="search" placeholder="想完成什么？例如 审查合同、批量整理 PDF" aria-label="输入需求"><button class="major" id="onlineFind">联网搜索</button></div>
+<small>输入即查本地。联网将关键词发送至腾讯 SkillHub、SkillsMP、Skills.sh，请勿输入敏感信息。</small>
+<div class="frow" id="quick"></div>
+<div class="frow"><select id="kindFilter" aria-label="类型"><option>全部类型</option><option>技能</option><option>MCP</option></select><select id="readyFilter" aria-label="接入方式"><option>全部状态</option><option>可双端预检</option><option>本端已有匹配</option><option>需单独接入</option></select><select id="authFilter" aria-label="授权要求"><option>全部授权</option><option>注明免密钥</option><option>提及授权</option><option>待核实</option></select><select id="envFilter" aria-label="环境线索"><option>全部环境</option><option>提及 Python</option><option>提及 Node.js</option><option>HTTP 或 SSE</option></select><button id="clearFind">重置</button></div>
+<div role="status" id="summaryFind"></div><div id="found"></div><button id="nextFind">查看更多</button>
+</div></section>
+
+<div id="banner" class="banner banner-success"></div>
+<div class="mode-switch" id="modes"></div>
+<div id="customArea" hidden><label>服务标识<input id="name" placeholder="例如 docs-search"></label><label id="configLabel"></label><textarea id="raw" rows="5" spellcheck="false"></textarea><textarea id="args" rows="3" placeholder="命令参数，每行一个" hidden></textarea><button id="check" class="btn btn-primary">体检并生成 Codex 配置预览</button><pre id="output" hidden></pre></div>
+<form class="toolbar" id="bar"><div class="search-box"><span>🔎</span><input id="q" type="search" autocomplete="off"></div><button id="go" class="btn btn-primary">搜索</button></form>
+<div class="chips" id="chips"></div><div class="rank"><div id="refreshMsg" role="status"></div><select id="sort" aria-label="排序"><option value="">默认排序</option><option value="downloads">下载量优先</option><option value="stars">Star 优先</option><option value="installs">安装量优先</option></select></div><div id="grid" class="grid"></div><div id="empty" class="empty" hidden></div><button class="btn" id="more" hidden>加载更多</button>
+</main></div><dialog id="detail"><div class="line"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><p id="info" class="muted"></p><p id="description"></p><p id="note" class="muted"></p><small>请复核来源和授权。静态评估不能保证第三方内容安全。</small><div id="management"></div><small></small><div class="tools"><button id="link" class="primary">查看来源 ↗</button><small id="url"></small></div></dialog>
+<script>
+const local=__DATA__, $=id=>document.getElementById(id),pending=new Map()
+let remote=false,group='全部',results=[],seq=0,generation=0,feedback='',connected=false
+function post(o){parent.postMessage({jsonrpc:'2.0',...o},'*')}
+function call(method,params){return new Promise((resolve,reject)=>{const id=++seq;const t=setTimeout(()=>{pending.delete(id);reject(Error())},65000);pending.set(id,m=>{clearTimeout(t);m.error?reject(Error()):resolve(m.result)});post({method,params,id})})}
+addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data;if(!m||m.jsonrpc!=='2.0')return;if(!m.method&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id)}else if(m.method==='ui/resource-teardown')post({id:m.id,result:{}})})
+if(window!==parent)call('ui/initialize',{appInfo:{name:'cn-market-ui',version:'0.5.0'},appCapabilities:{},protocolVersion:'2026-01-26'}).then(()=>{connected=true;post({method:'ui/notifications/initialized',params:{}});if(!initial)refresh()}).catch(()=>{})
+function node(tag,text,cls){let n=document.createElement(tag);n.textContent=text||'';if(cls)n.className=cls;return n}
+let mine=false,library=__INVENTORY__,active=null,statusMsg=''
+const initial=library, memory=new Map()
+library ||= []
+const aliases={'legal-research':'shared-legal-research',docx:'documents',xlsx:'spreadsheets',pptx:'presentations'}
+const titles={'contract-review':'合同审查','legal-research':'法律检索','legal-drafting':'文书起草','legal-intake':'法律受理','pdf':'PDF 文档','docx':'Word 文档','pptx':'演示文稿','xlsx':'电子表格'}
+for(let x of local){
+ const v=x.name+x.desc
+ if(x.group==='法律'&&/合同/.test(x.name))x.group='合同'
+ else if(x.group==='法律'&&/诉讼|起诉|律师函/.test(x.name))x.group='诉讼'
+ else if(x.group==='文档'&&/Excel|电子表格/.test(x.name))x.group='数据'
+ x.words=titles[x.id]||''
+}
+function match(x){return library.find(y=>y.state!=='已归档'&&((x.serverKey&&y.type==='MCP'&&x.serverKey===y.id)||x.id===y.id||x.id===y.id.split('@')[0]||aliases[x.id]===y.id||aliases[x.id]===y.id.split('@')[0]))}
+async function rpc(name,args={}){
+ if(!connected)throw Error('请从 Codex 重新打开市场。')
+ let r=await call('tools/call',{name,arguments:args})
+ if(r.isError)throw Error(r.content?.[0]?.text||'操作未完成')
+ return r.structuredContent
+}
+async function refresh(){
+ try{library=(await rpc('inventory')).items;statusMsg=''}catch(e){statusMsg=e.message||'本机清单读取失败'}
+ render()
+}
+
+function route(x,live){
+ if(live)return live.owned?'市场管理 · 可在详情中维护':live.native?'原生插件 · 在原生目录管理':'已有相似项 · 核对标识，避免覆盖'
+ if(x.type==='MCP'){
+  const dep=x.runtime&&x.runtime!=='none'?' · 运行环境 '+x.runtime:''
+  if(/stdio/i.test(x.transport))return '本地 MCP · 按来源说明配置启动命令'+dep
+  return (/http|sse/i.test(x.transport)?'远程 MCP':'MCP 协议待核实')+' · 公开 HTTPS 可双端配置'+dep
+ }
+ if(x.type!=='技能')return '请从发布方渠道安装'
+ return origin(x)?'双端预检 · 支持文档及部分脚本':'缺少支持的下载地址 · 可手填 GitHub 技能目录'
+}
+function explain(s){
+ let hint=[
+ [/高风险|拦截/,'已停止安装。请核对审查报告，等待发布者修复。'],
+ [/脚本|重名|非文档|链接或|外部配置/,'需人工审核。请在来源页核对文件、运行环境和权限。仅本端限文档，双端支持审核 scripts 下的 Python 和 JavaScript。'],
+ [/上限|容量|过大|单个技能|独立技能|SKILL\.md/i,'请在双平台管理中填写单个技能的 GitHub 子目录或 SKILL.md 链接。'],
+ [/限流|429|超时|Timeout|Connect/i,'请稍后重试，或核对来源地址和网络。'],
+ [/同名|已有|已存在|管理记录/,'请在已安装管理或双平台管理中核对现有版本。']
+ ].find(([re])=>re.test(s))
+ return hint?s+' '+hint[1]:s
+}
+function origin(x){
+ if(x.type!=='技能'||mine)return ''
+ if(source==='local')return 'gh:'+x.id
+ if(source==='tencent')return 'tx:'+x.id
+ const link=String(x.url||'').trim().split(/[?#]/)[0].replace(/\.git\/?$/i,'')
+ if(/^https:\/\/github\.com\/[\w-]+\/[\w.-]+(?:\/(?:tree|blob)\/[\w./-]+)?\/?$/.test(link))return 'url:'+link
+ return ''
+}
+function metrics(x){
+ const box=node('div','','metrics')
+ for(const [key,symbol,label] of [['downloads','↓','下载'],['stars','★','Star'],['installs','✓','安装']]){
+  if(key==='installs'&&x[key]==null)continue
+  const value=x[key],n=node('span')
+  n.title=(key==='stars'&&source==='local'?'精选目录的仓库 Star 快照':label)+(value==null?' · 来源未提供':' · '+value)
+  n.append(node('i',symbol),node('b',value==null?'—':value.toLocaleString('zh-CN')),' '+label)
+  box.append(n)
+ }
+ return box
+}
+function report(el,a){
+ for(const c of a.checks||[]){
+  const row=node('div','','check '+c.level)
+  row.append(node('strong',({pass:'通过',warn:'留意',block:'拦截'}[c.level]||'检查')+' · '+c.title),node('div',c.detail))
+  el.append(row)
+ }
+}
+function metadata(x,el){
+ let domain=x.url?new URL(x.url).hostname:'未提供外部链接',live=mine?x:match(x)
+ let checks=[
+  ['来源',domain+' · '+(x.author||menus[tab][source])],
+  ['本机状态',live?live.name+' · '+live.state:'未匹配到同名项，仍需核对实际服务标识。'],
+  ['接入与授权',x.type==='插件'?'仅检查本地清单和目录，不代表已检查源码或实际授权。':x.hint||'没有明确授权说明，接入前请向发布者核实。']]
+ if(x.type==='插件')checks.push(['来源市场',x.native],['清单与目录检查',x.capabilities?.join(' · ')||'无可读缓存清单，需在原生目录核实。'])
+ if(x.endpointHost)checks.push(['服务域名',x.endpointHost+' · '+x.serverKey])
+ if(x.type==='MCP')checks.push(['运行方式',[x.transport||'未注明协议',x.runtime&&x.runtime!=='none'?x.runtime:'',/stdio/i.test(x.transport)?'本地进程可访问用户文件，须核对命令和依赖。':/http|sse/i.test(x.transport)?'远程调用会发送数据，须核对目标域名和授权范围。':'需核实服务地址或本地命令。'].filter(Boolean).join(' · ')])
+ report(el,{checks:checks.map(([title,detail])=>({title,detail,level:'info'}))})
+}
+function actions(x,mode){
+
+ const el=$('management');el.replaceChildren()
+ const add=(label,fn)=>{let b=node('button',label);b.onclick=fn;el.append(b);return b}
+ const msg=t=>el.append(node('p',t,'muted'))
+ const live=mine?x:match(x)
+ msg(route(x,live))
+ if(!live&&x.type==='MCP'&&!/stdio/i.test(x.transport))add('配置双端 HTTPS',()=>pairHome('mcp',x))
+ if(!live&&x.type==='技能'&&!origin(x))add('填写技能来源',()=>pairHome('skill',x))
+ async function review(action,item){
+  el.replaceChildren();msg('正在核对来源和文件…');const loading=el.firstChild
+  try{
+   let a=await rpc('review_skill',{action,item})
+   if(active!==x||!el.contains(loading))return
+   el.replaceChildren()
+   msg([a.name+' · '+a.origin,'静态评分 '+a.score+'/100  ·  '+a.files+' 个文件  ·  正文约 '+a.tokens+' Token','需留意：'+(a.flags.join('、')||'未命中预设关键词'),'摘要 '+a.hash.slice(0,16)+'…'].join('\n'))
+   report(el,a)
+   if(a.grade==='block'&&action!=='remove'){msg(explain('高风险拦截'));add('返回',()=>actions(x));return}
+   if(a.paths)msg('文件清单 · '+a.paths.join('、'))
+   const d=node('details');d.append(node('summary','查看技能说明节选'),node('pre',a.preview));el.append(d)
+   msg(action==='remove'?'卸载后保留本机归档。':'仅写入个人技能目录。请先检查说明中的联网、命令或数据外发要求。')
+   const confirm=add(({install:'一键安装',update:'确认更新',remove:'确认卸载',restore:'确认恢复'}[action]),async()=>{
+    el.replaceChildren();msg('正在应用…')
+    let result
+    try{await rpc('apply_skill',{ticket:a.ticket});result='已完成。请在新会话中核实加载状态。'}catch(e){result=e.message||'未确认结果，请刷新清单。'}
+    if(active===x){el.replaceChildren();msg(result)}
+    await refresh()
+   });confirm.className='primary'
+   add('取消',()=>actions(x))
+  }catch(e){if(active===x&&el.contains(loading)){el.replaceChildren();msg(explain(e.message||'评估未完成，请检查来源。'));add('返回',()=>actions(x));if(action==='install')add('审查说明文件',()=>actions(x,'audit'))}}
+ }
+ if(mode==='audit'){
+  const item=mine&&x.type==='技能'&&x.state!=='已归档'?'local:'+x.id:origin(x).startsWith('gh:')&&x.url?'url:'+x.url:origin(x)
+  msg(item?'正在审查 SKILL.md…':'目录信息审查 · 未执行程序或验证连接')
+  metadata(x,el)
+  if(item){
+   const loading=el.firstChild
+   rpc('review_skill',{action:'inspect',item}).then(a=>{
+    if(active!==x||!el.contains(loading))return
+    loading.textContent='说明文件静态审查 · '+a.score+'/100 · 约 '+a.tokens+' Token'
+    report(el,a)
+    if(!live&&origin(x)&&a.grade!=='block')add('检查完整安装包',()=>review('install',origin(x))).className='primary'
+   }).catch(e=>{loading.textContent=e.message||'无法读取说明文件'})
+  }
+  return
+ }
+ if(mode==='install'&&!live&&origin(x))return review('install',origin(x))
+ if(!live&&origin(x))add('双端安装',()=>pairReview('install',origin(x)))
+ add('审查',()=>actions(x,'audit'))
+ if(live){
+  msg((mine?'':'本地相似项 · ')+live.name+' · '+live.state)
+  if(live.owned){
+   if(live.state==='已归档')add('恢复',()=>review('restore',live.id))
+   else{add('检查更新',()=>review('update',live.id));add('卸载并归档',()=>review('remove',live.id))}
+  }else if(live.native){
+   const n=live.id.split('@')[0],url='codex://plugins/install/'+encodeURIComponent(n)+'?marketplace='+encodeURIComponent(live.native)
+   add('在原生目录管理',async()=>{try{const a=await call('ui/open-link',{url});if(a.isError)throw Error()}catch{msg('请在 Codex 插件页查找 '+n)}})
+  }else msg('已有配置由原渠道管理，市场不会覆盖或移除。')
+ }else if(origin(x)){
+  msg('仅本端支持独立文档。双端可选子目录并审核脚本。')
+  add('安装前评估',()=>review('install',origin(x))).className='primary'
+ }else msg(x.type==='MCP'?'服务接入需要单独核对权限与授权。':'该来源仅供发现，请查看上游说明。')
+}
+function show(x,mode){
+ active=x;actions(x,mode);$('detail').scrollTop=0
+ $('title').textContent=x.name;$('description').textContent=x.desc||'暂无简介';$('info').textContent=[x.type,x.group,x.id].filter(Boolean).join(' · ');$('note').textContent=x.hint;$('url').textContent=''
+ $('link').hidden=!x.url;$('link').onclick=async()=>{try{if(!connected||!x.url.startsWith('https://'))throw Error();let a=await call('ui/open-link',{url:x.url});if(a?.isError)throw Error()}catch{$('url').textContent=x.url}}
+ $('detail').showModal()
+}
+$('close').onclick=()=>$('detail').close()
+$('detail').onclose=()=>{active=null}
+const theme=matchMedia('(prefers-color-scheme:dark)')
+theme.onchange=()=>document.documentElement.dataset.theme=theme.matches?'dark':'light';theme.onchange()
+const menus={
+ skills:{local:'✨ 法律与文本精选',tencent:'腾讯 SkillHub（国内直连）',skillsmp:'SkillsMP（中文搜索）',skills_sh:'Skills.sh（热门）',paste:'粘贴 GitHub 链接'},
+ curated:{curated:'法律与文本 MCP'},modelscope:{modelscope:'魔搭 MCP 广场'},
+ registry:{github:'GitHub 官方 MCP',cline:'Cline 严选',official:'Official Registry'},
+ custom:{json:'粘贴 JSON 配置',http:'远程 URL（HTTP）',stdio:'本地命令（Stdio）'},
+ installed:{installed:'本地管理'}}
+const filters={local:{全部精选:'',法律与合同:'法律 合同 诉讼',办公文档:'文档 数据',中文写作:'写作',协同办公:'办公'},curated:{全部:'',法律合规:'法律 合同 诉讼',企业尽调:'企业',文本与文档:'文档 数据',办公协同:'办公',检索与生态:'检索'},installed:{全部:'',技能:'技能',插件:'插件',MCP:'MCP',市场管理:'市场管理',已归档:'已归档'}}
+let tab='skills',source='local',filter='',page=0,more=false
+const button=(t,cls,fn)=>{const b=node('button',t,cls);b.type='button';b.onclick=fn;return b}
+const tabs=[...document.querySelectorAll('[data-tab]')]
+tabs.forEach(b=>b.onclick=()=>select(b.dataset.tab))
+$('btnRefreshAll').onclick=async()=>{$('btnRefreshAll').disabled=true;await refresh();$('btnRefreshAll').disabled=false;$('refreshMsg').textContent=statusMsg||'已刷新本地清单 · '+library.length+' 项'}
+function select(t,k=Object.keys(menus[t])[0]){
+ generation++;tab=t;source=k;filter='';results=[];page=0;more=false;feedback='';mine=t==='installed';remote=!filters[k]&&t!=='custom'
+ tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===t))
+ const opts=Object.entries(menus[t])
+ $('modes').replaceChildren(...opts.map(([key,v])=>button(v,'mode-btn'+(key===k?' active':''),()=>select(t,key))))
+ $('modes').hidden=opts.length===1
+ const custom=t==='custom',paste=k==='paste'
+ $('customArea').hidden=!custom;$('bar').hidden=custom;$('chips').hidden=custom||paste
+ $('banner').className='banner '+(t==='skills'?'banner-success':'banner-info')
+ $('banner').textContent=custom?'仅在本页检查配置结构，不连接、不执行、不写入。请勿粘贴令牌或密码。':mine?'管理通过市场安装的技能。共享技能和原生插件由原渠道维护，已配置不代表服务已连接。':paste?'粘贴公开 GitHub 技能目录或 SKILL.md 链接。先预览，仅本端支持文档，含脚本请用双平台管理。':remote?'点击搜索或热词后才联网。请勿输入案情、姓名或密钥。':'点击「审查」检查技能说明。兼容文档技能选择「双端安装」，在双平台管理中更新或卸载。'
+ if(t==='curated')$('banner').textContent='精选法律与办公 MCP。打开详情可查看授权要求及接入来源。'
+ $('q').value='';$('q').maxLength=paste?300:80;$('q').placeholder=paste?'https://github.com/owner/repo/tree/main/skills/example':remote?'搜索 '+menus[t][k]+'…':mine?'筛选本机技能、插件、MCP…':'筛选精选资源，例如：法律、合同、Word、PDF…'
+ $('go').hidden=!remote;$('go').disabled=false;$('go').textContent=paste?'体检与预览':'搜索'
+ $('chips').replaceChildren()
+ if(custom){
+  $('raw').value='';$('args').value='';$('name').value='';$('args').hidden=k!=='stdio';$('output').hidden=true
+  $('configLabel').textContent={json:'mcpServers JSON（仅一个服务）',http:'HTTPS 服务地址',stdio:'本地程序名称或完整路径'}[k]
+  $('raw').placeholder={json:'{"mcpServers":{"docs":{"url":"https://example.org/mcp"}}}',http:'https://example.org/mcp',stdio:'示例：node'}[k]
+ }else if(!remote){
+  for(const [title,value] of Object.entries(filters[k])){
+   const chip=button(title,'chip'+(!value?' active':''),()=>{filter=value;for(let b of $('chips').children)b.classList.toggle('active',b===chip);render()});$('chips').append(chip)
+  }
+ }else if(!paste){
+  const hot=t==='registry'||k==='skills_sh'?['pdf','docx','legal','search','writing','excel']:['法律','合同','文档','专利','写作','飞书','PDF']
+  if(k==='tencent')hot.unshift('全站热门')
+  for(let v of hot)$('chips').append(button(v,'chip',()=>{$('q').value=v==='全站热门'?'':v;search(false)}))
+ }
+ $('sort').hidden=mine||custom||paste;$('sort').value=''
+ const last=memory.get(k)
+ if(remote&&last&&Date.now()-last.time<300000){results=last.rows.slice();page=last.page;more=last.more;$('q').value=last.query;feedback='上次结果 · 五分钟内复用'}
+ document.querySelector('main').scrollTop=0;render()
+}
+function card(x){
+ const b=node('article','','card'),head=node('div','','card-head'),wrap=node('div','','card-title-wrap'),line=node('div','','card-title-row'),tags=node('div','','card-tags'),foot=node('div','','card-foot')
+ const avatar=node('div',x.name.charAt(0),'card-avatar')
+ avatar.style.background=['#465bc7','#087c78','#8a54bb','#b25c34','#2373ae'][x.name.charCodeAt(0)%5]
+ line.append(node('h3',x.name.replace(/（[a-z0-9_-]+）$/i,''),'card-title'))
+ const state=x.state||(match(x)?'已有相似项':'')
+ if(state)line.append(node('span',state,'badge badge-ok'))
+ wrap.append(line,node('div',x.id,'card-id'));head.append(avatar,wrap)
+ for(let v of [...new Set([x.type,x.group==='其他'?'':x.group,...(x.tags||[])].filter(Boolean))].slice(0,4))tags.append(node('span',v,'tag'))
+ const install=!state&&origin(x)
+ const guide=node('div',route(x,mine?x:match(x)),'install-guide')
+ const meta=node('span',x.author||x.hint||x.state||menus[tab][source],'card-meta')
+ meta.title=meta.textContent
+ foot.append(meta,button('审查','btn btn-sm',()=>show(x,'audit')),button(install?'仅本端':mine||state?'管理':x.type==='技能'?'查看详情':'接入详情','btn btn-sm '+(''),()=>show(x,install?'install':'')))
+ if(install)foot.append(button("双端安装","btn btn-sm btn-primary",()=>pairReview("install",install)))
+ b.append(head,node('p',x.desc||x.id,'card-desc'),tags)
+ if(!mine)b.append(metrics(x))
+ if(!state&&x.type==='MCP'&&!/stdio/i.test(x.transport))foot.lastChild.replaceWith(button('配置 HTTPS','btn btn-sm btn-primary',()=>pairHome('mcp',x)))
+ if(!state&&!install&&x.type==='技能')foot.lastChild.replaceWith(button('手填来源','btn btn-sm',()=>pairHome('skill',x)))
+ b.append(guide,foot);b.onclick=e=>{if(!e.target.closest('button'))show(x)};b.style.cursor='pointer'
+ return b
+}
+function render(){
+ $('finder').sync?.()
+ $('cntSkills').textContent=local.filter(x=>x.type==='技能').length;$('cntCurated').textContent=local.length-Number($('cntSkills').textContent);$('cntInstalled').textContent=library.filter(x=>x.state!=='已归档').length
+ let q=$('q').value.trim().toLowerCase(),base=remote?results:mine?library:local.filter(x=>x.type===(tab==='skills'?'技能':'MCP'))
+ let items=base.filter(x=>(!filter||(mine?[x.type,x.state].includes(filter):filter.split(' ').includes(x.group)))&&(remote||[x.name,x.desc,x.id,x.state,x.group,x.words,...(x.tags||[])].join(' ').toLowerCase().includes(q)))
+ const key=$('sort').value
+ for(const opt of $('sort').options)opt.disabled=!!opt.value&&!items.some(x=>x[opt.value]!=null)
+ if(key)items.sort((a,b)=>(b[key]??-1)-(a[key]??-1))
+ $('grid').replaceChildren();$('empty').hidden=!!items.length||tab==='custom'||source==='paste'
+ $('refreshMsg').textContent=feedback||(mine?statusMsg:'')||(items.length?'共 '+items.length+' 项'+(mine?'':source==='local'?' · 仓库 Star 为精选快照，— 表示未提供':' · — 表示来源未提供'):'')
+ $('empty').textContent=remote&&!page?'输入关键词或点击热词开始搜索。':'没有匹配项，请更换关键词或分类。'
+ $('more').hidden=!more
+ if(tab==='custom')return
+ $('grid').replaceChildren(...items.map(card))
+}
+$('sort').onchange=render
+async function search(next){
+ const query=$('q').value.trim()
+ if(!remote)return
+ if(source==='paste'){
+  if(!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+(\/[\w./-]*)?$/.test(query)){$('refreshMsg').textContent='请输入公开 GitHub 目录或文件链接。';return}
+  show({id:query,name:'GitHub 技能',type:'技能',group:'链接预览',url:query,direct:true,desc:'检查选定目录，遇到多个技能请指定子目录。'});return
+ }
+ if(!query&&source!=='tencent')return
+ const n=++generation;if(!next){results=[];page=0}
+ feedback='检索中…';$('go').disabled=true;more=false;render()
+ try{
+  const r=await rpc('search_market',{source,query,page:page+1});if(n!==generation)return
+  const old=results.length,seen=new Set(results.map(x=>x.id||x.url))
+  for(const x of r.items){const k=x.id||x.url;if(!seen.has(k)){results.push(x);seen.add(k)}}
+  page++;more=r.items.length>=16&&results.length>old&&page<50&&['tencent','skillsmp','modelscope','github','cline'].includes(source)
+  memory.set(source,{time:Date.now(),query,rows:results.slice(),page,more})
+  feedback=results.length>old?'':'没有更多匹配结果'
+ }catch(e){if(n===generation)feedback=e.message||'未能查询此来源'}
+ finally{if(n===generation){$('go').disabled=false;render()}}
+}
+$('q').oninput=()=>{generation++;$('go').disabled=false;results=[];feedback='';page=0;more=false;render()}
+$('bar').onsubmit=e=>{e.preventDefault();search(false)};$('more').onclick=()=>search(true)
+$('check').onclick=()=>{
+ $('output').hidden=false
+ try{
+  let n=$('name').value.trim(),v=$('raw').value.trim(),c
+  if(source==='json'){
+   const entries=Object.entries(JSON.parse(v).mcpServers)
+   if(entries.length!==1)throw Error()
+   ;[n,c]=entries[0]
+  }else c=source==='http'?{url:v}:{command:v,args:$('args').value.split('\n').filter(Boolean)}
+  if(!/^[\w-]{1,60}$/.test(n)||!!c.url===!!c.command||Object.keys(c).some(k=>!['url','command','args'].includes(k)))throw Error()
+  if(c.url){const u=new URL(c.url);if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||c.args)throw Error()}
+  else if(typeof c.command!=='string'||!c.command.trim()||!Array.isArray(c.args||[])||(c.args||[]).some(x=>typeof x!=='string'))throw Error()
+  const text='[mcp_servers.'+n+']\n'+Object.entries(c).map(([k,a])=>k+' = '+JSON.stringify(a)).join('\n')
+  $('output').textContent=(library.some(x=>x.type==='MCP'&&x.id===n)?'同名服务已存在，请勿覆盖。\n':'')+(c.url?'远程服务会接收调用数据，请核验域名。':'本地命令将按当前用户权限运行，请先核对来源。')+'\n\n'+text
+ }catch{$('output').textContent='请核对名称和格式。只支持单个 HTTPS 地址或 command 与 args，不接受凭据及其他字段。'}
+}
+const pairDialog=document.createElement('dialog')
+pairDialog.id='pair-dialog'
+document.body.append(pairDialog)
+const pairStyle=document.createElement('style')
+pairStyle.textContent='#pair-dialog{width:min(540px,94vw);max-height:86vh;overflow:auto;background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-primary);border-radius:16px;padding:20px;margin:auto;box-shadow:0 18px 60px #0002;font-size:13px;line-height:1.65}#pair-dialog::backdrop{background:#17203366}#pair-dialog p{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0}#pair-dialog button{margin:4px 6px 4px 0}#pair-dialog input{width:100%;display:block;background:var(--bg-secondary);color:inherit;border:1px solid var(--border-primary);padding:9px;margin:6px 0;border-radius:8px}#pair-dialog section{border-top:1px solid var(--border-primary);padding:10px 0;margin-top:10px}#pair-dialog h2{font-size:18px}#pair-dialog h3{font-size:14px;overflow-wrap:anywhere}#pair-dialog details{margin:10px 0}#pair-dialog summary{cursor:pointer}'
+document.head.append(pairStyle)
+let pairSeq=0
+function pairEl(tag,text,box=pairDialog){
+ const el=document.createElement(tag);el.textContent=text;box.append(el);return el
+}
+function pairBtn(text,fn,box=pairDialog,primary=false){
+ const b=pairEl('button',text,box);b.type='button';b.className='btn btn-sm'+(primary?' btn-primary':'');b.onclick=fn;return b
+}
+function pairPage(){
+ pairDialog.replaceChildren()
+ if(!pairDialog.open)pairDialog.showModal()
+ pairBtn('关闭',()=>pairDialog.close()).style.float='right'
+ pairEl('h2','双平台安装中心')
+ pairDialog.scrollTop=0
+ return ++pairSeq
+}
+async function pairRequest(action,item=''){
+ const r=await rpc('market_pair',{action,item})
+ if(r.error)throw Error(r.error)
+ return r
+}
+async function pairHome(mode='',entry={}){
+ const seq=pairPage()
+ pairEl('p','Codex + 反重力 · 只管理通过此处安装的项目。原有插件仍由原渠道管理。')
+ const s=pairEl('details','');pairEl('summary','通过 GitHub 链接或腾讯技能标识安装',s)
+ const link=pairEl('input','',s);link.placeholder='GitHub 技能目录网址或 SkillHub slug'
+ pairBtn('选择并检查技能',()=>pairReview('install',(link.value.trim().startsWith('https://')?'url:':'tx:')+link.value.trim()),s)
+ const m=pairEl('details','');pairEl('summary','添加共享 HTTPS MCP',m)
+ pairEl('p','仅限公开服务地址。请勿输入密钥、账号或含令牌的路径。',m)
+ const n=pairEl('input','',m);n.placeholder='服务名（小写字母、数字、短横线）'
+ const u=pairEl('input','',m);u.placeholder='https://example.org/mcp'
+ pairBtn('预览双端配置',()=>pairReview('mcp-install',n.value.trim()+'|'+u.value.trim()),m)
+ if(mode==='mcp'){
+   m.open=true
+   const key=entry.serverKey||entry.id||''
+   if(/^[a-z][a-z0-9-]{0,62}$/.test(key))n.value=key
+   pairEl('p','请从发布方获取 '+entry.name+' 的完整服务地址'+(entry.endpointHost?'，核对域名 '+entry.endpointHost:'')+'。项目主页不能用作服务地址。',m)
+   u.focus()
+ }else if(mode==='skill'){s.open=true;link.focus()}
+ const hint=pairEl('p','读取共享记录…')
+ try{
+  const r=await pairRequest('list')
+  if(seq!==pairSeq)return
+  hint.textContent=r.items.length?'共 '+r.items.length+' 条管理记录':'暂无记录。可从技能卡片选择「双端安装」。'
+  const filters=pairEl('div','');filters.className='pairFilters'
+  const queryBox=pairEl('input','',filters);queryBox.placeholder='按名称查找';queryBox.setAttribute('aria-label','管理记录名称')
+  const scope=pairEl('select','',filters);scope.setAttribute('aria-label','共享状态')
+  for(const label of ['全部记录','双端登记','仅保留一端','已归档或移除','技能','MCP'])pairEl('option',label,scope)
+  const lines=[]
+  function narrow(){
+   let count=0
+   for(const [x,box] of lines){
+    const only=x.status?.startsWith('仅保留')
+    box.hidden=!(x.name.toLowerCase().includes(queryBox.value.trim().toLowerCase())&&[true,x.active,only,!x.active&&!only,x.kind==='技能',x.kind==='MCP'][scope.selectedIndex])
+    if(!box.hidden)count++
+   }
+   hint.textContent='显示 '+count+' / '+lines.length+' 项 · 双端登记 '+lines.filter(([x])=>x.active).length+' 项 · 复检可核对文件与配置'
+  }
+  queryBox.oninput=scope.onchange=narrow
+  for(const x of r.items){
+   const box=pairEl('section',''),mcp=x.kind==='MCP',prefix=mcp?'mcp-':''
+   lines.push([x,box]);pairEl('h3',x.name+' · '+x.kind,box)
+   pairEl('p',(x.active?'Codex 与反重力均已登记':x.status||'已归档')+' · 第 '+x.version+' 次变更 · '+x.by,box)
+   if(x.active){
+    if(mcp){
+     const edit=pairEl('input','',box);edit.value=x.url;edit.setAttribute('aria-label','服务地址')
+     pairBtn('更新双端地址',()=>pairReview('mcp-update',x.name+'|'+edit.value.trim()),box)
+    }else pairBtn('检查双端更新',()=>pairReview('update',x.name),box)
+    const state=pairEl('p','',box)
+    pairBtn('复检',async()=>{try{state.textContent=(await pairRequest(prefix+'verify',x.name)).message}catch(e){state.textContent=e.message}},box)
+    if(x.rollback)pairBtn('回退上一版',()=>pairReview(prefix+'rollback',x.name),box)
+    pairBtn('仅卸载本端',()=>pairReview(prefix+'detach',x.name),box)
+    pairBtn('同时卸载两端',()=>pairReview(prefix+'remove',x.name),box)
+   }else if(!x.status&&!mcp)pairBtn('恢复到两端',()=>pairReview('restore',x.name),box)
+  }
+  narrow()
+ }catch(e){hint.textContent=e.message||'无法读取记录'}
+}
+async function pairReview(action,item){
+ const seq=pairPage()
+ const hint=pairEl('p','检查兼容性和来源…')
+ const op=action.replace('mcp-',''),mcp=action.startsWith('mcp-')
+ const label={install:'双端安装',update:'双端更新',detach:'仅卸载本端',remove:'同时卸载两端',restore:'恢复到两端',rollback:'回退到上一版'}[op]
+ try{
+  const r=await pairRequest(action,item)
+  if(seq!==pairSeq)return
+  if(r.choices){
+   hint.textContent='发现 '+r.total+' 个独立技能，请选择一个预检。'+(r.total>100?'仅显示前 100 个，可粘贴子目录缩小范围。':'')
+   for(const c of r.choices)pairBtn(c.path,()=>pairReview('install',c.origin))
+   return
+  }
+  hint.textContent=r.name+' · '+label+'\n'+r.origin
+  if(mcp)pairEl('p','将变更 Codex 的 MCP 配置和反重力的独立服务插件。未测试连接。远程服务可能接收调用数据，请核对域名及信任范围。')
+  else{
+   pairEl('p','技能 · 静态评分 '+r.score+'/100 · '+r.files+' 个文件 · '+r.tokens+' Token\n需留意 · '+(r.flags.join('、')||'未命中预设关键词')+'\n版本指纹 · '+r.hash.slice(0,16))
+   const d=pairEl('details','');pairEl('summary','审查报告与说明节选',d)
+   pairEl('p',r.paths.join('、')+'\n'+r.checks.map(c=>c.title+' · '+c.detail).join('\n')+'\n'+r.preview,d)
+  }
+  pairEl('p',op==='detach'?'另一端保留独立版本，后续不再同步。':op==='remove'?'两端将同时移除该项目。':'两端将在重新加载后读取同一版本。')
+  const approvals=[]
+  if(!mcp&&op!=='remove'&&op!=='detach'){
+   pairEl('p','依赖与配置（静态推断，不自动安装）\n'+(r.dependencies?.join('\n')||'未识别出明确要求，仍需核对说明。'))
+   for(const [path,body] of Object.entries(r.scripts||{})){
+    const d=pairEl('section','')
+    pairEl('h3',path,d)
+    pairEl('p','安装时不执行。后续运行可能访问文件或网络，请逐行核对来源和权限。',d)
+    const pre=pairEl('pre',body,d)
+    pre.style.cssText='white-space:pre-wrap;max-height:280px;overflow:auto;overflow-wrap:anywhere'
+    const lab=pairEl('label','已审核此脚本并同意安装 ',d)
+    const check=pairEl('input','',lab);check.type='checkbox';check.style.width='auto'
+    approvals.push(check)
+   }
+  }
+  const confirmInstall=pairBtn('确认'+label,async()=>{
+    if(!approvals.every(c=>c.checked))return
+    const id=pairPage(),msg=pairEl('p','正在保存变更…')
+    try{
+     await pairRequest(approvals.length?'commit-reviewed':'commit',r.ticket)
+     if(id!==pairSeq)return
+     msg.textContent='已完成变更。'
+     if(!['remove','detach'].includes(op)){
+      try{msg.textContent+=' '+(await pairRequest((mcp?'mcp-':'')+'verify',r.name)).message}
+      catch(err){msg.textContent+=' 复检未通过 · '+err.message+'。请从双平台管理核对记录。'}
+     }
+     await refresh()
+    }catch(e){msg.textContent=e.message||'请检查记录后再试'}
+    if(id===pairSeq)pairBtn('返回管理',pairHome)
+  },pairDialog,true)
+  if(approvals.length){
+   confirmInstall.disabled=true
+   for(const c of approvals)c.onchange=()=>{confirmInstall.disabled=!approvals.every(x=>x.checked)}
+  }
+ }catch(e){hint.textContent=explain(e.message||'未能完成检查，未安装。')}
+ if(seq===pairSeq)pairBtn('返回管理',pairHome)
+}
+
+
+$('btnRefreshAll').before(pairBtn('双平台管理',pairHome))
+function launchFinder(codex){
+ const root=$('finder'),find=$('need'),kind=$('kindFilter'),ready=$('readyFilter'),auth=$('authFilter')
+ const topics=[['合同审查','合同|协议|contract|agreement'],['法规检索','法规|法条|法律|案例|判例|legal|law'],['论文','论文|学术|文献|paper|academic'],['PDF','pdf|扫描件|ocr'],['办公','办公|表格|excel|word|ppt|docx|xlsx|office'],['微信','微信|公众号|wechat'],['翻译','翻译|translate|translation'],['企业','企业|工商|尽调|company']]
+ const sources=['腾讯 SkillHub','SkillsMP','Skills.sh']
+ let fetched=[],serial=0,limit=12,notice='',browse=false
+ function el(parent,tag,text,fn){
+  const n=document.createElement(tag);n.textContent=text
+  if(fn){n.type='button';n.onclick=fn}
+  parent.append(n);return n
+ }
+ function wrap(x,k,i=-1){
+  const id=(i===0&&x.skill_slug)||x.skill_dir||x.slug||x.id||'',url=x.github_url||x.url||''
+  const gh=/^https:\/\/github\.com\/[\w-]+\/[\w.-]+(?:\/(?:tree|blob)\/[\w./-]+)?\/?$/.test(url.split(/[?#]/)[0])
+  const seen=codex?!!match(x):!!(k==='MCP'?getInstalledDirBySource(x.id):getInstalledSkillDir(x))
+  const origin=k==='MCP'?'':i===-1?'gh:'+id:i===0&&/^[a-z0-9_-]+$/.test(id)?'tx:'+id:gh?'url:'+url.split(/[?#]/)[0]:''
+  const desc=x.desc||x.description_zh||x.description||x.subtitle||'',name=x.name||id||'未命名'
+  const runtime=[x.runtime_need||x.runtime,x.transport_hint||x.transport].filter(v=>v&&v!=='none').join(' · ')
+  const note=x.hint||x.auth_hint||x.badge||'',a= /免密钥|无需(?:配置)?\s*(?:密钥|api[ _-]?key)|免\s*api[ _-]?key/i.test(note)?1:/授权|密钥|token|api[ _-]?key|登录/i.test(note+' '+desc)?2:3
+  const key=gh&&/\/(?:tree|blob)\//.test(url)?url.split(/[?#]/)[0].replace(/\/blob\//,'/tree/').replace(/\/SKILL.md\/?$|\/$|\.git$/,'').replace(/^https:\/\/github.com\/[^/]+\/[^/]+/,v=>v.toLowerCase()):i+'|'+(id||name)
+  return {runtime,x,k,id,name,desc,note,a,seen,origin,key:k+key,labels:[sources[i]||'本地精选'],text:[name,id,desc,...(x.tags||[])].join(' ').toLowerCase(),i}
+ }
+ function draw(){
+  const q=find.value.trim().toLowerCase().normalize('NFKC')
+  const terms=q.replace(/帮我|有没有|可以|想要|我想|找一个|工具|插件|技能|批量|整理|搜索|查找|用来|处理|的/g,' ').split(/\s+/).filter(Boolean)
+  const intents=topics.filter(([name,re])=>new RegExp(re,'i').test(q)||q.includes(name))
+  const pool=codex?local.map(x=>wrap(x,x.type)):[...state.curatedSkills.map(x=>wrap(x,'技能')),...state.curated.map(x=>wrap(x,'MCP'))]
+  const all=new Map()
+  for(const r of pool.concat(fetched.slice().sort((a,b)=>a[1]-b[1]).map(([x,i])=>wrap(x,'技能',i)))){
+   const old=all.get(r.key)
+   if(old){if(!old.labels.includes(r.labels[0]))old.labels.push(...r.labels);old.seen||=r.seen;continue}
+   all.set(r.key,r)
+  }
+  const items=[]
+  for(const r of all.values()){
+   r.mode=r.seen?2:r.origin?1:3
+   const env=$('envFilter').selectedIndex,requirements=r.runtime+' '+r.note+' '+r.desc
+   if(env&&![true,/python|uvx/i.test(requirements),/node|npx|npm/i.test(requirements),/https?|sse/i.test(r.runtime)][env])continue
+   if(kind.selectedIndex&&kind.value!==r.k||ready.selectedIndex&&ready.selectedIndex!==r.mode||auth.selectedIndex&&auth.selectedIndex!==r.a)continue
+   r.score=(q&&r.text.includes(q)?24:0)+terms.filter(t=>r.text.includes(t)).length*6+intents.filter(([,re])=>new RegExp(re,'i').test(r.text)).length*3
+   if(q&&!r.score&&r.labels.length===1&&r.i===-1)continue
+   items.push(r)
+  }
+  items.sort((a,b)=>b.score-a.score||a.mode-b.mode)
+  $('summaryFind').textContent=[items.length?'共 '+items.length+' 项':'没有匹配项，请更换关键词或重置筛选',notice].filter(Boolean).join(' · ')
+  const grid=$('found');grid.replaceChildren()
+  for(const r of items.slice(0,limit)){
+   const box=el(grid,'article','')
+   el(box,'b',r.k+' · '+r.labels.join(' / '))
+   el(box,'h3',r.name)
+   el(box,'p',r.desc||'暂无介绍')
+   const info=el(box,'details','')
+   el(info,'summary',ready.options[r.mode].text+' · '+(r.a===3?'授权待核实':auth.options[r.a].text))
+   el(info,'p',[r.id,r.x.author,r.runtime,r.note,r.desc,r.x.github_url||r.x.url||r.x.modelscope_url].filter(Boolean).join(' · '))
+   const row=el(box,'div','');row.className='frow'
+   if(r.runtime)el(box,'small',r.runtime)
+   if(r.mode===1)el(row,'button','双端预检',()=>pairReview('install',r.origin)).className='major'
+   if(r.seen)el(row,'button','本端管理',()=>codex?select('installed'):switchTab('installed'))
+   if(r.k==='MCP'||r.i===-1)el(row,'button','接入详情',()=>codex?show(r.x):r.k==='MCP'?openModelScopeInstallModal(r.x.id):openSkillPreviewModal(r.x))
+   else el(row,'button','查看来源',()=>{info.open=!info.open})
+  }
+  $('nextFind').hidden=items.length<=limit
+ }
+ function reset(){serial++;fetched=[];notice='';limit=12;draw()}
+ $('classic').onclick=()=>{browse=!browse;sync()}
+ function sync(){
+  const home=!codex||tab==='skills'
+  root.hidden=!home;root.parentElement.classList.toggle('focusFind',home&&!browse)
+  $('discover').hidden=browse;$('classic').textContent=browse?'返回统一搜索':'分来源浏览'
+  if(home&&!browse)draw()
+ }
+ root.sync=sync
+ $('manageBoth').onclick=()=>pairHome()
+ $('nextFind').onclick=()=>{limit+=12;draw()}
+ $('clearFind').onclick=()=>{find.value='';$('envFilter').selectedIndex=kind.selectedIndex=ready.selectedIndex=auth.selectedIndex=0;reset()}
+ for(const [t] of topics.slice(0,6))el($('quick'),'button',t,()=>{find.value=t;reset()})
+ for(const s of [kind,ready,auth,$('envFilter')])s.onchange=()=>{limit=12;draw()}
+ find.oninput=reset
+ find.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();draw()}}
+ $('onlineFind').onclick=async()=>{
+  const query=find.value.trim()
+  if(!query||query.length>80){$('summaryFind').textContent='请填写 1 至 80 字的公开关键词';return}
+  const id=++serial;fetched=[];limit=12;const states=sources.map(s=>s+' 查询中');notice=states.join(' · ');draw()
+  await Promise.all(sources.map(async(s,i)=>{
+   try{
+    const result=codex?await rpc('search_market',{source:['tencent','skillsmp','skills_sh'][i],query,page:1}):await callTool('market_search_skills',{source:['skillhub','skillsmp','skills_sh'][i],query,page:1,limit:16})
+    if(id!==serial)return
+    if(!Array.isArray(result.items)||result.error)throw Error()
+    fetched.push(...result.items.map(x=>[x,i]));states[i]=s+' '+result.items.length
+   }catch{states[i]=s+' 未完成'}
+   if(id===serial){notice=states.join(' · ');draw()}
+  }))
+ }
+ sync()
+}
+
+launchFinder(true)
+select('skills')
+</script></body></html>

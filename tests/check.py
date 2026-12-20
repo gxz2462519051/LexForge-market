@@ -39,5 +39,19 @@ if i.AG == 'quick-commands':
     assert sorted(Counter(x['group'] for x in rows).values()) == [6]*9
     assert all('不编造引文' in x['template'] for x in rows)
 else:
-    assert all(t.count('data-ml-site="https://') == 6 for t in html)
+    assert all(t.count('data-ml-site="https://') == 10 for t in html)
 print('LexForge checks OK')
+
+assert all('lexTask' in t for t in html)
+
+import re
+catalog = root/'antigravity'/i.AG/'server'
+entries = [x for f in ['curated.json','curated_skills.json'] for x in json.loads((catalog/f).read_text('utf8'))]
+ids = {x.get('skill_dir') or x['id'] for x in entries}
+assert len(ids)==26
+for page in html:
+    tasks=json.JSONDecoder().raw_decode(page.split('const lexTasks=',1)[1])[0]
+    assert len(tasks)==6 and {k for group in tasks.values() for k in group}==ids
+for x in entries:
+    if x.get('skill_dir') in ('legal-writing','legal-risk-assessment','chinese-writing'):
+        assert x['subpath'] and x['github_url'].endswith('/tree/'+x['branch']+'/'+x['subpath'])

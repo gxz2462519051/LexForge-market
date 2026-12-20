@@ -1,6 +1,6 @@
 # LexForge · 中文法律插件市场
 
-[English](README_EN.md) · Windows · Codex / Antigravity · MIT · v0.2.1 预览版
+[English](README_EN.md) · Windows · Codex / Antigravity · MIT · v0.3.0 预览版
 
 在同一面板查找法律网站、MCP 服务和 Agent Skills，安装前核对来源、权限与费用。
 
@@ -15,6 +15,14 @@
 | **联网前查看接收方** | **敏感检索词拦截** |
 |:--|:--|
 | ![联网前查看接收方](docs/confirm.png) | ![敏感检索词拦截](docs/privacy.png) |
+
+### 本版新增 · 按任务筛选
+
+选择“合同与风控”等任务可筛选内置目录，再按来源、类型和授权要求缩小范围。在线结果暂未人工分类，切换到“全部任务”后可查看。展开首页的 GitHub 项目入口，可了解离线建库、官方检索和专业技能目录。
+
+![功能示例](docs/feature.png)
+
+[参考项目与实现范围](docs/references.md)
 
 ### 先确定要去哪里
 

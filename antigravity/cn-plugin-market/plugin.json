@@ -2,7 +2,7 @@
   "name": "cn-plugin-market",
   "displayName": "LexForge · 中文法律插件市场",
   "description": "浏览法律资源入口，检索并评估第三方技能与 MCP 服务。",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "打开LexForge · 中文法律插件市场",

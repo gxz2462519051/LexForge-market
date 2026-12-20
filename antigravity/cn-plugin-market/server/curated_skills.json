@@ -243,16 +243,16 @@
       "涉外合规",
       "英文法务"
     ],
-    "description": "Anthropic 官方知识工作插件中的法务风险评估技能，系统化评估商业交易与合规风险并分级提出缓解方案。",
-    "github_url": "https://github.com/anthropics/knowledge-work-plugins",
+    "description": "结合影响程度与发生可能性评估风险，区分需要升级处理的事项。",
+    "github_url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/legal/skills/legal-risk-assessment",
     "repo": "anthropics/knowledge-work-plugins",
     "branch": "main",
-    "subpath": "",
+    "subpath": "legal/skills/legal-risk-assessment",
     "skill_slug": "legal-risk-assessment"
   },
   {
     "id": "anthropics/claude-for-legal/legal-writing",
-    "name": "Anthropic 英文法律写作（legal-writing）",
+    "name": "Anthropic 英文法律写作反馈（legal-writing）",
     "skill_dir": "legal-writing",
     "category": "legal",
     "badge": "涉外文书",
@@ -266,16 +266,16 @@
       "跨境备忘录",
       "涉外合同"
     ],
-    "description": "面向跨境法律业务与英文 Legal Memo、Briefs 和正式函件的专业法律写作技能。",
-    "github_url": "https://github.com/anthropics/claude-for-legal",
+    "description": "检查已有英文法律文稿的结构、分析深度、清晰度与引注格式，不代写或重写原稿。",
+    "github_url": "https://github.com/anthropics/claude-for-legal/tree/main/law-student/skills/legal-writing",
     "repo": "anthropics/claude-for-legal",
     "branch": "main",
-    "subpath": "",
+    "subpath": "law-student/skills/legal-writing",
     "skill_slug": "legal-writing"
   },
   {
     "id": "miantiao-me/aigc-weekly/chinese-writing",
-    "name": "中文写作与润色（chinese-writing）",
+    "name": "中文科技周刊写作与审校（chinese-writing）",
     "skill_dir": "chinese-writing",
     "category": "writing",
     "badge": "中文写作",
@@ -289,11 +289,11 @@
       "去AI味",
       "文章写作"
     ],
-    "description": "专注于自然流畅的中文写作、结构精简与风格打磨，消除翻译腔与模板化 AI 表达。",
-    "github_url": "https://github.com/miantiao-me/aigc-weekly",
+    "description": "针对中文科技周刊进行写作与审稿。用于一般文字润色时需另行核对法律术语。",
+    "github_url": "https://github.com/miantiao-me/aigc-weekly/tree/master/agent/.opencode/skills/chinese-writing",
     "repo": "miantiao-me/aigc-weekly",
-    "branch": "main",
-    "subpath": "",
+    "branch": "master",
+    "subpath": "agent/.opencode/skills/chinese-writing",
     "skill_slug": "chinese-writing"
   },
   {

@@ -1,13 +1,13 @@
 {
   "name": "cn-market-ui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "浏览法律资源入口，检索并评估第三方技能与 MCP 服务。",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "MaomaoLaw · 中文法律插件市场",
+    "displayName": "LexForge · 中文法律插件市场",
     "shortDescription": "中文法律插件市场",
     "longDescription": "浏览法律资源入口，检索并评估第三方技能与 MCP 服务。",
-    "developerName": "MaomaoLaw",
+    "developerName": "LexForge",
     "category": "Productivity",
     "brandColor": "#153858",
     "logo": "./market.svg",

@@ -31,7 +31,7 @@ print("OK")
 
 html = [p.read_text('utf8') for p in root.rglob('*.html') if '.venv' not in p.parts]
 assert len(html) == 2
-assert all('mlStrict' in t and 'mlSignals' in t and 'MaomaoLaw' in t for t in html)
+assert all('mlStrict' in t and 'mlSignals' in t and 'LexForge' in t for t in html)
 if i.AG == 'quick-commands':
     from collections import Counter
     rows = json.loads((root/'antigravity'/i.AG/'server/presets.json').read_text('utf8'))
@@ -40,4 +40,4 @@ if i.AG == 'quick-commands':
     assert all('不编造引文' in x['template'] for x in rows)
 else:
     assert all(t.count('data-ml-site="https://') == 6 for t in html)
-print('MaomaoLaw checks OK')
+print('LexForge checks OK')

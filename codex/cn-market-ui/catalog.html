@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>MaomaoLaw · 中文法律插件市场</title>
+<title>LexForge · 中文法律插件市场</title>
 <style>
   :root {
     --bg-primary: var(--color-background-primary, #ffffff);
@@ -999,14 +999,14 @@
     <div class="topbar-main">
       <div class="brand-row">
         <div class="brand">
-          <div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#122c48"/><g fill="none" stroke="#f3ce87" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 23V11l12 7a24 24 0 0 1 14 0l12-7v12"/><path d="M12 30l20-7 20 7-20 7zM12 38l20 7 20-7M12 46l20 7 20-7"/></g></svg></div>
+          <div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#102b46"/><path d="M16 13h8v30h22v8H16z" fill="#fff"/><path d="M30 13h21v7H30zm0 13h15v7H30z" fill="#e7bb70"/><circle cx="50" cy="47" r="6" fill="#e7bb70"/></svg></div>
           <div>
-            <h1 class="brand-title">MaomaoLaw · 中文法律插件市场</h1>
+            <h1 class="brand-title">LexForge · 中文法律插件市场</h1>
             <p class="brand-sub">浏览法律资源入口，检索并评估第三方技能与 MCP 服务。</p>
           </div>
         </div>
         <div class="status-bar" id="runtimeBar">
-          <span class="env-pill"><span class="env-dot ok"></span>Codex · 0.2.0</span>
+          <span class="env-pill"><span class="env-dot ok"></span>Codex · 0.2.1</span>
           <button class="btn btn-sm" id="btnRefreshAll" title="重新扫描本地插件、个人技能与运行环境">↻ 刷新状态</button>
         </div>
       </div>
@@ -1110,7 +1110,7 @@ let remote=false,group='全部',results=[],seq=0,generation=0,feedback='',connec
 function post(o){parent.postMessage({jsonrpc:'2.0',...o},'*')}
 function call(method,params){return new Promise((resolve,reject)=>{const id=++seq;const t=setTimeout(()=>{pending.delete(id);reject(Error())},65000);pending.set(id,m=>{clearTimeout(t);m.error?reject(Error()):resolve(m.result)});post({method,params,id})})}
 addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data;if(!m||m.jsonrpc!=='2.0')return;if(!m.method&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id)}else if(m.method==='ui/resource-teardown')post({id:m.id,result:{}})})
-if(window!==parent)call('ui/initialize',{appInfo:{name:'cn-market-ui',version:'0.2.0'},appCapabilities:{},protocolVersion:'2026-01-26'}).then(()=>{connected=true;post({method:'ui/notifications/initialized',params:{}});if(!initial)refresh()}).catch(()=>{})
+if(window!==parent)call('ui/initialize',{appInfo:{name:'cn-market-ui',version:'0.2.1'},appCapabilities:{},protocolVersion:'2026-01-26'}).then(()=>{connected=true;post({method:'ui/notifications/initialized',params:{}});if(!initial)refresh()}).catch(()=>{})
 function node(tag,text,cls){let n=document.createElement(tag);n.textContent=text||'';if(cls)n.className=cls;return n}
 let mine=false,library=__INVENTORY__,active=null,statusMsg=''
 const initial=library, memory=new Map()

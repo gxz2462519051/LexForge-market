@@ -1,10 +1,20 @@
-# MaomaoLaw · Chinese Legal Plugin Market
+# LexForge · Chinese Legal Plugin Market
 
 Browse six website shortcuts separately from installable MCP and Skill entries. Combined search sends the same query to SkillHub, SkillsMP and Skills.sh after confirmation. Service fees, authentication and third-party code require independent review.
 
 The interface checks common sensitive text patterns by default. It cannot inspect attachments, enforce host policies or replace professional review. Use redacted examples only.
 
-![Demo with simulated host](docs/preview.png)
+![LexForge Overview](docs/preview.png)
+
+*Codex interface in a simulated host with public catalog entries or fictional examples. Click an image to enlarge.*
+
+| **Filter by task** | **Browse MCP entries** |
+|:--|:--|
+| ![Filter by task](docs/filter.png) | ![Browse MCP entries](docs/sources.png) |
+
+| **Review online destinations** | **Check sensitive queries** |
+|:--|:--|
+| ![Review online destinations](docs/confirm.png) | ![Check sensitive queries](docs/privacy.png) |
 
 Search MCP servers and Agent Skills in Chinese. Review third-party code before installing. Online queries go to the selected provider. Dual installs can modify both hosts.
 

@@ -16,7 +16,7 @@ G=Path(__file__).resolve().parent/'server'
 URI='ui://cn-market-ui/catalog-v5.html'
 ICON='data:image/svg+xml;base64,'+base64.b64encode((HERE/'market.svg').read_bytes()).decode()
 ICONS=[dict(src=ICON,mimeType='image/svg+xml')]
-TITLE='MaomaoLaw · 中文法律插件市场'
+TITLE='LexForge · 中文法律插件市场'
 SOURCES=['tencent','skillsmp','skills_sh','github','official','cline','modelscope']
 logging.disable(logging.CRITICAL)
 sys.stdin.reconfigure(encoding='utf-8')
@@ -80,12 +80,12 @@ def resource():
     return (HERE/'catalog.html').read_text('utf-8-sig').replace('__ICON__',ICON).replace('__INVENTORY__',inv).replace('__DATA__',data)
 META={'ui':{'resourceUri':URI,'visibility':['app']},'openai/ui':{'entrypoints':[{'type':'global'}]}}
 MIME='text/html;profile=mcp-app'
-TOOLS=[dict(name='browse',title=TITLE,description='打开MaomaoLaw · 中文法律插件市场',icons=ICONS,inputSchema={'type':'object','properties':{},'additionalProperties':False},annotations={'readOnlyHint':True,'openWorldHint':False},_meta=META),
+TOOLS=[dict(name='browse',title=TITLE,description='打开LexForge · 中文法律插件市场',icons=ICONS,inputSchema={'type':'object','properties':{},'additionalProperties':False},annotations={'readOnlyHint':True,'openWorldHint':False},_meta=META),
 dict(name='search_market',title='在线搜索',description='根据用户选择的公开来源检索工具',inputSchema={'type':'object','properties':{'source':{'type':'string','enum':SOURCES},'page':{'type':'integer','minimum':1,'maximum':50},'query':{'type':'string','minLength':0,'maxLength':80}},'required':['source','query'],'additionalProperties':False},annotations={'readOnlyHint':True,'openWorldHint':True},_meta={'ui':{'visibility':['app']}})]
 for name,title,props in [('market_pair','双平台安装管理',['action','item']),('inventory','读取本地清单',[]),('review_skill','评估技能',['action','item']),('apply_skill','确认技能变更',['ticket'])]:
     TOOLS.append(dict(name=name,title=title,description=title,inputSchema=dict(type='object',properties={k:dict(type='string') for k in props},required=props,additionalProperties=False),annotations=dict(readOnlyHint=name not in ('market_pair','apply_skill'),destructiveHint=name in ('market_pair','apply_skill'),openWorldHint=name in ('market_pair','review_skill')),_meta={'ui':{'visibility':['app']}}))
 def handle(m,p):
-    if m=='initialize':return dict(protocolVersion=p.get('protocolVersion','2025-06-18'),capabilities={'tools':{},'resources':{}},serverInfo=dict(name='cn-market-ui',version='0.2.0',title=TITLE,icons=ICONS))
+    if m=='initialize':return dict(protocolVersion=p.get('protocolVersion','2025-06-18'),capabilities={'tools':{},'resources':{}},serverInfo=dict(name='cn-market-ui',version='0.2.1',title=TITLE,icons=ICONS))
     if m=='ping':return {}
     if m=='tools/list':return dict(tools=TOOLS)
     if m=='resources/list':return dict(resources=[dict(uri=URI,name=TITLE,mimeType=MIME)])

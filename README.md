@@ -1,12 +1,20 @@
 # LexForge · 中文法律插件市场
 
-[English](README_EN.md) · Windows · Codex / Antigravity · MIT · v0.3.0 预览版
+[English](README_EN.md) · Windows · Codex / Antigravity · MIT · v0.4.0 预览版
 
 在同一面板查找法律网站、MCP 服务和 Agent Skills，安装前核对来源、权限与费用。
 
+法律资源导航与第三方仓库入口默认收起，保密开关始终可见。先按任务和来源查找，展开「更多筛选」可限定类型、接入方式、授权和环境。收起后仍显示已启用的筛选数。
+
+| Codex | Antigravity |
+|:--:|:--:|
+| ![Codex](docs/codex.png) | ![Antigravity](docs/antigravity.png) |
+
+![Legal resources](docs/resources.png)
+
 ![LexForge 法律资源导航与本地目录](docs/preview.png)
 
-*Codex 面板在模拟宿主中运行，使用公开目录或虚构示例。点击图片可查看大图。*
+*双端面板在模拟宿主中运行，使用公开目录或虚构示例。点击图片可查看大图。*
 
 | **按需求筛选工具** | **浏览 MCP 精选目录** |
 |:--|:--|

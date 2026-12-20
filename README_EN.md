@@ -4,9 +4,17 @@ Browse six website shortcuts separately from installable MCP and Skill entries. 
 
 The interface checks common sensitive text patterns by default. It cannot inspect attachments, enforce host policies or replace professional review. Use redacted examples only.
 
+Expand the legal resources menu for external websites. Filter by task and source, then expand more filters for type, integration, authorization and environment.
+
+| Codex | Antigravity |
+|:--:|:--:|
+| ![Codex](docs/codex.png) | ![Antigravity](docs/antigravity.png) |
+
+![Legal resources](docs/resources.png)
+
 ![LexForge Overview](docs/preview.png)
 
-*Codex interface in a simulated host with public catalog entries or fictional examples. Click an image to enlarge.*
+*Both interfaces in simulated hosts with public catalog entries or fictional examples. Click an image to enlarge.*
 
 | **Filter by task** | **Browse MCP entries** |
 |:--|:--|

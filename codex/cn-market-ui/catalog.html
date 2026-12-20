@@ -992,7 +992,62 @@
 .brand-logo svg,.brand-icon svg{width:100%;height:100%}
 @media(max-width:500px){.ml-bar{padding:10px 12px}.ml-links{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-links button{font-size:12px;padding:5px}.brand-title{font-size:14px!important}}
 </style>
-<style>.lex-links{border-top:1px solid #62788b;margin-top:9px;padding-top:8px}.lex-links summary{cursor:pointer;color:#f4d293}.lex-links p{margin:6px 0}</style></head>
+<style>.lex-links{border-top:1px solid #62788b;margin-top:9px;padding-top:8px}.lex-links summary{cursor:pointer;color:#f4d293}.lex-links p{margin:6px 0}</style><style>
+:root {--lf-ink:#183c5a;--lf-soft:#eff4f8;--lf-gold:#94631d;--lf-safe:#226b54;--accent:#214c70;--accent-hover:#153951;--accent-soft:#eaf2f9;--text-primary:#192f43;--text-secondary:#53687a;--text-tertiary:#637789}
+:root[data-theme=dark]{--lf-ink:#b7d9fa;--lf-soft:#243544;--lf-gold:#eabe78;--lf-safe:#91d9ba;--accent:#36658b;--accent-hover:#345877;--accent-soft:#263f56;--text-primary:#e7eef6;--text-secondary:#c3d0df;--text-tertiary:#a7bccc}
+.brand-title{color:var(--text-primary);letter-spacing:0}
+.ml-bar{background:var(--bg-primary);border:1px solid var(--border-primary);border-radius:9px;color:var(--text-primary);box-shadow:none}
+.ml-bar b,.ml-bar button,.ml-bar .lex-links summary{color:var(--lf-ink)}
+.ml-bar button{border-color:var(--border-primary);background:var(--bg-primary)}
+.ml-bar button:hover{background:var(--lf-soft)}
+.ml-bar small,.ml-bar .lex-links p{color:var(--text-secondary)}
+.ml-bar label{color:var(--lf-safe);font-weight:500}
+.ml-bar input{accent-color:var(--lf-safe)}
+.tabs .tab-btn.active{color:var(--lf-ink);background:var(--lf-soft)}
+
+.ml-bar .ml-links span{color:var(--lf-gold);font-size:11px}
+.ml-bar .ml-links button{text-align:left;padding:7px 10px;border-radius:6px}
+.ml-bar .lex-links{border-color:var(--border-primary)}
+.ml-bar .lex-links summary{font-size:12px}
+#finder .major{background:#183c5a}
+#finder #need{background:var(--lf-soft);border-radius:7px}
+#finder #quick button{border:0;background:var(--lf-soft);color:var(--lf-ink);padding:5px 10px}
+#finder .lfFilters{margin:10px 0;color:var(--text-secondary)}
+.lfFilters summary{cursor:pointer;font-weight:500;color:var(--lf-ink)}
+#finder .lfFilters select{flex:1;min-width:125px}
+#found article{border-radius:9px;gap:7px;padding:13px;box-shadow:none}
+#found h3{color:var(--lf-ink)}
+#summaryFind{margin:9px 0}
+#found article:hover{border-color:var(--lf-ink)}
+#finder button:hover{color:var(--lf-ink);background:var(--lf-soft)}
+@media(max-width:680px){
+ .brand-sub{display:none}
+ .ml-bar{padding:9px 10px}
+ .ml-bar #lfResources>.ml-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .ml-bar .ml-links button{font-size:12px;padding:5px}
+ #finder strong{font-size:15px}
+ #finder .frow{gap:5px}
+ #finder button{padding:7px 6px;font-size:12px}
+ #finder #need{min-width:120px}
+ #finder #quick{gap:3px}
+ #finder #quick button{padding:5px}
+ #finder select{flex:1;min-width:105px}
+ #found{grid-template-columns:minmax(0,1fr)}
+}
+#lfResources[hidden]{display:none}
+#lfResources{margin-top:8px}
+.content>.ml-bar{border:0;margin-bottom:10px;background:var(--lf-soft);padding:7px 12px}
+#lfSites{font-weight:600;margin-right:auto;background:none;border:0;padding-left:0}
+#finder .lfFilters{display:inline-block;margin:0}
+#summaryFind{display:inline-block;margin-left:12px;overflow-wrap:anywhere;max-width:95%}
+#found{margin-top:5px}
+@media(max-width:680px){
+ #mainTabs.tabs{display:flex;flex-wrap:wrap;gap:4px;overflow:visible;height:auto}
+ #mainTabs.tabs button.tab-btn{padding:6px 5px;font-size:12px;min-width:0}
+ #runtimeBar.status-bar{gap:4px;flex-wrap:wrap}
+ #runtimeBar .env-pill{font-size:11px;padding:3px 6px}
+}
+</style></head>
 <body>
 <div class="app-shell">
   <header class="topbar">
@@ -1006,16 +1061,16 @@
           </div>
         </div>
         <div class="status-bar" id="runtimeBar">
-          <span class="env-pill"><span class="env-dot ok"></span>Codex · 0.3.0</span>
+          <span class="env-pill"><span class="env-dot ok"></span>Codex · 0.4.0</span>
           <button class="btn btn-sm" id="btnRefreshAll" title="重新扫描本地插件、个人技能与运行环境">↻ 刷新状态</button>
         </div>
       </div>
 
       <nav class="tabs" id="mainTabs">
-        <button class="tab-btn active" data-tab="skills">⚡ Skills 技能市场 <span class="tab-count" id="cntSkills">0</span></button>
+        <button class="tab-btn active" data-tab="skills">技能市场 <span class="tab-count" id="cntSkills">0</span></button>
         <button class="tab-btn" data-tab="curated">法律与文本 MCP <span class="tab-count" id="cntCurated">0</span></button>
         <button class="tab-btn" data-tab="modelscope">魔搭 MCP 广场</button>
-        <button class="tab-btn" data-tab="registry">🌍 国际多源市场</button>
+        <button class="tab-btn" data-tab="registry">国际市场</button>
         <button class="tab-btn" data-tab="custom">自定义 MCP</button>
         <button class="tab-btn" data-tab="installed">已安装管理 <span class="tab-count" id="cntInstalled">0</span></button>
       </nav>
@@ -1023,13 +1078,13 @@
   </header>
 
 <main class="content">
-<section class="ml-bar"><div><b>法律资源导航</b><label><input type="checkbox" checked id="mlStrict">保密模式</label></div><div class="ml-links"><button type="button" data-ml-site="https://flk.npc.gov.cn/"><span>官方 · 法规</span>国家法律法规数据库 ↗</button><button type="button" data-ml-site="https://rmfyalk.court.gov.cn/"><span>官方 · 案例</span>人民法院案例库 ↗</button><button type="button" data-ml-site="https://wenshu.court.gov.cn/"><span>官方 · 裁判文书</span>中国裁判文书网 ↗</button><button type="button" data-ml-site="https://www.gsxt.gov.cn/"><span>官方 · 企业</span>国家企业信用信息公示系统 ↗</button><button type="button" data-ml-site="https://www.pkulaw.com/"><span>专业数据库 · 可能收费</span>北大法宝 ↗</button><button type="button" data-ml-site="https://www.faxin.cn/"><span>专业数据库 · 可能收费</span>法信 ↗</button></div><small>以上仅为网站入口，未接入账户。下方可搜索插件。保密模式拦截含常见敏感格式的检索词。</small><details class="lex-links"><summary>GitHub 法律项目参考 · 4 个外部仓库</summary><p>仅提供链接。未安装或审计第三方代码，请先核对来源、许可和数据流向。</p><div class="ml-links"><button data-ml-site="https://github.com/tlgzs/china-law-search">离线法条检索 ↗<span>需另下载数据库，核对数据版本</span></button><button data-ml-site="https://github.com/ZongziForu/cn-law-hub">官方来源检索 ↗<span>联网查原文，检查生效状态</span></button><button data-ml-site="https://github.com/THUYRan/Legal-Skills-Chinese">中文法律推理 ↗<span>按能力查找，留意非商业及禁止演绎条款</span></button><button data-ml-site="https://github.com/lawve-ai/awesome-legal-skills">国际法律技能目录 ↗<span>按业务领域浏览，逐项核对法域与许可</span></button></div><small></small></details></section><section id="finder" aria-label="跨来源搜索">
+<section class="ml-bar"><div><button type="button" id="lfSites" aria-controls="lfResources" aria-expanded="false">法律资源导航 ▾</button><label><input type="checkbox" checked id="mlStrict">保密模式</label></div><div id="lfResources" hidden><div class="ml-links"><button type="button" data-ml-site="https://flk.npc.gov.cn/"><span>官方 · 法规</span>国家法律法规数据库 ↗</button><button type="button" data-ml-site="https://rmfyalk.court.gov.cn/"><span>官方 · 案例</span>人民法院案例库 ↗</button><button type="button" data-ml-site="https://wenshu.court.gov.cn/"><span>官方 · 裁判文书</span>中国裁判文书网 ↗</button><button type="button" data-ml-site="https://www.gsxt.gov.cn/"><span>官方 · 企业</span>国家企业信用信息公示系统 ↗</button><button type="button" data-ml-site="https://www.pkulaw.com/"><span>专业数据库 · 可能收费</span>北大法宝 ↗</button><button type="button" data-ml-site="https://www.faxin.cn/"><span>专业数据库 · 可能收费</span>法信 ↗</button></div><small>以上仅为网站入口，未接入账户。下方可搜索插件。保密模式拦截含常见敏感格式的检索词。</small><details class="lex-links"><summary>GitHub 法律项目参考 · 4 个外部仓库</summary><p>仅提供链接。未安装或审计第三方代码，请先核对来源、许可和数据流向。</p><div class="ml-links"><button data-ml-site="https://github.com/tlgzs/china-law-search">离线法条检索 ↗<span>需另下载数据库，核对数据版本</span></button><button data-ml-site="https://github.com/ZongziForu/cn-law-hub">官方来源检索 ↗<span>联网查原文，检查生效状态</span></button><button data-ml-site="https://github.com/THUYRan/Legal-Skills-Chinese">中文法律推理 ↗<span>按能力查找，留意非商业及禁止演绎条款</span></button><button data-ml-site="https://github.com/lawve-ai/awesome-legal-skills">国际法律技能目录 ↗<span>按业务领域浏览，逐项核对法域与许可</span></button></div><small></small></details></div></section><section id="finder" aria-label="跨来源搜索">
 <div class="frow"><strong>查找技能与服务</strong><button id="classic">分来源浏览</button><button id="manageBoth">双端管理</button></div>
 <div id="discover">
 <div class="frow"><input id="need" type="search" placeholder="想完成什么？例如 审查合同、批量整理 PDF" aria-label="输入需求"><button class="major" id="onlineFind">联网搜索</button></div>
 <small>输入即查本地。联网将关键词发送至腾讯 SkillHub、SkillsMP、Skills.sh，请勿输入敏感信息。</small>
 <div class="frow" id="quick"></div>
-<div class="frow"><select id="lexTask" aria-label="法律任务"><option value="">全部任务</option><option>法规与案例</option><option>合同与风控</option><option>受理与起草</option><option>企业尽调</option><option>文档与数据</option><option>协作与接入</option></select><select id="lexSource" aria-label="目录来源"><option>全部来源</option><option>本地精选</option><option>在线结果</option></select><select id="kindFilter" aria-label="类型"><option>全部类型</option><option>技能</option><option>MCP</option></select><select id="readyFilter" aria-label="接入方式"><option>全部状态</option><option>可双端预检</option><option>本端已有匹配</option><option>需单独接入</option></select><select id="authFilter" aria-label="授权要求"><option>全部授权</option><option>注明免密钥</option><option>提及授权</option><option>待核实</option></select><select id="envFilter" aria-label="环境线索"><option>全部环境</option><option>提及 Python</option><option>提及 Node.js</option><option>HTTP 或 SSE</option></select><button id="clearFind">重置</button></div>
+<div class="frow"><select id="lexTask" aria-label="法律任务"><option value="">全部任务</option><option>法规与案例</option><option>合同与风控</option><option>受理与起草</option><option>企业尽调</option><option>文档与数据</option><option>协作与接入</option></select><select id="lexSource" aria-label="目录来源"><option>全部来源</option><option>本地精选</option><option>在线结果</option></select><button id="clearFind">重置</button></div><details class="lfFilters"><summary>更多筛选</summary><div class="frow"><select id="kindFilter" aria-label="类型"><option>全部类型</option><option>技能</option><option>MCP</option></select><select id="readyFilter" aria-label="接入方式"><option>全部状态</option><option>可双端预检</option><option>本端已有匹配</option><option>需单独接入</option></select><select id="authFilter" aria-label="授权要求"><option>全部授权</option><option>注明免密钥</option><option>提及授权</option><option>待核实</option></select><select id="envFilter" aria-label="环境线索"><option>全部环境</option><option>提及 Python</option><option>提及 Node.js</option><option>HTTP 或 SSE</option></select></div></details>
 <div role="status" id="summaryFind"></div><div id="found"></div><button id="nextFind">查看更多</button>
 </div></section>
 
@@ -1110,7 +1165,7 @@ let remote=false,group='全部',results=[],seq=0,generation=0,feedback='',connec
 function post(o){parent.postMessage({jsonrpc:'2.0',...o},'*')}
 function call(method,params){return new Promise((resolve,reject)=>{const id=++seq;const t=setTimeout(()=>{pending.delete(id);reject(Error())},65000);pending.set(id,m=>{clearTimeout(t);m.error?reject(Error()):resolve(m.result)});post({method,params,id})})}
 addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data;if(!m||m.jsonrpc!=='2.0')return;if(!m.method&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id)}else if(m.method==='ui/resource-teardown')post({id:m.id,result:{}})})
-if(window!==parent)call('ui/initialize',{appInfo:{name:'cn-market-ui',version:'0.3.0'},appCapabilities:{},protocolVersion:'2026-01-26'}).then(()=>{connected=true;post({method:'ui/notifications/initialized',params:{}});if(!initial)refresh()}).catch(()=>{})
+if(window!==parent)call('ui/initialize',{appInfo:{name:'cn-market-ui',version:'0.4.0'},appCapabilities:{},protocolVersion:'2026-01-26'}).then(()=>{connected=true;post({method:'ui/notifications/initialized',params:{}});if(!initial)refresh()}).catch(()=>{})
 function node(tag,text,cls){let n=document.createElement(tag);n.textContent=text||'';if(cls)n.className=cls;return n}
 let mine=false,library=__INVENTORY__,active=null,statusMsg=''
 const initial=library, memory=new Map()
@@ -1531,6 +1586,12 @@ async function pairReview(action,item){
 
 $('btnRefreshAll').before(pairBtn('双平台管理',pairHome))
 function launchFinder(codex){
+ const sites=$('lfSites'),resources=$('lfResources')
+ sites.onclick=()=>{
+   resources.hidden=!resources.hidden
+   sites.setAttribute('aria-expanded',String(!resources.hidden))
+   sites.textContent=resources.hidden?'法律资源导航 ▾':'法律资源导航 ▴'
+ }
  const lexTasks={
   "法规与案例": [
     "legal-research",
@@ -1594,6 +1655,8 @@ function launchFinder(codex){
   return {runtime,x,k,id,name,desc,note,a,seen,origin,key:k+key,labels:[sources[i]||'本地精选'],text:[name,id,desc,...(x.tags||[])].join(' ').toLowerCase(),i}
  }
  function draw(){
+   const count=[kind,ready,auth,$('envFilter')].filter(el=>el.selectedIndex>0).length
+   root.querySelector('.lfFilters summary').textContent=count?'更多筛选 · 已启用 '+count+' 项':'更多筛选'
   const q=find.value.trim().toLowerCase().normalize('NFKC')
   const terms=q.replace(/帮我|有没有|可以|想要|我想|找一个|工具|插件|技能|批量|整理|搜索|查找|用来|处理|的/g,' ').split(/\s+/).filter(Boolean)
   const intents=topics.filter(([name,re])=>new RegExp(re,'i').test(q)||q.includes(name))

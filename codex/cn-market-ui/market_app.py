@@ -13,7 +13,7 @@ def pair_run(action,item):
     market_pair.SIDE='Codex'
     return market_pair.run(action,item)
 G=Path(__file__).resolve().parent/'server'
-URI='ui://cn-market-ui/catalog-v5.html'
+URI='ui://cn-market-ui/catalog-v6.html'
 ICON='data:image/svg+xml;base64,'+base64.b64encode((HERE/'market.svg').read_bytes()).decode()
 ICONS=[dict(src=ICON,mimeType='image/svg+xml')]
 TITLE='LexForge · 中文法律插件市场'
@@ -85,7 +85,7 @@ dict(name='search_market',title='在线搜索',description='根据用户选择�
 for name,title,props in [('market_pair','双平台安装管理',['action','item']),('inventory','读取本地清单',[]),('review_skill','评估技能',['action','item']),('apply_skill','确认技能变更',['ticket'])]:
     TOOLS.append(dict(name=name,title=title,description=title,inputSchema=dict(type='object',properties={k:dict(type='string') for k in props},required=props,additionalProperties=False),annotations=dict(readOnlyHint=name not in ('market_pair','apply_skill'),destructiveHint=name in ('market_pair','apply_skill'),openWorldHint=name in ('market_pair','review_skill')),_meta={'ui':{'visibility':['app']}}))
 def handle(m,p):
-    if m=='initialize':return dict(protocolVersion=p.get('protocolVersion','2025-06-18'),capabilities={'tools':{},'resources':{}},serverInfo=dict(name='cn-market-ui',version='0.3.0',title=TITLE,icons=ICONS))
+    if m=='initialize':return dict(protocolVersion=p.get('protocolVersion','2025-06-18'),capabilities={'tools':{},'resources':{}},serverInfo=dict(name='cn-market-ui',version='0.4.0',title=TITLE,icons=ICONS))
     if m=='ping':return {}
     if m=='tools/list':return dict(tools=TOOLS)
     if m=='resources/list':return dict(resources=[dict(uri=URI,name=TITLE,mimeType=MIME)])

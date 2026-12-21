@@ -2016,6 +2016,14 @@ def _warmup_background() -> None:
         pass
 
 
+@mcp.tool(name="lex_preferences", title="界面偏好", meta={"ui":{"visibility":["app"]}})
+async def lex_preferences(payload: str = "") -> CallToolResult:
+    from lexprefs import preferences
+    result = preferences('Antigravity', payload)
+    return CallToolResult(content=[TextContent(type='text',text=result.get('error','完成'))],
+                          structured_content=result)
+
+
 def main() -> None:
     global _DATA_DIR
     parser = argparse.ArgumentParser(description="Antigravity LexForge · 中文法律插件市场 MCP Server")

@@ -1,6 +1,8 @@
 ![LexForge · Legal Plugin Market](docs/cover-en.png)
 
-**[Download v0.4.0 preview](https://github.com/gxz2462519051/LexForge-market/releases/tag/v0.4.0)**　·　[Install](#install)　·　[26 tools](docs/catalog.md)　·　[Gallery](#gallery)　·　[简体中文](README.md)
+Windows beta · Exit the host and back up first. Open Setup.cmd with PowerShell 7 installed or use ./install.ps1 Codex -Check and -Upgrade separately. Settings are local per host. Screenshots may show the previous version. Desktop host verification pending.
+
+**v0.5.0-beta.1**　·　[Install](#install)　·　[26 tools](docs/catalog.md)　·　[Gallery](#gallery)　·　[简体中文](README.md)
 
 > **Read-only MCP tested** · WorkBuddy 5.13.1 (bundled CLI 2.185.0) and DeepSeek Harness 0.3.0-rc.4 (headless)
 >
@@ -14,18 +16,20 @@ Choose **合同与风控** and **本地精选**. A review skill helps compare ob
 
 ![Filter the local catalog by legal task](docs/feature.png)
 
+![Tool details](docs/detail.png)
+
 The [catalog](docs/catalog.md) contains 14 skills and 12 MCP entries. Typing filters the built-in catalog. Confirming a combined online search sends the same query to Tencent SkillHub, SkillsMP and Skills.sh. Six website shortcuts open independently. Some databases require a separate subscription.
 
 ## Install
 
-Download the [Windows preview](https://github.com/gxz2462519051/LexForge-market/releases/tag/v0.4.0), extract it and open PowerShell 7 in the project directory. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. Choose one target below, then restart the host. Codex requires MCP Apps and a CLI with plugin support.
+Extract this beta and open PowerShell 7 in the project directory. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. Choose one target below, then restart the host. Codex requires MCP Apps and a CLI with plugin support.
 
 | Host | Command |
 |---|---|
 | Codex | `./install.ps1 Codex` |
 | Antigravity | `./install.ps1 Antigravity` |
 
-Back up before upgrading. Run `./uninstall.ps1` with the same target using the previous package. User data is retained locally. Never share backups.
+Back up before upgrading. Use -Upgrade for managed installations. User data is retained locally. Never share backups.
 
 ## Gallery
 

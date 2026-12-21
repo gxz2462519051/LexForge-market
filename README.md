@@ -1,6 +1,10 @@
 ![LexForge · 中文法律插件市场](docs/cover.png)
 
-**[下载 v0.4.0 预览版](https://github.com/gxz2462519051/LexForge-market/releases/tag/v0.4.0)**　·　[安装指南](#安装)　·　[26 项技能与 MCP 服务](docs/catalog.md)　·　[界面预览](#界面预览)　·　[English](README_EN.md)
+中文法律插件市场采用宽屏分类导航。可收藏本地精选、查看工具详情并选择记住筛选条件。检索词及在线结果不随偏好保存。
+
+Windows 测试版，请先退出宿主并备份。安装下方依赖后双击 Setup.cmd，默认只检查。命令行使用 ./install.ps1 Codex -Check 检查，换成 -Upgrade 升级受管副本。可替换为 Antigravity。失败时尝试恢复，旧环境和暂存目录保留在本机。界面偏好按宿主分别存于 ~/.zh-assist/settings，备份和日志请勿分享。部分配图沿用旧版，真实宿主待验收。
+
+**v0.5.0-beta.1**　·　[安装指南](#安装)　·　[26 项技能与 MCP 服务](docs/catalog.md)　·　[界面预览](#界面预览)　·　[English](README_EN.md)
 
 > **只读 MCP 实测通过**　WorkBuddy 5.13.1 内置引擎 · DeepSeek Harness 0.3.0-rc.4 headless
 >
@@ -22,6 +26,8 @@
 
 ![按合同与风控筛选本地工具](docs/feature.png)
 
+![查看插件详情](docs/detail.png)
+
 ## 什么时候需要联网
 
 - **查本地目录**　键入关键词即可筛选。展开「更多筛选」可限定类型、接入方式、授权和运行环境。
@@ -30,14 +36,14 @@
 
 ## 安装
 
-从[发布页](https://github.com/gxz2462519051/LexForge-market/releases/tag/v0.4.0) 下载 **LexForge-market-0.4.0.zip**，解压后在项目根目录打开 PowerShell 7。先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，运行 `uv python install 3.12`。按使用的宿主选择一行执行。
+解压本测试包后在项目根目录打开 PowerShell 7。先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，运行 `uv python install 3.12`。按使用的宿主选择一行执行。
 
 | 宿主 | 安装命令 | 需要的功能 |
 |---|---|---|
 | Codex | `./install.ps1 Codex` | 支持 MCP Apps 和 `codex plugin` 的 CLI |
 | Antigravity | `./install.ps1 Antigravity` | 支持本地插件 |
 
-安装后重启宿主，在插件列表检查是否启用。已有旧版请先备份，用旧安装包的卸载脚本停用，避免覆盖已有目录。
+安装后重启宿主，在插件列表检查是否启用。
 
 ## 界面预览
 
@@ -99,7 +105,7 @@ Codex 支持技能管理和 MCP 配置预览。Antigravity 还支持 MCP 检测�
 
 ## 卸载与更新
 
-退出宿主，运行 `./uninstall.ps1 Codex` 或将参数替换为对应的安装目标。安装脚本创建的目录将转入 `~/.zh-assist/backups`，环境和用户数据保留在本机。更新时卸载旧版再安装新版。备份可能含私密信息，切勿分享。
+退出宿主，运行 `./uninstall.ps1 Codex` 或将参数替换为对应的安装目标。安装脚本创建的目录将转入 `~/.zh-assist/backups`，环境和用户数据保留在本机。更新时使用 -Upgrade。备份可能含私密信息，切勿分享。
 
 ## 开发
 

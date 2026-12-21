@@ -1047,6 +1047,23 @@
  #runtimeBar.status-bar{gap:4px;flex-wrap:wrap}
  #runtimeBar .env-pill{font-size:11px;padding:3px 6px}
 }
+</style><style>
+#lfNav,#finder:has(#discover[hidden]) #lfNav{display:none}
+@media(min-width:1024px){
+ #finder:has(#lfNav):has(#discover:not([hidden])){position:relative;padding-left:184px;min-height:360px}
+ #finder #lfNav{display:grid;gap:6px;position:absolute;left:16px;top:18px;width:144px}
+ #finder #lfNav button{padding:10px;text-align:left;border:0;background:transparent}
+ #finder #lfNav [aria-pressed=true]{background:var(--lf-soft);color:var(--lf-ink);font-weight:600}
+ #finder:has(#lfNav):has(#discover:not([hidden])) #lexTask{display:none}
+}
+#lfDetail{margin:0 0 0 auto;border:0;border-left:1px solid var(--border-primary);background:var(--bg-primary);color:var(--text-primary);padding:24px;width:min(480px,100%);height:100%;max-height:100%;overflow:auto;overflow-wrap:anywhere}
+#lfDetail::backdrop{background:#10263f44}
+#lfDetail h2{font-size:18px;margin:14px 0}
+#lfDetail dt{font-weight:600;color:var(--lf-ink);margin:14px 0 4px}
+#lfDetail dd{margin:0;line-height:1.6}
+#finder #lfOnly[aria-pressed=true]{background:var(--lf-soft);color:var(--lf-ink);font-weight:bold}
+#lfStatus{color:var(--lf-gold)}
+#finder #lfRemember{vertical-align:middle}
 </style></head>
 <body>
 <div class="app-shell">
@@ -1061,7 +1078,7 @@
           </div>
         </div>
         <div class="status-bar" id="runtimeBar">
-          <span class="env-pill"><span class="env-dot ok"></span>Codex · 0.4.0</span>
+          <span class="env-pill"><span class="env-dot ok"></span>Codex · 0.5.0-beta.1</span>
           <button class="btn btn-sm" id="btnRefreshAll" title="重新扫描本地插件、个人技能与运行环境">↻ 刷新状态</button>
         </div>
       </div>
@@ -1081,9 +1098,13 @@
 <section class="ml-bar"><div><button type="button" id="lfSites" aria-controls="lfResources" aria-expanded="false">法律资源导航 ▾</button><label><input type="checkbox" checked id="mlStrict">保密模式</label></div><div id="lfResources" hidden><div class="ml-links"><button type="button" data-ml-site="https://flk.npc.gov.cn/"><span>官方 · 法规</span>国家法律法规数据库 ↗</button><button type="button" data-ml-site="https://rmfyalk.court.gov.cn/"><span>官方 · 案例</span>人民法院案例库 ↗</button><button type="button" data-ml-site="https://wenshu.court.gov.cn/"><span>官方 · 裁判文书</span>中国裁判文书网 ↗</button><button type="button" data-ml-site="https://www.gsxt.gov.cn/"><span>官方 · 企业</span>国家企业信用信息公示系统 ↗</button><button type="button" data-ml-site="https://www.pkulaw.com/"><span>专业数据库 · 可能收费</span>北大法宝 ↗</button><button type="button" data-ml-site="https://www.faxin.cn/"><span>专业数据库 · 可能收费</span>法信 ↗</button></div><small>以上仅为网站入口，未接入账户。下方可搜索插件。保密模式拦截含常见敏感格式的检索词。</small><details class="lex-links"><summary>GitHub 法律项目参考 · 4 个外部仓库</summary><p>仅提供链接。未安装或审计第三方代码，请先核对来源、许可和数据流向。</p><div class="ml-links"><button data-ml-site="https://github.com/tlgzs/china-law-search">离线法条检索 ↗<span>需另下载数据库，核对数据版本</span></button><button data-ml-site="https://github.com/ZongziForu/cn-law-hub">官方来源检索 ↗<span>联网查原文，检查生效状态</span></button><button data-ml-site="https://github.com/THUYRan/Legal-Skills-Chinese">中文法律推理 ↗<span>按能力查找，留意非商业及禁止演绎条款</span></button><button data-ml-site="https://github.com/lawve-ai/awesome-legal-skills">国际法律技能目录 ↗<span>按业务领域浏览，逐项核对法域与许可</span></button></div><small></small></details></div></section><section id="finder" aria-label="跨来源搜索">
 <div class="frow"><strong>查找技能与服务</strong><button id="classic">分来源浏览</button><button id="manageBoth">双端管理</button></div>
 <div id="discover">
+<div role="status" id="lfStatus" hidden></div>
+<dialog id="lfDetail"><form method="dialog"><button type="submit">关闭</button></form><h2></h2><dl></dl></dialog>
 <div class="frow"><input id="need" type="search" placeholder="想完成什么？例如 审查合同、批量整理 PDF" aria-label="输入需求"><button class="major" id="onlineFind">联网搜索</button></div>
 <small>输入即查本地。联网将关键词发送至腾讯 SkillHub、SkillsMP、Skills.sh，请勿输入敏感信息。</small>
 <div class="frow" id="quick"></div>
+<div class="frow"><button id="lfOnly" aria-pressed="false">☆ 我的收藏</button>
+<label><input id="lfRemember" type="checkbox"> 记住筛选条件</label><small>不保存检索词，不自动联网</small></div>
 <div class="frow"><select id="lexTask" aria-label="法律任务"><option value="">全部任务</option><option>法规与案例</option><option>合同与风控</option><option>受理与起草</option><option>企业尽调</option><option>文档与数据</option><option>协作与接入</option></select><select id="lexSource" aria-label="目录来源"><option>全部来源</option><option>本地精选</option><option>在线结果</option></select><button id="clearFind">重置</button></div><details class="lfFilters"><summary>更多筛选</summary><div class="frow"><select id="kindFilter" aria-label="类型"><option>全部类型</option><option>技能</option><option>MCP</option></select><select id="readyFilter" aria-label="接入方式"><option>全部状态</option><option>可双端预检</option><option>本端已有匹配</option><option>需单独接入</option></select><select id="authFilter" aria-label="授权要求"><option>全部授权</option><option>注明免密钥</option><option>提及授权</option><option>待核实</option></select><select id="envFilter" aria-label="环境线索"><option>全部环境</option><option>提及 Python</option><option>提及 Node.js</option><option>HTTP 或 SSE</option></select></div></details>
 <div role="status" id="summaryFind"></div><div id="found"></div><button id="nextFind">查看更多</button>
 </div></section>
@@ -1165,7 +1186,7 @@ let remote=false,group='全部',results=[],seq=0,generation=0,feedback='',connec
 function post(o){parent.postMessage({jsonrpc:'2.0',...o},'*')}
 function call(method,params){return new Promise((resolve,reject)=>{const id=++seq;const t=setTimeout(()=>{pending.delete(id);reject(Error())},65000);pending.set(id,m=>{clearTimeout(t);m.error?reject(Error()):resolve(m.result)});post({method,params,id})})}
 addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data;if(!m||m.jsonrpc!=='2.0')return;if(!m.method&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id)}else if(m.method==='ui/resource-teardown')post({id:m.id,result:{}})})
-if(window!==parent)call('ui/initialize',{appInfo:{name:'cn-market-ui',version:'0.4.0'},appCapabilities:{},protocolVersion:'2026-01-26'}).then(()=>{connected=true;post({method:'ui/notifications/initialized',params:{}});if(!initial)refresh()}).catch(()=>{})
+if(window!==parent)call('ui/initialize',{appInfo:{name:'cn-market-ui',version:'0.5.0-beta.1'},appCapabilities:{},protocolVersion:'2026-01-26'}).then(()=>{connected=true;post({method:'ui/notifications/initialized',params:{}});void lfLoad();if(!initial)refresh()}).catch(()=>{})
 function node(tag,text,cls){let n=document.createElement(tag);n.textContent=text||'';if(cls)n.className=cls;return n}
 let mine=false,library=__INVENTORY__,active=null,statusMsg=''
 const initial=library, memory=new Map()
@@ -1585,6 +1606,69 @@ async function pairReview(action,item){
 
 
 $('btnRefreshAll').before(pairBtn('双平台管理',pairHome))
+// Persist only explicitly selected preferences. Never retry stale writes automatically.
+let lfRev=null,lfQueue=Promise.resolve(),lfDirty=false
+const lfPrefs={}
+async function lfRequest(payload=''){
+  const answer=await (await call('tools/call',{name:'lex_preferences',arguments:{payload}}))?.structuredContent
+  if(!answer?.ok||answer.version!==1)throw Error(answer?.error||'设置服务未连接')
+  return answer
+}
+async function lfLoad(){
+  try{
+    const result=await lfRequest()
+    if(lfDirty)return
+    lfRev=result.rev
+    Object.assign(lfPrefs,result.values)
+    lfRestore()
+    if(result.restored)lfNotice('已恢复上一份设置，请核对。')
+  }catch(e){lfNotice('仅本次有效 · '+e.message)}
+}
+function lfNotice(message){
+  const note=document.getElementById('lfStatus')
+  note.hidden=false;note.textContent=message
+}
+function lfSave(patch){
+  lfDirty=true
+  Object.assign(lfPrefs,patch)
+  const values=JSON.parse(JSON.stringify(patch))
+  lfQueue=lfQueue.then(async()=>{
+    if(lfRev===null){lfNotice('偏好未写入，请重新打开面板后重试。');return}
+    try{
+      const result=await lfRequest(JSON.stringify({rev:lfRev,values}))
+      lfRev=result.rev
+      document.getElementById('lfStatus').hidden=true
+    }catch(e){lfRev=null;lfNotice('未保存 · '+e.message)}
+  })
+}
+
+const lfControls=['lexTask','lexSource','kindFilter','readyFilter','authFilter','envFilter']
+let lfOnly=false
+function lfRestore(){
+ const p=lfPrefs
+ $('lfRemember').checked=!!p.remember
+ if(p.remember&&p.filters&&!$('need').value)lfControls.forEach((id,i)=>$(id).selectedIndex=p.filters[i])
+ $('finder').sync()
+}
+function lfRememberFilters(){
+ if(!$('lfRemember').checked)return
+ const filters=lfControls.map(id=>$(id).selectedIndex)
+ if(filters[1]===2)filters[1]=0
+ lfSave({remember:true,filters})
+}
+function lfFavorite(r){return (lfPrefs.stars||[]).includes(r.key)}
+function lfInspect(r){
+ const modal=$('lfDetail')
+ modal.querySelector('h2').textContent=r.name
+ const dl=modal.querySelector('dl');dl.replaceChildren()
+ for(const [title,v] of [['类型',r.k],['目录来源',r.labels.join(' / ')],['用途',r.desc],['运行环境',r.runtime],['授权与费用',r.note],['项目地址',r.x.github_url||r.x.url||r.x.modelscope_url],['标识',r.id]]){
+   const dt=document.createElement('dt'),dd=document.createElement('dd')
+   dt.textContent=title;dd.textContent=v||'需向提供方核实';dl.append(dt,dd)
+ }
+ modal.showModal()
+}
+
+
 function launchFinder(codex){
  const sites=$('lfSites'),resources=$('lfResources')
  sites.onclick=()=>{
@@ -1655,6 +1739,8 @@ function launchFinder(codex){
   return {runtime,x,k,id,name,desc,note,a,seen,origin,key:k+key,labels:[sources[i]||'本地精选'],text:[name,id,desc,...(x.tags||[])].join(' ').toLowerCase(),i}
  }
  function draw(){
+  const navBox=$('lfNav')
+  if(navBox)Array.from(navBox.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===$('lexTask').selectedIndex)))
    const count=[kind,ready,auth,$('envFilter')].filter(el=>el.selectedIndex>0).length
    root.querySelector('.lfFilters summary').textContent=count?'更多筛选 · 已启用 '+count+' 项':'更多筛选'
   const q=find.value.trim().toLowerCase().normalize('NFKC')
@@ -1669,6 +1755,7 @@ function launchFinder(codex){
   }
   const items=[]
   for(const r of all.values()){
+   if(lfOnly&&!lfFavorite(r))continue
    const task=$('lexTask').value, src=$('lexSource').selectedIndex
    if(task&&(r.i!==-1||!lexTasks[task].includes(r.id)))continue
    if(src===1&&r.i!==-1||src===2&&r.i===-1&&r.labels.length===1)continue
@@ -1695,6 +1782,12 @@ function launchFinder(codex){
    el(info,'summary',ready.options[r.mode].text+' · '+(r.a===3?'授权待核实':auth.options[r.a].text))
    el(info,'p',[r.id,r.x.author,r.runtime,r.note,r.desc,r.x.github_url||r.x.url||r.x.modelscope_url].filter(Boolean).join(' · '))
    const row=el(box,'div','');row.className='frow'
+   if(r.i===-1)el(row,'button',lfFavorite(r)?'★ 已收藏':'☆ 收藏',()=>{
+    const stars=new Set(lfPrefs.stars||[])
+    if(stars.has(r.key))stars.delete(r.key);else stars.add(r.key)
+    lfSave({stars:[...stars]});draw()
+   })
+   el(row,'button','查看信息',()=>lfInspect(r))
    if(r.runtime)el(box,'small',r.runtime)
    if(r.mode===1)el(row,'button','双端预检',()=>pairReview('install',r.origin)).className='major'
    if(r.seen)el(row,'button','本端管理',()=>codex?select('installed'):switchTab('installed'))
@@ -1712,14 +1805,33 @@ function launchFinder(codex){
   if(home&&!browse)draw()
  }
  root.sync=sync
+ const nav=document.createElement('nav')
+ nav.id='lfNav';nav.setAttribute('aria-label','法律任务')
+ for(const opt of $('lexTask').options){
+  const b=document.createElement('button')
+  b.textContent=opt.textContent;b.type='button'
+  b.onclick=()=>{$('lexTask').selectedIndex=opt.index;$('lexTask').dispatchEvent(new Event('change'))}
+  nav.append(b)
+ }
+ root.prepend(nav)
+ $('lfOnly').onclick=()=>{
+   lfOnly=!lfOnly
+   $('lfOnly').setAttribute('aria-pressed',String(lfOnly))
+   $('lfOnly').textContent=lfOnly?'★ 仅收藏':'☆ 我的收藏'
+   draw()
+ }
+ $('lfRemember').onchange=()=>{
+   if($('lfRemember').checked)lfRememberFilters()
+   else lfSave({remember:false,filters:[0,0,0,0,0,0]})
+ }
  $('manageBoth').onclick=()=>pairHome()
  $('nextFind').onclick=()=>{limit+=12;draw()}
- $('clearFind').onclick=()=>{find.value='';$('lexTask').selectedIndex=$('lexSource').selectedIndex=$('envFilter').selectedIndex=kind.selectedIndex=ready.selectedIndex=auth.selectedIndex=0;reset()}
+ $('clearFind').onclick=()=>{lfOnly=false;$('lfOnly').setAttribute('aria-pressed','false');$('lfOnly').textContent='☆ 我的收藏';find.value='';$('lexTask').selectedIndex=$('lexSource').selectedIndex=$('envFilter').selectedIndex=kind.selectedIndex=ready.selectedIndex=auth.selectedIndex=0;lfRememberFilters();reset()}
  for(const [t] of topics.slice(0,6))el($('quick'),'button',t,()=>{find.value=t;reset()})
  for(const s of [kind,ready,auth,$('envFilter'),$('lexTask'),$('lexSource')])s.onchange=()=>{
    if(s===$('lexTask')&&s.value&&$('lexSource').selectedIndex===2)$('lexSource').selectedIndex=1
    if(s===$('lexSource')&&s.selectedIndex===2)$('lexTask').selectedIndex=0
-   limit=12;draw()
+   lfRememberFilters();limit=12;draw()
   }
  find.oninput=reset
  find.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();draw()}}

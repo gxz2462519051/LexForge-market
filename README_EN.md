@@ -2,6 +2,10 @@
 
 **[Download v0.4.0 preview](https://github.com/gxz2462519051/LexForge-market/releases/tag/v0.4.0)**　·　[Install](#install)　·　[26 tools](docs/catalog.md)　·　[Gallery](#gallery)　·　[简体中文](README.md)
 
+> **Read-only MCP tested** · WorkBuddy 5.13.1 (bundled CLI 2.185.0) and DeepSeek Harness 0.3.0-rc.4 (headless)
+>
+> Both runtimes returned 54 template entries, one complete sample template and 26 catalog entries on Windows using a local model stub. Desktop UI and live models were not tested. [Separate example and setup](https://github.com/gxz2462519051/LexForge-sidebar/tree/main/examples/readonly-mcp) · Not included in the v0.4.0 GUI release.
+
 Open the market in a wide workspace in Codex or Antigravity to compare tools side by side, check access requirements and manage installed plugins.
 
 ## Find the right tool for a contract

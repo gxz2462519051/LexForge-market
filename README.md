@@ -2,6 +2,10 @@
 
 **[下载 v0.4.0 预览版](https://github.com/gxz2462519051/LexForge-market/releases/tag/v0.4.0)**　·　[安装指南](#安装)　·　[26 项技能与 MCP 服务](docs/catalog.md)　·　[界面预览](#界面预览)　·　[English](README_EN.md)
 
+> **只读 MCP 实测通过**　WorkBuddy 5.13.1 内置引擎 · DeepSeek Harness 0.3.0-rc.4 headless
+>
+> 两端均已核对 54 条模板索引、1 份合同模板全文和 26 条工具目录。测试使用本机模拟模型，未验证桌面界面或真实模型。[查看独立接入示例与测试记录](https://github.com/gxz2462519051/LexForge-sidebar/tree/main/examples/readonly-mcp)，v0.4.0 图形版安装包不含此组件。
+
 在 Codex 或 Antigravity 的宽屏工作区打开市场，按任务筛选工具，并排比较来源和授权要求，再管理已安装的插件。
 
 ## 想审合同，先找对工具

@@ -1,0 +1,11 @@
+{
+  "name": "lexforge-market-beta",
+  "displayName": "LexForge 法律插件市场〔测试版〕",
+  "description": "LexForge 开源中文法律插件市场重构测试版（v0.6）：39 项精选法律/文档/检索工具、5 套法律场景套装、0 Token 中文意图搜索、右侧详情体检抽屉与隔离安全安装管理。",
+  "version": "0.6.0-beta.1",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 LexForge 法律插件市场〔测试版〕，浏览合同审查与法条检索工具",
+    "在 LexForge 法律插件市场查看诉讼案件梳理场景套装"
+  ]
+}

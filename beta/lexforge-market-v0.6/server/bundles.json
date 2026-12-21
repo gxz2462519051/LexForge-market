@@ -1,0 +1,97 @@
+[
+  {
+    "id": "bundle-contract-redline",
+    "name": "合同审查与红线修订套装",
+    "badge": "实务高频",
+    "audience": "商事律师 / 企业法务",
+    "summary": "覆盖从 NDA 快速分流、六维度深度审合同、调取标准范本、核验现行法条到在原 Word 文档上输出修订留痕的完整闭环。",
+    "highlights": [
+      "支持甲方/乙方多立场 P0-P3 风险分级",
+      "离线核验民法典等现行法条，零外泄防幻觉",
+      "直接输出带修订留痕与批注的 Word 交付件"
+    ],
+    "items": [
+      "contract-review",
+      "triage-nda",
+      "docx",
+      "THUboran/china-law-mcp",
+      "fatianshi/fts-contract-template"
+    ]
+  },
+  {
+    "id": "bundle-litigation-workflow",
+    "name": "诉讼案件梳理与文书起草套装",
+    "badge": "诉讼专精",
+    "audience": "争议解决律师 / 律师助理",
+    "summary": "把散乱案情材料转化为唯一事实底稿，联动防幻觉法规与司法案例检索，按三段式起草起诉状与律师函并排版为规范中文公文。",
+    "highlights": [
+      "先理清事实底稿与时间线，再检索再起草",
+      "强制核验法条与裁判案例，杜绝编造条号案号",
+      "内置中文公文级 Word 排版能力"
+    ],
+    "items": [
+      "legal-intake",
+      "legal-research",
+      "legal-drafting",
+      "bisheng-docx",
+      "jufaai/jufa-mcp-server"
+    ]
+  },
+  {
+    "id": "bundle-due-diligence",
+    "name": "企业背景与商业尽调套装",
+    "badge": "尽调提效",
+    "audience": "非诉律师 / 投融资法务",
+    "summary": "整合企业工商涉诉风控、合同相对方主体核验、复杂扫描卷宗解析与动态公式表格测算，快速产出可复核的尽调底稿。",
+    "highlights": [
+      "一键穿透企业工商、股权与失信涉诉风险",
+      "精准解析复杂多栏 PDF 与财务附表",
+      "带动态公式的 Excel 尽调清单与违约金测算"
+    ],
+    "items": [
+      "TianYanCha/tyc-mcp",
+      "Damocles24/Legal-assistant-skills",
+      "docling-project/docling-mcp",
+      "pdf",
+      "xlsx"
+    ]
+  },
+  {
+    "id": "bundle-academic-citation",
+    "name": "法学论文与规范引注套装",
+    "badge": "学术研究",
+    "audience": "法学研究者 / 硕博研究生",
+    "summary": "打通本机 Zotero 文献库、纯本地中国法条核验、多格式文档转换与中文去 AI 味审校，让法学论文写作更严谨高效。",
+    "highlights": [
+      "直连本机 Zotero 文献库检索论文与笔记",
+      "23,995 条现行法条离线精准校验防错引",
+      "支持 Markdown / Word / PDF / LaTeX 无损互转"
+    ],
+    "items": [
+      "legal-research",
+      "THUboran/china-law-mcp",
+      "cookjohn/zotero-mcp",
+      "@vivekVells/mcp-pandoc",
+      "chinese-writing"
+    ]
+  },
+  {
+    "id": "bundle-compliance-crossborder",
+    "name": "企业合规与涉外法务套装",
+    "badge": "涉外合规",
+    "audience": "涉外律师 / 隐私与合规官",
+    "summary": "兼顾国内个保法/网安法与海外 GDPR/CCPA 监管框架，配套风险矩阵评估、谈判红线审查、标准工单回复与英文法律文稿审校。",
+    "highlights": [
+      "覆盖个保法、网安法与跨境数据合规清单",
+      "红黄绿三级风险矩阵与强制升级闸门",
+      "专业英文法律备忘录结构与表达审校"
+    ],
+    "items": [
+      "compliance",
+      "legal-risk-assessment",
+      "review-contract",
+      "legal-writing",
+      "Ansvar-Systems/chinese-law-mcp"
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "app": {
+      "command": "<PLUGIN_DIR>/.venv/Scripts/python.exe",
+      "args": [
+        "<PLUGIN_DIR>/market_app.py"
+      ]
+    }
+  }
+}

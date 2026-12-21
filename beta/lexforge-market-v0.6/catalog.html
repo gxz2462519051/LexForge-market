@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LexForge · 中文法律插件市场〔测试版〕</title>
+<style>
+:root {
+  --bg-canvas: var(--color-background-secondary, #f6f8fa);
+  --bg-surface: var(--color-background-primary, #ffffff);
+  --bg-subtle: var(--color-background-tertiary, #eef2f6);
+  --text-primary: var(--color-text-primary, #111827);
+  --text-secondary: var(--color-text-secondary, #4b5563);
+  --text-muted: var(--color-text-tertiary, #6b7280);
+  --border: var(--color-border-primary, #e2e8f0);
+  --border-soft: var(--color-border-secondary, #eef2f6);
+  --accent: #0f766e;
+  --accent-hover: #0d5f59;
+  --accent-soft: rgba(15, 118, 110, 0.10);
+  --accent-ring: rgba(15, 118, 110, 0.24);
+  --info: #2563eb;
+  --info-soft: rgba(37, 99, 235, 0.10);
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.12);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.11);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.10);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
+  --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-drawer: -12px 0 36px rgba(15, 23, 42, 0.14);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font: var(--font-sans, "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif);
+  --mono: ui-monospace, "Cascadia Code", "Consolas", monospace;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: var(--color-background-secondary, #111318);
+  --bg-surface: var(--color-background-primary, #181b22);
+  --bg-subtle: var(--color-background-tertiary, #222631);
+  --text-primary: var(--color-text-primary, #f1f5f9);
+  --text-secondary: var(--color-text-secondary, #cbd5e1);
+  --text-muted: var(--color-text-tertiary, #94a3b8);
+  --border: var(--color-border-primary, #2a303d);
+  --border-soft: var(--color-border-secondary, #202530);
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-ring: rgba(45, 212, 191, 0.30);
+  --info: #60a5fa;
+  --info-soft: rgba(96, 165, 250, 0.14);
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.15);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-drawer: -14px 0 40px rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg-canvas); color: var(--text-primary);
+  font-family: var(--font); font-size: 13.5px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* 整体壳层：固定顶栏 + 独立滚动内容区 */
+.shell { display: flex; flex-direction: column; height: 100vh; width: 100%; max-width: 100vw; overflow: hidden; }
+
+/* 顶栏 */
+.topbar {
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 56px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand img { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; }
+.brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.beta-pill {
+  font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+}
+
+.nav-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.nav-tab {
+  border: none; background: transparent; color: var(--text-secondary);
+  padding: 8px 13px; border-radius: var(--radius-sm); font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px; transition: all .15s;
+  white-space: nowrap;
+}
+.nav-tab:hover { background: var(--bg-subtle); color: var(--text-primary); }
+.nav-tab.active { background: var(--accent-soft); color: var(--accent); }
+.nav-badge {
+  font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+  background: var(--bg-subtle); color: var(--text-secondary);
+}
+.nav-tab.active .nav-badge { background: var(--accent); color: #fff; }
+[data-theme="dark"] .nav-tab.active .nav-badge { color: #0b1615; }
+
+.top-actions { display: flex; align-items: center; gap: 6px; position: relative; }
+.icon-btn {
+  border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-secondary);
+  height: 32px; padding: 0 10px; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 500;
+  transition: all .15s; white-space: nowrap;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--text-primary); background: var(--bg-subtle); }
+.icon-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.icon-btn.ai-btn {
+  border-color: var(--accent-ring); background: var(--accent-soft); color: var(--accent); font-weight: 600;
+}
+.icon-btn.ai-btn:hover { background: var(--accent); color: #fff; }
+[data-theme="dark"] .icon-btn.ai-btn:hover { color: #091312; }
+
+/* 法律资源导航弹出层 */
+.popover {
+  position: absolute; top: 40px; right: 0; z-index: 40;
+  width: 280px; background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-hover); padding: 10px;
+}
+.popover-title { font-size: 12px; font-weight: 700; color: var(--text-muted); padding: 4px 8px 6px; }
+.popover a, .popover button.pop-link {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  text-decoration: none; color: var(--text-primary); background: transparent; border: none;
+  padding: 7px 8px; border-radius: 7px; font-size: 12.5px; text-align: left;
+}
+.popover a:hover, .popover button.pop-link:hover { background: var(--bg-subtle); color: var(--accent); }
+.popover small { color: var(--text-muted); font-size: 11px; }
+
+/* 次级紧凑工具栏（发现/联网/已安装共用） */
+.subbar {
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 10px 20px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+.toolbar-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.search-wrap {
+  flex: 1; min-width: 220px; position: relative; display: flex; align-items: center;
+}
+.search-wrap svg {
+  position: absolute; left: 11px; width: 15px; height: 15px; color: var(--text-muted); pointer-events: none;
+}
+.search-input {
+  width: 100%; height: 36px; padding: 0 32px 0 34px;
+  border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: var(--bg-canvas); color: var(--text-primary);
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--bg-surface); }
+.search-clear {
+  position: absolute; right: 7px; border: none; background: transparent; color: var(--text-muted);
+  width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+.search-clear:hover { background: var(--bg-subtle); color: var(--text-primary); }
+
+.select-sm {
+  height: 36px; padding: 0 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-primary);
+  font-size: 12.5px; outline: none;
+}
+.select-sm:focus { border-color: var(--accent); }
+
+.chips-row {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.cat-chip {
+  border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-secondary);
+  padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 5px; transition: all .15s;
+}
+.cat-chip:hover { border-color: var(--accent); color: var(--text-primary); }
+.cat-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+[data-theme="dark"] .cat-chip.active { color: #081514; }
+.cat-chip .cnt { opacity: .75; font-size: 11px; }
+
+.intent-bar {
+  font-size: 12px; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.intent-tag {
+  background: var(--accent-soft); color: var(--accent); padding: 1px 7px; border-radius: 999px; font-weight: 600; font-size: 11.5px;
+}
+
+/* 主滚动区 */
+.main-scroll {
+  flex: 1; overflow-y: auto; padding: 18px 20px 28px;
+}
+.container { max-width: 1320px; margin: 0 auto; }
+
+/* 隔离安全轻提示条（极简一行，不抢主视觉） */
+.sandbox-note {
+  margin-bottom: 14px; padding: 7px 12px; border-radius: var(--radius-sm);
+  background: var(--bg-surface); border: 1px solid var(--border-soft);
+  color: var(--text-muted); font-size: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.sandbox-note strong { color: var(--text-secondary); font-weight: 600; }
+
+/* 工具卡片网格 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+  gap: 14px;
+}
+.card {
+  min-width: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px 16px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--shadow-card);
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-ring);
+}
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-ico-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.card-ico {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.card-ico.mcp { background: var(--info-soft); color: var(--info); }
+.card-top-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+.pill {
+  font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+}
+.pill-local { background: var(--ok-soft); color: var(--ok); }
+.pill-cloud { background: var(--info-soft); color: var(--info); }
+.pill-key { background: var(--warn-soft); color: var(--warn); }
+.pill-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+.pill-protected { background: var(--warn-soft); color: var(--warn); }
+
+.star-btn {
+  border: none; background: transparent; color: var(--text-muted);
+  width: 26px; height: 26px; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+}
+.star-btn:hover { background: var(--bg-subtle); color: #eab308; }
+.star-btn.starred { color: #eab308; }
+
+.card-title {
+  margin: 0; font-size: 14.5px; font-weight: 700; color: var(--text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card-sub {
+  font-size: 12px; color: var(--text-muted); margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card-desc {
+  margin: 0; font-size: 12.8px; color: var(--text-secondary); line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  min-height: 40px;
+}
+.card-foot {
+  margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-soft);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.tag-list { display: flex; align-items: center; gap: 5px; overflow: hidden; }
+.tag {
+  font-size: 11px; padding: 2px 7px; border-radius: 6px;
+  background: var(--bg-subtle); color: var(--text-secondary); white-space: nowrap;
+}
+
+/* 按钮体系 */
+.btn {
+  border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-primary);
+  padding: 6px 12px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  transition: all .15s; white-space: nowrap;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+[data-theme="dark"] .btn-primary { color: #081514; }
+[data-theme="dark"] .btn-primary:hover:not(:disabled) { color: #081514; }
+.btn-installed {
+  background: var(--ok-soft); border-color: transparent; color: var(--ok);
+}
+.btn-danger {
+  background: var(--danger-soft); border-color: transparent; color: var(--danger);
+}
+.btn-sm { padding: 5px 11px; font-size: 12px; }
+
+/* 场景套装双列卡片 */
+.bundle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 16px;
+}
+.bundle-card {
+  background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-card);
+}
+.bundle-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.bundle-title { margin: 0; font-size: 16px; font-weight: 700; }
+.bundle-aud { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.bundle-highlights { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 12.5px; }
+.bundle-highlights li { margin: 3px 0; }
+.bundle-items { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border-soft); }
+.bundle-item-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 9px; border-radius: var(--radius-sm); background: var(--bg-canvas);
+}
+.bundle-item-row:hover { background: var(--bg-subtle); }
+.bundle-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 6px; }
+
+/* 已安装列表 */
+.inv-list { display: flex; flex-direction: column; gap: 10px; }
+.inv-row {
+  background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.inv-main { flex: 1; min-width: 240px; }
+.inv-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.inv-title { font-size: 14.5px; font-weight: 700; }
+.inv-desc { font-size: 12.5px; color: var(--text-secondary); margin: 4px 0; }
+.inv-meta { font-size: 11.5px; color: var(--text-muted); }
+.inv-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* 联网多源勾选条 */
+.source-bar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.src-toggle {
+  border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-secondary);
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; display: inline-flex; align-items: center; gap: 5px;
+}
+.src-toggle.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+/* 右侧滑出详情抽屉 */
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.36);
+  display: flex; justify-content: flex-end;
+}
+.drawer {
+  width: min(520px, 100vw); height: 100%; background: var(--bg-surface);
+  border-left: 1px solid var(--border); box-shadow: var(--shadow-drawer);
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: slideIn .14s ease-out;
+}
+@keyframes slideIn { from { transform: translateX(18px); } to { transform: none; } }
+.drawer-head {
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.drawer-tabs {
+  display: flex; gap: 4px; padding: 8px 20px 0; border-bottom: 1px solid var(--border-soft);
+}
+.drawer-tab {
+  border: none; background: transparent; color: var(--text-secondary);
+  padding: 7px 12px; font-weight: 600; font-size: 12.8px; border-bottom: 2px solid transparent;
+}
+.drawer-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+.drawer-foot {
+  padding: 12px 20px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg-surface);
+}
+.info-box {
+  background: var(--bg-canvas); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm); padding: 12px 14px;
+}
+.info-box h4 { margin: 0 0 8px; font-size: 12.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .02em; }
+.kv-grid { display: grid; grid-template-columns: 104px 1fr; gap: 6px 10px; font-size: 12.8px; }
+.kv-k { color: var(--text-muted); }
+.code-pre {
+  background: var(--bg-canvas); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 10px 12px; font-family: var(--mono); font-size: 12px; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word; max-height: 280px; overflow: auto; margin: 0;
+}
+
+/* 弹窗（安装确认 / 导入添加 / AI 选型 / 保密确认） */
+dialog.modal {
+  width: min(540px, 94vw); max-height: 86vh; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--bg-surface); color: var(--text-primary);
+  box-shadow: var(--shadow-hover); overflow: hidden;
+}
+dialog.modal::backdrop { background: rgba(15, 23, 42, 0.45); }
+.modal-head {
+  padding: 15px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.modal-head h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
+.modal-body { padding: 16px 18px; max-height: 62vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.modal-foot {
+  padding: 12px 18px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+}
+.field-label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; color: var(--text-secondary); }
+.field-input, .field-textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg-canvas); color: var(--text-primary); padding: 8px 10px; outline: none;
+}
+.field-input:focus, .field-textarea:focus { border-color: var(--accent); background: var(--bg-surface); }
+.scope-option {
+  display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;
+}
+.scope-option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+
+/* 空状态与 Toast */
+.empty-box {
+  text-align: center; padding: 48px 20px; color: var(--text-muted);
+  background: var(--bg-surface); border: 1px dashed var(--border); border-radius: var(--radius-md);
+}
+.toast {
+  position: fixed; bottom: 18px; right: 18px; z-index: 80;
+  background: var(--text-primary); color: var(--bg-surface);
+  padding: 9px 14px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 500;
+  box-shadow: var(--shadow-hover); max-width: 380px;
+}
+
+@media (max-width: 720px) {
+  .topbar { padding: 8px 12px; max-width: 100%; }
+  .subbar { padding: 10px 12px; max-width: 100%; }
+  .main-scroll { padding: 12px; max-width: 100%; }
+  .container { max-width: 100%; }
+  .nav-tab { padding: 6px 9px; font-size: 12.5px; }
+  .search-wrap { flex: 1 1 100%; min-width: 0; }
+  .select-sm { flex: 1 1 0; min-width: 0; padding: 0 6px; font-size: 12px; }
+  .bundle-grid { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .brand-name { font-size: 14px; }
+  .top-actions .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- 固定顶栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <img id="brandLogo" alt="LexForge" />
+      <span class="brand-name">LexForge 法律插件市场</span>
+      <span class="beta-pill" id="verPill">v0.6 测试版</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="主视图">
+      <button class="nav-tab active" data-view="discover">发现</button>
+      <button class="nav-tab" data-view="bundles">场景套装 <span class="nav-badge" id="cntBundles">5</span></button>
+      <button class="nav-tab" data-view="installed">已安装 <span class="nav-badge" id="cntInstalled">0</span></button>
+      <button class="nav-tab" data-view="online">联网探索</button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-btn ai-btn" id="btnAiPick" title="日常 0 Token，点击后按需生成选型提示词">✨ <span class="hide-sm">AI 选型</span></button>
+      <button class="icon-btn" id="btnImport" title="粘贴 GitHub 链接、JSON 配置或 HTTPS 服务">＋ <span class="hide-sm">导入</span></button>
+      <button class="icon-btn" id="btnLegalNav" aria-expanded="false">法律导航 ▾</button>
+      <button class="icon-btn active" id="btnPrivacy" title="开启后联网检索前先确认关键词">🔒 <span class="hide-sm">保密</span></button>
+      <button class="icon-btn" id="btnTheme" title="切换浅色/深色主题">🌓</button>
+      <button class="icon-btn" id="btnRefresh" title="刷新本机清单与环境状态">↻</button>
+
+      <div class="popover" id="legalNavPop" hidden>
+        <div class="popover-title">权威免费法律公开数据源</div>
+        <button class="pop-link" data-link="https://flk.npc.gov.cn/"><span>国家法律法规数据库</span><small>全国人大官方</small></button>
+        <button class="pop-link" data-link="https://wenshu.court.gov.cn/"><span>中国裁判文书网</span><small>最高法公开网</small></button>
+        <button class="pop-link" data-link="https://rmfyalk.court.gov.cn/"><span>人民法院案例库</span><small>权威参考案例</small></button>
+        <button class="pop-link" data-link="https://www.gsxt.gov.cn/"><span>国家企业信用信息公示系统</span><small>工商核验</small></button>
+        <button class="pop-link" data-link="https://zxgk.court.gov.cn/"><span>中国执行信息公开网</span><small>失信被执行</small></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 发现页紧凑工具栏 -->
+  <section class="subbar" id="discoverBar">
+    <div class="toolbar-row">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" class="search-input" type="text" maxlength="80" placeholder="搜索工具或法律场景，如：审合同、红线、法条、脱敏、违约金、论文引注..." />
+        <button id="searchClear" class="search-clear" hidden title="清空">×</button>
+      </div>
+      <select id="typeFilter" class="select-sm" aria-label="工具类型">
+        <option value="">全部类型</option>
+        <option value="技能">Agent 技能</option>
+        <option value="MCP">MCP 服务</option>
+      </select>
+      <select id="attrFilter" class="select-sm" aria-label="运行属性">
+        <option value="">全部属性</option>
+        <option value="local_only">仅纯本地零外发</option>
+        <option value="free_auth">免 API Key</option>
+        <option value="starred">仅看收藏 ★</option>
+      </select>
+      <select id="sortFilter" class="select-sm" aria-label="排序方式">
+        <option value="default">推荐排序</option>
+        <option value="popular">社区热度</option>
+        <option value="local">纯本地优先</option>
+      </select>
+    </div>
+    <div class="chips-row" id="catChips"></div>
+    <div class="intent-bar" id="intentBar" hidden></div>
+  </section>
+
+  <!-- 联网探索工具栏 -->
+  <section class="subbar" id="onlineBar" hidden>
+    <div class="toolbar-row">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="onlineInput" class="search-input" type="text" maxlength="80" placeholder="输入公开关键词并发检索全网技能与 MCP（请勿输入案情或敏感信息）..." />
+      </div>
+      <button class="btn btn-primary" id="btnOnlineGo">并发检索</button>
+    </div>
+    <div class="source-bar" id="sourceToggles"></div>
+    <div class="intent-bar" id="onlineStatus">选择来源后输入关键词点击「并发检索」，支持技能与 MCP 多源同时查询。</div>
+  </section>
+
+  <!-- 已安装工具栏 -->
+  <section class="subbar" id="installedBar" hidden>
+    <div class="toolbar-row">
+      <div class="chips-row" id="invFilters"></div>
+      <div style="margin-left:auto;font-size:12px;color:var(--text-muted);" id="invSummary"></div>
+    </div>
+  </section>
+
+  <!-- 主滚动区 -->
+  <main class="main-scroll">
+    <div class="container">
+      <div class="sandbox-note">
+        <span>🛡️ <strong>隔离测试保护已启用</strong>：安装、更新与回滚仅写入测试隔离区；本机私人版与已有插件均为只读受保护状态。</span>
+        <span id="hostBadge">日常 0 Token · 本地零外发检索</span>
+      </div>
+
+      <!-- 视图 1：发现 -->
+      <section id="viewDiscover">
+        <div class="grid" id="discoverGrid"></div>
+        <div class="empty-box" id="discoverEmpty" hidden>
+          <p style="margin:0 0 12px;">本地精选未找到完全匹配的工具。</p>
+          <button class="btn btn-primary" id="btnJumpOnline">去联网探索并发搜索该关键词</button>
+        </div>
+      </section>
+
+      <!-- 视图 2：场景套装 -->
+      <section id="viewBundles" hidden>
+        <div class="bundle-grid" id="bundleGrid"></div>
+      </section>
+
+      <!-- 视图 3：已安装 -->
+      <section id="viewInstalled" hidden>
+        <div class="inv-list" id="invList"></div>
+        <div class="empty-box" id="invEmpty" hidden>当前筛选条件下暂无已安装项目。</div>
+      </section>
+
+      <!-- 视图 4：联网探索 -->
+      <section id="viewOnline" hidden>
+        <div class="grid" id="onlineGrid"></div>
+        <div class="empty-box" id="onlineEmpty">
+          <p style="margin:0 0 10px;">支持同时并发检索 7 大公开技能与 MCP 生态源，点击快捷词立即试试：</p>
+          <div class="chips-row" style="justify-content:center;" id="onlineQuick"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- 右侧详情抽屉 -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <div class="card-ico-wrap">
+        <div class="card-ico" id="drIcon">技</div>
+        <div style="min-width:0;">
+          <h3 class="card-title" id="drTitle" style="font-size:16px;"></h3>
+          <div class="card-sub" id="drSub"></div>
+        </div>
+      </div>
+      <button class="icon-btn" id="drClose">✕</button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" data-dtab="overview">概览与环境</button>
+      <button class="drawer-tab" data-dtab="security">安全体检</button>
+      <button class="drawer-tab" data-dtab="setup">接入与管理</button>
+    </div>
+    <div class="drawer-body" id="drBody"></div>
+    <div class="drawer-foot">
+      <button class="btn" id="drOpenLink" hidden>查看官方仓库 ↗</button>
+      <div style="display:flex;gap:8px;margin-left:auto;" id="drActions"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- 通用弹窗：安装确认 / 导入添加 / AI 选型 / 保密确认 -->
+<dialog class="modal" id="appModal">
+  <div class="modal-head">
+    <h3 id="modalTitle">操作确认</h3>
+    <button class="icon-btn" id="modalClose">✕</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+  <div class="modal-foot" id="modalFoot"></div>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const BOOT = __BOOT_JSON__;
+const CATALOG = BOOT.catalog.items || [];
+const BUNDLES = BOOT.catalog.bundles || [];
+let RUNTIMES = BOOT.catalog.runtimes || {};
+let INVENTORY = BOOT.inventory || [];
+const HOST = BOOT.catalog.host || 'Antigravity';
+
+// MCP App postMessage JSON-RPC 桥（同时兼容 Antigravity 与 Codex，并支持独立离线预览）
+let rpcId = 1;
+const rpcWaiters = new Map();
+let hostConnected = false;
+
+window.addEventListener('message', (e) => {
+  const msg = e.data;
+  if (!msg || msg.jsonrpc !== '2.0') return;
+  if (msg.id && rpcWaiters.has(msg.id)) {
+    const { resolve, reject } = rpcWaiters.get(msg.id);
+    rpcWaiters.delete(msg.id);
+    if (msg.error) reject(new Error(msg.error.message || '宿主调用失败'));
+    else resolve(msg.result);
+  } else if (msg.method === 'ui/notifications/host-context-changed') {
+    const t = msg.params?.theme;
+    if (t === 'dark' || t === 'light') applyTheme(t, false);
+  }
+});
+
+function hostCall(method, params = {}) {
+  return new Promise((resolve, reject) => {
+    if (window.parent === window) {
+      reject(new Error('当前为离线预览模式，未连接宿主服务'));
+      return;
+    }
+    const id = rpcId++;
+    const timer = setTimeout(() => {
+      if (rpcWaiters.delete(id)) reject(new Error('请求超时，请稍后重试'));
+    }, 25000);
+    rpcWaiters.set(id, {
+      resolve: (v) => { clearTimeout(timer); resolve(v); },
+      reject: (err) => { clearTimeout(timer); reject(err); }
+    });
+    window.parent.postMessage({ jsonrpc: '2.0', id, method, params }, '*');
+  });
+}
+
+async function callServer(name, args = {}) {
+  const res = await hostCall('tools/call', { name, arguments: args });
+  if (res?.isError) {
+    const text = res.structuredContent?.error || res.content?.[0]?.text || '执行失败';
+    throw new Error(text);
+  }
+  return res?.structuredContent || {};
+}
+
+async function initBridge() {
+  if (window.parent === window) return;
+  try {
+    const init = await hostCall('ui/initialize', {
+      protocolVersion: '2026-01-26',
+      appInfo: { name: 'lexforge-market-beta', version: BOOT.catalog.version || '0.6.0-beta.1' },
+      appCapabilities: {}
+    });
+    hostConnected = true;
+    window.parent.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/initialized' }, '*');
+    if (init?.hostContext?.theme) applyTheme(init.hostContext.theme, false);
+    loadPrefs();
+  } catch {
+    hostConnected = false;
+  }
+}
+
+// 业务分类与中文法律意图词典（0 Token 本地召回）
+const CATEGORIES = [
+  { id: '', label: '全部' },
+  { id: 'research', label: '法律检索' },
+  { id: 'contract', label: '合同与交易' },
+  { id: 'drafting', label: '文书与排版' },
+  { id: 'evidence', label: '证据与尽调' },
+  { id: 'compliance', label: '合规与涉外' },
+  { id: 'academic', label: '学术与办公' }
+];
+
+const INTENT_DICT = [
+  { label: '合同审查与红线', match: /审合同|合同|协议|红线|条款|违约|nda|保密协议|范本/i, expand: ['contract', '合同', 'nda', '范本', '修订'] },
+  { label: '法条与裁判案例检索', match: /法条|法规|法律|案例|判例|司法解释|民法典|刑法|防幻觉|引用核验/i, expand: ['law', '法规', '案例', '法条', '检索'] },
+  { label: '诉讼文书与排版', match: /起诉状|律师函|催告|法律意见|文书|公文|word|docx|批注|留痕|排版/i, expand: ['drafting', 'docx', 'word', '律师函', '公文'] },
+  { label: '卷宗证据与尽调', match: /卷宗|证据|扫描|pdf|ocr|尽调|工商|股权|失信|企业|天眼查|违约金|利息|excel/i, expand: ['pdf', 'xlsx', '尽调', '工商', 'docling', '卷宗'] },
+  { label: '合规隐私与涉外', match: /合规|个保法|隐私|gdpr|ccpa|涉外|跨境|英文|风险评估/i, expand: ['compliance', '合规', '涉外', 'risk', '英文'] },
+  { label: '论文引注与协同', match: /论文|学术|引注|脚注|zotero|文献|润色|去ai味|飞书|ppt|汇报/i, expand: ['zotero', 'pandoc', '论文', '写作', '飞书', 'pptx'] }
+];
+
+const ONLINE_SOURCES = [
+  { id: 'tencent', label: '腾讯 SkillHub', kind: '技能', defaultOn: true },
+  { id: 'skillsmp', label: 'SkillsMP', kind: '技能', defaultOn: true },
+  { id: 'skills_sh', label: 'Skills.sh', kind: '技能', defaultOn: false },
+  { id: 'modelscope', label: '魔搭 MCP', kind: 'MCP', defaultOn: true },
+  { id: 'github', label: 'GitHub MCP', kind: 'MCP', defaultOn: false },
+  { id: 'cline', label: 'Cline 严选', kind: 'MCP', defaultOn: false },
+  { id: 'official', label: 'Official Registry', kind: 'MCP', defaultOn: false }
+];
+
+// 应用状态
+const state = {
+  view: 'discover',
+  cat: '',
+  query: '',
+  type: '',
+  attr: '',
+  sort: 'default',
+  invFilter: 'all',
+  onlineSources: new Set(ONLINE_SOURCES.filter(s => s.defaultOn).map(s => s.id)),
+  onlineItems: [],
+  onlineLoading: false,
+  drawerItem: null,
+  drawerTab: 'overview',
+  inspectCache: new Map(),
+  prefs: { stars: [], theme: 'auto', privacy: true, scope: 'both', notes: {} },
+  prefsRev: ''
+};
+
+const $ = (id) => document.getElementById(id);
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(() => { t.hidden = true; }, 3200);
+}
+
+function applyTheme(mode, save = true) {
+  const resolved = mode === 'auto'
+    ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    : mode;
+  document.documentElement.dataset.theme = resolved;
+  $('btnTheme').textContent = resolved === 'dark' ? '☀️' : '🌙';
+  if (save) {
+    state.prefs.theme = resolved;
+    savePrefs({ theme: resolved });
+  }
+}
+
+async function loadPrefs() {
+  if (!hostConnected) return;
+  try {
+    const res = await callServer('lex_preferences', { payload: '' });
+    if (res.ok && res.values) {
+      Object.assign(state.prefs, res.values);
+      state.prefsRev = res.rev || '';
+      $('btnPrivacy').classList.toggle('active', !!state.prefs.privacy);
+      if (state.prefs.theme && state.prefs.theme !== 'auto') applyTheme(state.prefs.theme, false);
+      renderAll();
+    }
+  } catch {}
+}
+
+async function savePrefs(patch) {
+  if (!hostConnected) return;
+  try {
+    const res = await callServer('lex_preferences', { payload: JSON.stringify({ rev: state.prefsRev, values: patch }) });
+    if (res.ok) state.prefsRev = res.rev || state.prefsRev;
+  } catch {}
+}
+
+function isStarred(item) {
+  return (state.prefs.stars || []).includes(item.rawId || item.id);
+}
+
+function toggleStar(item, ev) {
+  ev.stopPropagation();
+  const key = item.rawId || item.id;
+  const set = new Set(state.prefs.stars || []);
+  if (set.has(key)) set.delete(key); else set.add(key);
+  state.prefs.stars = [...set];
+  savePrefs({ stars: state.prefs.stars });
+  renderAll();
+}
+
+function findInstalled(item) {
+  const candidates = [item.id, item.rawId, item.fallbackConfig?.server_key].filter(Boolean).map(s => s.toLowerCase());
+  return INVENTORY.find(x => x.active && candidates.includes((x.id || '').toLowerCase()));
+}
+
+function getSkillOrigin(item) {
+  if (item.type !== '技能') return '';
+  if (item.sourceLabel === '本地精选') return 'gh:' + item.id;
+  if (item.sourceLabel === '腾讯 SkillHub' && /^[a-z0-9_-]+$/i.test(item.id)) return 'tx:' + item.id;
+  if (item.url && item.url.startsWith('https://github.com/')) return 'url:' + item.url;
+  return '';
+}
+
+function attrBadge(item) {
+  if (item.dataFlow === 'local_only') return ['纯本地', 'pill-local'];
+  if (item.auth === 'none') return ['免密钥', 'pill-local'];
+  if (item.execution === 'cloud' && item.auth === 'api_key') return ['云端 · 需Key', 'pill-key'];
+  if (item.execution === 'cloud') return ['云端直连', 'pill-cloud'];
+  if (item.auth === 'api_key') return ['需 API Key', 'pill-key'];
+  return [item.sourceLabel || item.type, 'pill-neutral'];
+}
+
+function openExternal(url) {
+  if (!url) return;
+  if (hostConnected) {
+    hostCall('ui/open-link', { url }).catch(() => {
+      navigator.clipboard?.writeText(url);
+      showToast('已复制链接：' + url);
+    });
+  } else {
+    window.open(url, '_blank', 'noopener');
+  }
+}
+
+function copyText(text, okMsg = '已复制到剪贴板') {
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => showToast('复制失败，请手动选中复制'));
+  } else {
+    showToast('请手动选中复制');
+  }
+}
+
+// ---------- 渲染：卡片 ----------
+function renderCard(item) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  const inst = findInstalled(item);
+  const [badgeText, badgeCls] = attrBadge(item);
+  const starred = isStarred(item);
+  const icoChar = item.type === 'MCP' ? '⚡' : '⚖';
+
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="card-ico-wrap">
+        <div class="card-ico ${item.type === 'MCP' ? 'mcp' : ''}">${icoChar}</div>
+        <div style="min-width:0;">
+          <h3 class="card-title" title="${esc(item.name)}">${esc(item.name)}</h3>
+          <div class="card-sub">${esc(item.type)} · ${esc(item.author || item.sourceLabel)}</div>
+        </div>
+      </div>
+      <div class="card-top-right">
+        <span class="pill ${badgeCls}">${esc(badgeText)}</span>
+        <button class="star-btn ${starred ? 'starred' : ''}" title="${starred ? '取消收藏' : '收藏'}">${starred ? '★' : '☆'}</button>
+      </div>
+    </div>
+    <p class="card-desc">${esc(item.desc || '暂无简介')}</p>
+    <div class="card-foot">
+      <div class="tag-list">${(item.tags || []).slice(0, 2).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <button class="btn btn-sm ${inst ? 'btn-installed' : 'btn-primary'} action-btn">
+        ${inst ? '✓ 已安装' : (item.type === 'MCP' ? '配置接入' : '安装')}
+      </button>
+    </div>
+  `;
+
+  card.querySelector('.star-btn').onclick = (e) => toggleStar(item, e);
+  card.querySelector('.action-btn').onclick = (e) => {
+    e.stopPropagation();
+    if (inst) {
+      switchView('installed');
+      return;
+    }
+    if (item.type === '技能') startSkillInstall(item);
+    else openDrawer(item, 'setup');
+  };
+  card.onclick = () => openDrawer(item, 'overview');
+  return card;
+}
+
+// ---------- 渲染：发现页 ----------
+function renderDiscover() {
+  // 分类胶囊
+  const chips = $('catChips');
+  chips.innerHTML = '';
+  for (const c of CATEGORIES) {
+    const count = c.id ? CATALOG.filter(x => (x.categories || []).includes(c.id)).length : CATALOG.length;
+    const b = document.createElement('button');
+    b.className = 'cat-chip' + (state.cat === c.id ? ' active' : '');
+    b.innerHTML = `${c.label} <span class="cnt">${count}</span>`;
+    b.onclick = () => { state.cat = c.id; renderDiscover(); };
+    chips.appendChild(b);
+  }
+
+  const q = state.query.trim().toLowerCase();
+  const matchedIntents = q ? INTENT_DICT.filter(it => it.match.test(q)) : [];
+  const expandTerms = matchedIntents.flatMap(it => it.expand);
+
+  let list = CATALOG.filter(item => {
+    if (state.cat && !(item.categories || []).includes(state.cat)) return false;
+    if (state.type && item.type !== state.type) return false;
+    if (state.attr === 'local_only' && item.dataFlow !== 'local_only') return false;
+    if (state.attr === 'free_auth' && item.auth !== 'none') return false;
+    if (state.attr === 'starred' && !isStarred(item)) return false;
+    if (!q) return true;
+    const hay = [item.name, item.id, item.author, item.desc, ...(item.tags || []), ...(item.useCases || [])].join(' ').toLowerCase();
+    if (hay.includes(q)) return true;
+    return expandTerms.some(t => hay.includes(t.toLowerCase()));
+  });
+
+  if (state.sort === 'popular') {
+    list = list.slice().sort((a, b) => ((b.installs || b.stars || 0) - (a.installs || a.stars || 0)));
+  } else if (state.sort === 'local') {
+    list = list.slice().sort((a, b) => (b.dataFlow === 'local_only' ? 1 : 0) - (a.dataFlow === 'local_only' ? 1 : 0));
+  }
+
+  const ib = $('intentBar');
+  if (q || matchedIntents.length) {
+    ib.hidden = false;
+    ib.innerHTML = `
+      <span>找到 <strong>${list.length}</strong> 项工具${matchedIntents.length ? ' · 意图扩展：' + matchedIntents.map(m => `<span class="intent-tag">${m.label}</span>`).join(' ') : ''}</span>
+      <button class="btn btn-sm" id="btnTryOnlineInline">在全网 7 大来源搜「${esc(state.query.trim())}」→</button>
+    `;
+    $('btnTryOnlineInline').onclick = () => jumpToOnline(state.query.trim());
+  } else {
+    ib.hidden = true;
+  }
+
+  const grid = $('discoverGrid');
+  grid.innerHTML = '';
+  list.forEach(item => grid.appendChild(renderCard(item)));
+  $('discoverEmpty').hidden = list.length > 0;
+}
+
+// ---------- 渲染：场景套装 ----------
+function renderBundles() {
+  const grid = $('bundleGrid');
+  grid.innerHTML = '';
+  for (const b of BUNDLES) {
+    const resolved = b.items.map(id => CATALOG.find(x => x.id === id || x.rawId === id)).filter(Boolean);
+    const doneCount = resolved.filter(x => findInstalled(x)).length;
+    const card = document.createElement('article');
+    card.className = 'bundle-card';
+    card.innerHTML = `
+      <div class="bundle-head">
+        <div>
+          <h3 class="bundle-title">${esc(b.name)}</h3>
+          <div class="bundle-aud">适用：${esc(b.audience)} · 包含 ${resolved.length} 个工具</div>
+        </div>
+        <span class="pill ${doneCount === resolved.length ? 'pill-local' : 'pill-cloud'}">已就绪 ${doneCount}/${resolved.length}</span>
+      </div>
+      <p style="margin:0;font-size:13px;color:var(--text-secondary);">${esc(b.summary)}</p>
+      <ul class="bundle-highlights">${b.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+      <div class="bundle-items">
+        ${resolved.map((it, idx) => {
+          const inst = findInstalled(it);
+          return `
+            <div class="bundle-item-row" data-idx="${idx}">
+              <div style="min-width:0;">
+                <strong style="font-size:12.8px;">${esc(it.name)}</strong>
+                <span class="pill pill-neutral" style="margin-left:6px;">${it.type}</span>
+              </div>
+              <button class="btn btn-sm ${inst ? 'btn-installed' : 'btn-primary'}" data-bact="${idx}">
+                ${inst ? '已就绪' : (it.type === 'MCP' ? '配置' : '安装')}
+              </button>
+            </div>`;
+        }).join('')}
+      </div>
+      <div class="bundle-foot">
+        <span style="font-size:12px;color:var(--text-muted);">${esc(b.badge)}</span>
+        <button class="btn btn-sm" data-share="1">复制套装装备清单</button>
+      </div>
+    `;
+    card.querySelectorAll('[data-bact]').forEach(btn => {
+      btn.onclick = () => {
+        const it = resolved[Number(btn.dataset.bact)];
+        if (findInstalled(it)) openDrawer(it, 'overview');
+        else if (it.type === '技能') startSkillInstall(it);
+        else openDrawer(it, 'setup');
+      };
+    });
+    card.querySelector('[data-share]').onclick = () => {
+      const txt = `【LexForge 法律场景套装：${b.name}】\n适用：${b.audience}\n包含工具：\n` +
+        resolved.map((x, i) => `${i + 1}. ${x.name}（${x.type}）— ${x.url || x.id}`).join('\n');
+      copyText(txt, '已复制套装清单，可分享给律所/法务团队');
+    };
+    grid.appendChild(card);
+  }
+}
+
+// ---------- 渲染：已安装管理 ----------
+function renderInstalled() {
+  const activeCount = INVENTORY.filter(x => x.active).length;
+  $('cntInstalled').textContent = activeCount;
+
+  const filters = [
+    { id: 'all', label: `全部 (${INVENTORY.length})` },
+    { id: 'managed', label: `市场托管 (${INVENTORY.filter(x => x.managed && x.active).length})` },
+    { id: 'protected', label: `本机已有与私人版 (${INVENTORY.filter(x => x.protected).length})` },
+    { id: 'archived', label: `已归档 (${INVENTORY.filter(x => !x.active).length})` }
+  ];
+  const bar = $('invFilters');
+  bar.innerHTML = '';
+  for (const f of filters) {
+    const b = document.createElement('button');
+    b.className = 'cat-chip' + (state.invFilter === f.id ? ' active' : '');
+    b.textContent = f.label;
+    b.onclick = () => { state.invFilter = f.id; renderInstalled(); };
+    bar.appendChild(b);
+  }
+
+  const list = INVENTORY.filter(x => {
+    if (state.invFilter === 'managed') return x.managed && x.active;
+    if (state.invFilter === 'protected') return x.protected;
+    if (state.invFilter === 'archived') return !x.active;
+    return true;
+  });
+  $('invSummary').textContent = `隔离托管 ${INVENTORY.filter(x => x.managed && x.active).length} 项 · 受保护只读 ${INVENTORY.filter(x => x.protected).length} 项`;
+
+  const box = $('invList');
+  box.innerHTML = '';
+  $('invEmpty').hidden = list.length > 0;
+
+  for (const x of list) {
+    const row = document.createElement('div');
+    row.className = 'inv-row';
+    const pillCls = x.protected ? 'pill-protected' : (x.active ? 'pill-local' : 'pill-neutral');
+    const note = (state.prefs.notes || {})[x.id] || '';
+    row.innerHTML = `
+      <div class="inv-main">
+        <div class="inv-head">
+          <span class="inv-title">${esc(x.name)}</span>
+          <span class="pill pill-neutral">${esc(x.type)}</span>
+          <span class="pill ${pillCls}">${x.protected ? '🔒 ' : ''}${esc(x.state)}</span>
+        </div>
+        <div class="inv-desc">${esc(x.desc)}</div>
+        <div class="inv-meta">${esc(x.location)} · ${esc(x.hostNote || '')}${note ? ' · 备注：' + esc(note) : ''}</div>
+      </div>
+      <div class="inv-actions"></div>
+    `;
+    const act = row.querySelector('.inv-actions');
+    if (x.protected) {
+      const tag = document.createElement('span');
+      tag.className = 'pill pill-neutral';
+      tag.textContent = '原渠道维护 · 只读';
+      act.appendChild(tag);
+    } else if (x.active) {
+      const addBtn = (text, cls, fn) => {
+        const b = document.createElement('button');
+        b.className = 'btn btn-sm ' + cls;
+        b.textContent = text;
+        b.onclick = fn;
+        act.appendChild(b);
+      };
+      addBtn('复检', '', async () => {
+        try {
+          const r = await callServer(x.type === 'MCP' ? 'mcp_action' : 'skill_action', { stage: 'verify', item: x.id, name: x.id });
+          showToast(r.message || '复检通过');
+        } catch (e) { showToast(e.message); }
+      });
+      if (x.type === '技能') addBtn('检查更新', '', () => runManagedSkillOp('update', x.id));
+      if (x.canRollback) addBtn('回退上一版', '', () => x.type === 'MCP' ? runManagedMcpOp('rollback', x.id) : runManagedSkillOp('rollback', x.id));
+      addBtn('备注', '', () => editNote(x));
+      addBtn('卸载', 'btn-danger', () => x.type === 'MCP' ? runManagedMcpOp('remove', x.id) : runManagedSkillOp('remove', x.id));
+    } else if (x.type === '技能') {
+      const b = document.createElement('button');
+      b.className = 'btn btn-sm btn-primary';
+      b.textContent = '恢复启用';
+      b.onclick = () => runManagedSkillOp('restore', x.id);
+      act.appendChild(b);
+    }
+    box.appendChild(row);
+  }
+}
+
+// ---------- 渲染：联网探索 ----------
+function renderOnlineToolbar() {
+  const bar = $('sourceToggles');
+  bar.innerHTML = '';
+  for (const s of ONLINE_SOURCES) {
+    const b = document.createElement('button');
+    b.className = 'src-toggle' + (state.onlineSources.has(s.id) ? ' on' : '');
+    b.textContent = `${state.onlineSources.has(s.id) ? '✓ ' : ''}${s.label} (${s.kind})`;
+    b.onclick = () => {
+      if (state.onlineSources.has(s.id) && state.onlineSources.size > 1) state.onlineSources.delete(s.id);
+      else state.onlineSources.add(s.id);
+      renderOnlineToolbar();
+    };
+    bar.appendChild(b);
+  }
+
+  const qbox = $('onlineQuick');
+  if (!qbox.children.length) {
+    ['合同审查', '中国法律', 'PDF', 'Word', '专利', '飞书', 'Zotero'].forEach(kw => {
+      const b = document.createElement('button');
+      b.className = 'cat-chip';
+      b.textContent = kw;
+      b.onclick = () => { $('onlineInput').value = kw; triggerOnlineSearch(); };
+      qbox.appendChild(b);
+    });
+  }
+}
+
+function renderOnlineResults() {
+  const grid = $('onlineGrid');
+  grid.innerHTML = '';
+  state.onlineItems.forEach(item => grid.appendChild(renderCard(item)));
+  $('onlineEmpty').hidden = state.onlineItems.length > 0 || state.onlineLoading;
+}
+
+async function triggerOnlineSearch() {
+  const q = $('onlineInput').value.trim();
+  if (!q) { showToast('请输入公开检索关键词'); return; }
+  const sources = [...state.onlineSources];
+  const doSearch = async () => {
+    state.onlineLoading = true;
+    $('btnOnlineGo').disabled = true;
+    $('onlineStatus').textContent = `正在并发查询 ${sources.length} 个来源...`;
+    try {
+      const res = await callServer('search_multi', { sources, query: q, page: 1 });
+      state.onlineItems = res.items || [];
+      const st = Object.entries(res.status || {}).map(([k, v]) => `${k}: ${v}`).join(' · ');
+      $('onlineStatus').textContent = `并发完成，共去重合并 ${state.onlineItems.length} 项（${st}）`;
+    } catch (e) {
+      $('onlineStatus').textContent = e.message || '联网查询未完成';
+      showToast(e.message || '联网查询失败');
+    } finally {
+      state.onlineLoading = false;
+      $('btnOnlineGo').disabled = false;
+      renderOnlineResults();
+    }
+  };
+
+  if (state.prefs.privacy) {
+    openModal('🔒 保密模式 · 联网关键词确认', `
+      <p style="margin:0;color:var(--text-secondary);">将向以下公开来源发送检索词，请确认不包含当事人姓名、案号或涉密案情：</p>
+      <div class="info-box"><strong>关键词：</strong>${esc(q)}<br/><strong>来源：</strong>${sources.join('、')}</div>
+    `, [
+      { text: '取消', fn: closeModal },
+      { text: '确认并并发搜索', primary: true, fn: () => { closeModal(); doSearch(); } }
+    ]);
+  } else {
+    doSearch();
+  }
+}
+
+function jumpToOnline(kw) {
+  switchView('online');
+  $('onlineInput').value = kw;
+  triggerOnlineSearch();
+}
+
+// ---------- 右侧详情抽屉 ----------
+function openDrawer(item, tab = 'overview') {
+  state.drawerItem = item;
+  state.drawerTab = tab;
+  $('drawerBackdrop').hidden = false;
+  $('drIcon').textContent = item.type === 'MCP' ? '⚡' : '⚖';
+  $('drIcon').className = 'card-ico' + (item.type === 'MCP' ? ' mcp' : '');
+  $('drTitle').textContent = item.name;
+  $('drSub').textContent = `${item.type} · ${item.author || item.sourceLabel} · ${item.id}`;
+  $('drOpenLink').hidden = !item.url;
+  $('drOpenLink').onclick = () => openExternal(item.url);
+  renderDrawerBody();
+}
+
+function closeDrawer() {
+  $('drawerBackdrop').hidden = true;
+  state.drawerItem = null;
+}
+
+function renderDrawerBody() {
+  const item = state.drawerItem;
+  if (!item) return;
+  document.querySelectorAll('.drawer-tab').forEach(b => b.classList.toggle('active', b.dataset.dtab === state.drawerTab));
+  const body = $('drBody');
+  const inst = findInstalled(item);
+
+  // 底部按钮
+  const acts = $('drActions');
+  acts.innerHTML = '';
+  if (inst) {
+    const b = document.createElement('button');
+    b.className = 'btn btn-installed';
+    b.textContent = '✓ 已安装 · 去管理';
+    b.onclick = () => { closeDrawer(); switchView('installed'); };
+    acts.appendChild(b);
+  } else if (item.type === '技能') {
+    const b = document.createElement('button');
+    b.className = 'btn btn-primary';
+    b.textContent = '立即安装（隔离测试区）';
+    b.onclick = () => startSkillInstall(item);
+    acts.appendChild(b);
+  } else {
+    const b = document.createElement('button');
+    b.className = 'btn btn-primary';
+    b.textContent = '配置接入';
+    b.onclick = () => { state.drawerTab = 'setup'; renderDrawerBody(); };
+    acts.appendChild(b);
+  }
+
+  if (state.drawerTab === 'overview') {
+    const rt = item.runtime && item.runtime !== 'none' && item.runtime !== 'check' ? item.runtime : '';
+    const rtOk = rt ? RUNTIMES[rt] : null;
+    const flowText = item.dataFlow === 'local_only'
+      ? '🟢 纯本地运行，不向外部第三方接口外发案情文档'
+      : item.dataFlow === 'external_api'
+      ? '🔵 会调用外部公开/云端 API，处理涉密文书前建议先脱敏'
+      : '🟡 外部来源，安装前请核对说明与数据流向';
+
+    body.innerHTML = `
+      <div class="info-box">
+        <h4>核心能力</h4>
+        <p style="margin:0;color:var(--text-primary);">${esc(item.desc || '暂无详细介绍')}</p>
+        ${(item.useCases || []).length ? `<ul style="margin:8px 0 0;padding-left:18px;color:var(--text-secondary);font-size:12.5px;">${item.useCases.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` : ''}
+      </div>
+      <div class="info-box">
+        <h4>数据流向与运行环境</h4>
+        <div class="kv-grid">
+          <div class="kv-k">数据隐私</div><div>${flowText}</div>
+          <div class="kv-k">鉴权要求</div><div>${item.auth === 'none' ? '免 API Key 开箱即用' : (item.authHint || '请核对官方授权说明')}</div>
+          <div class="kv-k">运行环境</div><div>${rt ? `${rt}（${rtOk ? '✅ 本机已就绪' : '⚠️ 本机未检测到'}）` : '无需额外本地运行时'}</div>
+          <div class="kv-k">来源渠道</div><div>${esc(item.sourceLabel)} · ${esc(item.author || '开源社区')}</div>
+        </div>
+      </div>
+    `;
+  } else if (state.drawerTab === 'security') {
+    const origin = getSkillOrigin(item);
+    const cached = origin ? state.inspectCache.get(origin) : null;
+    if (item.type !== '技能') {
+      body.innerHTML = `
+        <div class="info-box">
+          <h4>MCP 接入安全清单</h4>
+          <p style="margin:0 0 8px;">• 远程 HTTPS 服务会接收调用参数，请核对官方域名并避免上传未脱敏的敏感案情。</p>
+          <p style="margin:0 0 8px;">• 本地 Stdio 服务以当前用户权限运行，请优先选用官方或高星开源包。</p>
+          <p style="margin:0;">• 切勿将明文 API Key 直接提交到公开仓库或共享文档。</p>
+        </div>
+      `;
+    } else if (!cached) {
+      body.innerHTML = `
+        <div class="info-box">
+          <h4>安装前静态安全体检</h4>
+          <p style="margin:0 0 10px;color:var(--text-secondary);">只读拉取上游 SKILL.md 与文件树，检查是否包含可执行脚本、高危命令、凭据需求及上下文 Token 开销，不会写入任何本地文件。</p>
+          <button class="btn btn-primary" id="btnRunInspect">立即运行静态安全体检</button>
+        </div>
+      `;
+      $('btnRunInspect').onclick = async () => {
+        $('btnRunInspect').disabled = true;
+        $('btnRunInspect').textContent = '体检中...';
+        try {
+          const rep = await callServer('inspect_skill', { origin });
+          state.inspectCache.set(origin, rep);
+          renderDrawerBody();
+        } catch (e) {
+          showToast(e.message || '体检失败');
+          $('btnRunInspect').disabled = false;
+          $('btnRunInspect').textContent = '重新运行体检';
+        }
+      };
+    } else {
+      const capLabels = { network: '含外部链接', credentials: '涉及凭据/Key', 'fs-write': '涉及文件操作', scripts: '含可执行脚本' };
+      body.innerHTML = `
+        <div class="info-box">
+          <h4>静态体检得分：${cached.score} / 100（${esc(cached.grade)}）</h4>
+          <div class="kv-grid">
+            <div class="kv-k">文件数</div><div>${cached.files} 个（${cached.paths.join('、')}）</div>
+            <div class="kv-k">上下文开销</div><div>展开约 ${cached.tokens} Token</div>
+            <div class="kv-k">能力声明</div><div>${cached.capabilities.length ? cached.capabilities.map(c => capLabels[c] || c).join(' · ') : '纯指引文档，未检出高敏权限'}</div>
+            <div class="kv-k">环境依赖</div><div>${cached.dependencies.length ? cached.dependencies.join('、') : '无特殊外部依赖'}</div>
+          </div>
+        </div>
+        <div class="info-box">
+          <h4>SKILL.md 说明预览</h4>
+          <pre class="code-pre">${esc(cached.preview)}</pre>
+        </div>
+      `;
+    }
+  } else {
+    // setup tab
+    if (item.type === 'MCP') {
+      const cfg = item.fallbackConfig;
+      const isHttp = cfg?.transport === 'http' && cfg?.server_url;
+      const jsonSnippet = cfg
+        ? JSON.stringify({ mcpServers: { [cfg.server_key || 'server']: isHttp ? { serverUrl: cfg.server_url } : { command: cfg.command, args: cfg.args || [] } } }, null, 2)
+        : '';
+      body.innerHTML = `
+        <div class="info-box">
+          <h4>接入指引</h4>
+          <p style="margin:0 0 8px;color:var(--text-secondary);">${esc(item.authHint || '请参照官方仓库说明进行配置。')}</p>
+          ${isHttp ? `
+            <label class="field-label">在测试隔离区一键写入公开 HTTPS 配置</label>
+            <input class="field-input" id="drMcpKey" value="${esc(cfg.server_key || '')}" placeholder="服务标识" style="margin-bottom:8px;" />
+            <input class="field-input" id="drMcpUrl" value="${esc(cfg.server_url || '')}" placeholder="https://..." style="margin-bottom:10px;" />
+            <button class="btn btn-primary" id="btnDrMcpInstall">写入隔离测试配置</button>
+          ` : ''}
+        </div>
+        ${jsonSnippet ? `
+          <div class="info-box">
+            <h4>标准 mcpServers JSON 配置（可一键复制）</h4>
+            <pre class="code-pre">${esc(jsonSnippet)}</pre>
+            <button class="btn btn-sm" id="btnCopyMcpJson" style="margin-top:8px;">复制 JSON 配置</button>
+          </div>
+        ` : ''}
+      `;
+      if ($('btnCopyMcpJson')) $('btnCopyMcpJson').onclick = () => copyText(jsonSnippet, '已复制 MCP JSON 配置');
+      if ($('btnDrMcpInstall')) $('btnDrMcpInstall').onclick = () => startMcpInstall($('drMcpKey').value.trim(), $('drMcpUrl').value.trim());
+    } else {
+      body.innerHTML = `
+        <div class="info-box">
+          <h4>安装说明</h4>
+          <p style="margin:0 0 10px;color:var(--text-secondary);">点击下方「立即安装」将自动完成静态安全体检、脚本源码核对（如有）并写入测试隔离区，支持后续一键检查更新与快照回滚。</p>
+          <div class="kv-grid">
+            <div class="kv-k">技能标识</div><div><code>${esc(item.id)}</code></div>
+            <div class="kv-k">来源标识</div><div><code>${esc(getSkillOrigin(item) || '外部链接')}</code></div>
+          </div>
+        </div>
+      `;
+    }
+  }
+}
+
+// ---------- 统一安装确认流 ----------
+async function startSkillInstall(item) {
+  const origin = getSkillOrigin(item);
+  if (!origin) {
+    openDrawer(item, 'overview');
+    showToast('该来源需在官方页面核对后手动导入');
+    return;
+  }
+  await runManagedSkillOp('install', origin, item.name);
+}
+
+async function runManagedSkillOp(action, itemOrOrigin, displayName = '') {
+  const actionLabel = { install: '安装', update: '更新', remove: '卸载并归档', restore: '恢复启用', rollback: '回退上一版' }[action] || action;
+  openModal(`${actionLabel} · 预检中`, '<p style="margin:0;color:var(--text-secondary);">正在拉取并执行静态安全体检与完整性校验，请稍候...</p>', [{ text: '取消', fn: closeModal }]);
+  try {
+    const prep = await callServer('skill_action', { stage: 'prepare', action, item: itemOrOrigin, scope: state.prefs.scope || 'both' });
+    if (prep.choices) {
+      openModal('发现多个子技能，请选择一项', `
+        <p style="margin:0;color:var(--text-secondary);">该仓库包含 ${prep.total} 个独立技能，请选择要安装的子目录：</p>
+        <div style="display:flex;flex-direction:column;gap:6px;" id="subSkillChoices"></div>
+      `, [{ text: '取消', fn: closeModal }]);
+      const box = $('subSkillChoices');
+      prep.choices.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'btn';
+        b.style.justifyContent = 'flex-start';
+        b.textContent = c.path;
+        b.onclick = () => runManagedSkillOp('install', c.origin);
+        box.appendChild(b);
+      });
+      return;
+    }
+
+    const scripts = Object.entries(prep.scripts || {});
+    const scopeHtml = action === 'install' ? `
+      <div>
+        <div class="field-label">安装目标范围（均位于测试隔离区内）</div>
+        <label class="scope-option" style="margin-bottom:6px;">
+          <input type="radio" name="installScope" value="both" ${(state.prefs.scope || 'both') === 'both' ? 'checked' : ''} />
+          <div><strong>双端共享安装（推荐）</strong><div style="font-size:12px;color:var(--text-muted);">Codex 与 Antigravity 共用同一版本，便于统一更新回滚</div></div>
+        </label>
+        <label class="scope-option">
+          <input type="radio" name="installScope" value="local" ${state.prefs.scope === 'local' ? 'checked' : ''} />
+          <div><strong>仅安装到当前客户端（${esc(HOST)}）</strong><div style="font-size:12px;color:var(--text-muted);">仅写入当前宿主对应的隔离技能目录</div></div>
+        </label>
+      </div>
+    ` : '';
+
+    const scriptsHtml = scripts.length ? `
+      <div class="info-box">
+        <h4>⚠️ 包含 ${scripts.length} 个可执行脚本（请逐一审阅源码）</h4>
+        ${scripts.map(([p, code], idx) => `
+          <div style="margin-bottom:8px;">
+            <div style="font-weight:600;font-size:12px;margin-bottom:4px;">${esc(p)}</div>
+            <pre class="code-pre" style="max-height:160px;">${esc(code)}</pre>
+            <label style="display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12.5px;">
+              <input type="checkbox" class="script-ack" data-idx="${idx}" /> 我已审阅上述脚本源码并确认安全
+            </label>
+          </div>
+        `).join('')}
+      </div>
+    ` : '';
+
+    openModal(`确认${actionLabel}：${displayName || prep.name}`, `
+      <div class="info-box">
+        <div class="kv-grid">
+          <div class="kv-k">技能标识</div><div><code>${esc(prep.name)}</code></div>
+          <div class="kv-k">安全体检</div><div><strong>${prep.score}/100</strong>（${esc(prep.grade)}）· ${prep.files} 个文件 · 约 ${prep.tokens} Token</div>
+          <div class="kv-k">版本指纹</div><div><code>${esc(prep.hash)}</code></div>
+          <div class="kv-k">环境依赖</div><div>${(prep.dependencies || []).length ? esc(prep.dependencies.join('、')) : '无特殊外部依赖'}</div>
+        </div>
+      </div>
+      ${scopeHtml}
+      ${scriptsHtml}
+    `, [
+      { text: '取消', fn: closeModal },
+      {
+        text: `确认${actionLabel}`,
+        primary: true,
+        id: 'btnConfirmSkillCommit',
+        disabled: scripts.length > 0,
+        fn: async () => {
+          const scopeEl = document.querySelector('input[name="installScope"]:checked');
+          const chosenScope = scopeEl ? scopeEl.value : prep.scope;
+          $('btnConfirmSkillCommit').disabled = true;
+          $('btnConfirmSkillCommit').textContent = '正在执行...';
+          try {
+            const done = await callServer('skill_action', {
+              stage: 'commit',
+              ticket: prep.ticket,
+              reviewedScripts: scripts.length > 0,
+              scope: chosenScope
+            });
+            closeModal();
+            showToast(done.message || '操作已完成');
+            await refreshInventory();
+          } catch (e) {
+            showToast(e.message || '执行失败');
+            $('btnConfirmSkillCommit').disabled = false;
+            $('btnConfirmSkillCommit').textContent = `确认${actionLabel}`;
+          }
+        }
+      }
+    ]);
+
+    if (scripts.length) {
+      const checks = [...document.querySelectorAll('.script-ack')];
+      checks.forEach(c => {
+        c.onchange = () => { $('btnConfirmSkillCommit').disabled = !checks.every(x => x.checked); };
+      });
+    }
+  } catch (e) {
+    openModal(`${actionLabel}未完成`, `<p style="margin:0;color:var(--danger);">${esc(e.message)}</p>`, [{ text: '关闭', fn: closeModal }]);
+  }
+}
+
+async function startMcpInstall(name, url) {
+  await runManagedMcpOp('install', name, url);
+}
+
+async function runManagedMcpOp(action, name, url = '') {
+  try {
+    const prep = await callServer('mcp_action', { stage: 'prepare', action, name, url, scope: state.prefs.scope || 'both' });
+    const label = { install: '写入隔离配置', update: '更新服务地址', remove: '移除配置', rollback: '回退地址' }[prep.action] || action;
+    openModal(`确认 MCP ${label}：${prep.name}`, `
+      <div class="info-box">
+        <div class="kv-grid">
+          <div class="kv-k">服务标识</div><div><code>${esc(prep.name)}</code></div>
+          <div class="kv-k">公开地址</div><div><code>${esc(prep.url || '（移除）')}</code></div>
+        </div>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:var(--text-muted);">仅写入测试隔离区，不会改动真实客户端配置，也不存储明文密钥。</p>
+    `, [
+      { text: '取消', fn: closeModal },
+      {
+        text: `确认${label}`,
+        primary: true,
+        fn: async () => {
+          try {
+            const res = await callServer('mcp_action', { stage: 'commit', ticket: prep.ticket });
+            closeModal();
+            showToast(res.message || '已完成');
+            await refreshInventory();
+          } catch (e) { showToast(e.message); }
+        }
+      }
+    ]);
+  } catch (e) {
+    showToast(e.message || 'MCP 预检失败');
+  }
+}
+
+// ---------- 导入/添加弹窗 ----------
+function openImportModal() {
+  openModal('导入或添加外部工具', `
+    <div style="display:flex;gap:6px;margin-bottom:4px;" id="impTabs">
+      <button class="cat-chip active" data-im="gh">GitHub / SkillHub 技能</button>
+      <button class="cat-chip" data-im="mcp">公开 HTTPS MCP</button>
+      <button class="cat-chip" data-im="json">校验 mcpServers JSON</button>
+    </div>
+    <div id="impPane"></div>
+  `, [{ text: '关闭', fn: closeModal }]);
+
+  const renderPane = (mode) => {
+    document.querySelectorAll('#impTabs .cat-chip').forEach(b => b.classList.toggle('active', b.dataset.im === mode));
+    const pane = $('impPane');
+    if (mode === 'gh') {
+      pane.innerHTML = `
+        <label class="field-label">GitHub 技能目录链接或腾讯 SkillHub 标识</label>
+        <input class="field-input" id="impGh" placeholder="https://github.com/owner/repo/tree/main/skills/example" />
+        <p style="font-size:12px;color:var(--text-muted);margin:6px 0 10px;">将先执行静态安全体检与源码预览，确认后才落盘至测试隔离区。</p>
+        <button class="btn btn-primary" id="btnImpGh">体检并预览安装</button>
+      `;
+      $('btnImpGh').onclick = () => {
+        const v = $('impGh').value.trim();
+        if (!v) return showToast('请输入链接或标识');
+        runManagedSkillOp('install', v.startsWith('https://') ? 'url:' + v : 'tx:' + v);
+      };
+    } else if (mode === 'mcp') {
+      pane.innerHTML = `
+        <label class="field-label">服务标识（小写字母、数字、短横线）</label>
+        <input class="field-input" id="impMcpName" placeholder="例如：law-search" style="margin-bottom:8px;" />
+        <label class="field-label">公开 HTTPS 服务地址（勿含明文令牌）</label>
+        <input class="field-input" id="impMcpUrl" placeholder="https://example.org/mcp" style="margin-bottom:10px;" />
+        <button class="btn btn-primary" id="btnImpMcp">预检并写入隔离区</button>
+      `;
+      $('btnImpMcp').onclick = () => startMcpInstall($('impMcpName').value.trim(), $('impMcpUrl').value.trim());
+    } else {
+      pane.innerHTML = `
+        <label class="field-label">粘贴 Claude / Cursor / Codex 风格 mcpServers JSON（纯本地结构校验）</label>
+        <textarea class="field-textarea" id="impJson" rows="6" placeholder='{"mcpServers":{"docs":{"url":"https://example.org/mcp"}}}'></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-primary" id="btnCheckJson">校验结构并生成 TOML</button>
+        </div>
+        <pre class="code-pre" id="impJsonOut" hidden style="margin-top:10px;"></pre>
+      `;
+      $('btnCheckJson').onclick = () => {
+        const out = $('impJsonOut');
+        out.hidden = false;
+        try {
+          const obj = JSON.parse($('impJson').value.trim());
+          const entries = Object.entries(obj.mcpServers || {});
+          if (entries.length !== 1) throw new Error('一次仅支持校验单个 mcpServers 条目');
+          const [k, v] = entries[0];
+          const url = v.url || v.serverUrl;
+          const warn = /token|key|secret|bearer/i.test(JSON.stringify(v)) ? '⚠️ 检测到疑似凭据字段，请改用环境变量或凭据引用，切勿明文保存。\n\n' : '✅ 结构校验通过，未检出明文凭据。\n\n';
+          const toml = url
+            ? `[mcp_servers.${k}]\nurl = ${JSON.stringify(url)}`
+            : `[mcp_servers.${k}]\ncommand = ${JSON.stringify(v.command || '')}\nargs = ${JSON.stringify(v.args || [])}`;
+          out.textContent = warn + toml;
+        } catch (e) {
+          out.textContent = '校验未通过：' + (e.message || '请检查 JSON 格式');
+        }
+      };
+    }
+  };
+  document.querySelectorAll('#impTabs .cat-chip').forEach(b => b.onclick = () => renderPane(b.dataset.im));
+  renderPane('gh');
+}
+
+// ---------- 按需 AI 选型弹窗（日常 0 Token） ----------
+function openAiPickModal() {
+  const installedNames = INVENTORY.filter(x => x.active).map(x => x.name).slice(0, 15).join('、') || '暂无';
+  openModal('✨ AI 帮我选法律工具（按需触发 · 日常 0 Token）', `
+    <p style="margin:0;color:var(--text-secondary);font-size:12.8px;">描述你当前要处理的法律实务任务，自动生成去重后的精准选型提示词，可一键发往当前对话或复制使用。</p>
+    <div class="chips-row">
+      <button class="cat-chip ai-q">我需要审查一份技术开发合同并输出 Word 红线批注</button>
+      <button class="cat-chip ai-q">我要整理 200 页扫描卷宗 PDF 并起草民事起诉状</button>
+      <button class="cat-chip ai-q">我写民法典论文需要查法条原文并管理 Zotero 引注</button>
+    </div>
+    <label class="field-label" style="margin-top:4px;">你的任务需求（请勿填写当事人隐私或涉密案情）</label>
+    <textarea class="field-textarea" id="aiNeedInput" rows="3" placeholder="例如：帮我挑一套纯本地、免 API Key 的合同审查和法条核验组合..."></textarea>
+    <div style="font-size:11.5px;color:var(--text-muted);">已自动附带本机已装清单（${INVENTORY.filter(x => x.active).length} 项）以避免重复推荐。</div>
+  `, [
+    { text: '取消', fn: closeModal },
+    { text: '复制选型提示词', fn: () => sendAiPick(false) },
+    { text: '发送到当前对话', primary: true, fn: () => sendAiPick(true) }
+  ]);
+  document.querySelectorAll('.ai-q').forEach(b => {
+    b.onclick = () => { $('aiNeedInput').value = b.textContent; };
+  });
+
+  async function sendAiPick(sendToHost) {
+    const need = $('aiNeedInput').value.trim();
+    if (!need) return showToast('请先输入你的任务需求');
+    const prompt = `请根据我在 LexForge 中文法律插件市场中的需求，帮我推荐最合适的开源技能与 MCP 组合（优先免费、纯本地、防幻觉，并避免重复推荐我已安装的工具）：\n- 当前任务：${need}\n- 我已安装的工具：${installedNames}\n- 请给出推荐理由、各自定位与先后使用顺序。`;
+    if (sendToHost && hostConnected) {
+      try {
+        await hostCall('ui/message', { role: 'user', content: [{ type: 'text', text: prompt }] });
+        closeModal();
+        showToast('已发送至当前对话');
+        return;
+      } catch {}
+    }
+    copyText(prompt, '已复制 AI 选型提示词，可直接粘贴到对话中');
+    closeModal();
+  }
+}
+
+function editNote(x) {
+  const cur = (state.prefs.notes || {})[x.id] || '';
+  openModal(`编辑本地备注：${x.name}`, `
+    <label class="field-label">个人备注（仅保存在本机偏好，不上传）</label>
+    <input class="field-input" id="noteInput" maxlength="200" value="${esc(cur)}" placeholder="例如：审买卖合同主力工具" />
+  `, [
+    { text: '取消', fn: closeModal },
+    {
+      text: '保存备注',
+      primary: true,
+      fn: () => {
+        state.prefs.notes = Object.assign({}, state.prefs.notes, { [x.id]: $('noteInput').value.trim() });
+        savePrefs({ notes: state.prefs.notes });
+        closeModal();
+        renderInstalled();
+        showToast('已保存本地备注');
+      }
+    }
+  ]);
+}
+
+// ---------- 弹窗与通用工具 ----------
+function openModal(title, html, buttons = []) {
+  $('modalTitle').textContent = title;
+  $('modalBody').innerHTML = html;
+  const foot = $('modalFoot');
+  foot.innerHTML = '';
+  for (const cfg of buttons) {
+    const b = document.createElement('button');
+    b.className = 'btn' + (cfg.primary ? ' btn-primary' : '');
+    b.textContent = cfg.text;
+    if (cfg.id) b.id = cfg.id;
+    if (cfg.disabled) b.disabled = true;
+    b.onclick = cfg.fn;
+    foot.appendChild(b);
+  }
+  if (!$('appModal').open) $('appModal').showModal();
+}
+function closeModal() { if ($('appModal').open) $('appModal').close(); }
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  $('discoverBar').hidden = v !== 'discover';
+  $('onlineBar').hidden = v !== 'online';
+  $('installedBar').hidden = v !== 'installed';
+  $('viewDiscover').hidden = v !== 'discover';
+  $('viewBundles').hidden = v !== 'bundles';
+  $('viewInstalled').hidden = v !== 'installed';
+  $('viewOnline').hidden = v !== 'online';
+  renderAll();
+}
+
+async function refreshInventory() {
+  if (!hostConnected) { renderAll(); return; }
+  try {
+    const res = await callServer('inventory');
+    if (Array.isArray(res.items)) INVENTORY = res.items;
+    if (res.runtimes) RUNTIMES = res.runtimes;
+    renderAll();
+    showToast(`已刷新本机清单（共 ${INVENTORY.length} 项）`);
+  } catch (e) {
+    showToast(e.message || '刷新失败');
+  }
+}
+
+function renderAll() {
+  $('cntBundles').textContent = BUNDLES.length;
+  $('cntInstalled').textContent = INVENTORY.filter(x => x.active).length;
+  if (state.view === 'discover') renderDiscover();
+  else if (state.view === 'bundles') renderBundles();
+  else if (state.view === 'installed') renderInstalled();
+  else if (state.view === 'online') { renderOnlineToolbar(); renderOnlineResults(); }
+}
+
+// ---------- 事件绑定 ----------
+$('brandLogo').src = BOOT.icon;
+$('verPill').textContent = `v${(BOOT.catalog.version || '0.6.0').replace(/-beta\.\d+/, '')} 测试版`;
+$('hostBadge').textContent = `${HOST} · 日常 0 Token · 39 项精选`;
+
+document.querySelectorAll('.nav-tab').forEach(b => b.onclick = () => switchView(b.dataset.view));
+$('searchInput').oninput = (e) => {
+  state.query = e.target.value;
+  $('searchClear').hidden = !state.query;
+  renderDiscover();
+};
+$('searchClear').onclick = () => {
+  $('searchInput').value = '';
+  state.query = '';
+  $('searchClear').hidden = true;
+  renderDiscover();
+};
+$('typeFilter').onchange = (e) => { state.type = e.target.value; renderDiscover(); };
+$('attrFilter').onchange = (e) => { state.attr = e.target.value; renderDiscover(); };
+$('sortFilter').onchange = (e) => { state.sort = e.target.value; renderDiscover(); };
+$('btnJumpOnline').onclick = () => jumpToOnline(state.query.trim());
+
+$('btnOnlineGo').onclick = triggerOnlineSearch;
+$('onlineInput').onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) triggerOnlineSearch(); };
+
+$('btnAiPick').onclick = openAiPickModal;
+$('btnImport').onclick = openImportModal;
+$('btnRefresh').onclick = refreshInventory;
+$('btnPrivacy').onclick = () => {
+  state.prefs.privacy = !state.prefs.privacy;
+  $('btnPrivacy').classList.toggle('active', state.prefs.privacy);
+  savePrefs({ privacy: state.prefs.privacy });
+  showToast(state.prefs.privacy ? '已开启保密模式：联网搜索前将先确认关键词' : '已关闭保密确认弹窗');
+};
+$('btnTheme').onclick = () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next, true);
+};
+$('btnLegalNav').onclick = (e) => {
+  e.stopPropagation();
+  const p = $('legalNavPop');
+  p.hidden = !p.hidden;
+  $('btnLegalNav').setAttribute('aria-expanded', String(!p.hidden));
+};
+document.querySelectorAll('#legalNavPop [data-link]').forEach(b => {
+  b.onclick = () => { $('legalNavPop').hidden = true; openExternal(b.dataset.link); };
+});
+document.addEventListener('click', (e) => {
+  if (!$('legalNavPop').hidden && !e.target.closest('#legalNavPop') && !e.target.closest('#btnLegalNav')) {
+    $('legalNavPop').hidden = true;
+  }
+});
+
+$('drClose').onclick = closeDrawer;
+$('drawerBackdrop').onclick = (e) => { if (e.target === $('drawerBackdrop')) closeDrawer(); };
+document.querySelectorAll('.drawer-tab').forEach(b => {
+  b.onclick = () => { state.drawerTab = b.dataset.dtab; renderDrawerBody(); };
+});
+$('modalClose').onclick = closeModal;
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDrawer(); closeModal(); } });
+
+applyTheme('auto', false);
+renderAll();
+initBridge();
+</script>
+</body>
+</html>

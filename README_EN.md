@@ -1,36 +1,77 @@
-# LexForge · Chinese Legal Plugin Market
+![LexForge · Legal Plugin Market](docs/cover-en.png)
 
-Browse six website shortcuts separately from installable MCP and Skill entries. Combined search sends the same query to SkillHub, SkillsMP and Skills.sh after confirmation. Service fees, authentication and third-party code require independent review.
+**[Download v0.4.0 preview](https://github.com/gxz2462519051/LexForge-market/releases/tag/v0.4.0)**　·　[Install](#install)　·　[26 tools](docs/catalog.md)　·　[Gallery](#gallery)　·　[简体中文](README.md)
 
-The interface checks common sensitive text patterns by default. It cannot inspect attachments, enforce host policies or replace professional review. Use redacted examples only.
+## Find the right tool for a contract
 
-Expand the legal resources menu for external websites. Filter by task and source, then expand more filters for type, integration, authorization and environment.
+Choose **合同与风控** and **本地精选**. A review skill helps compare obligations, a template library supplies sample clauses, and a company lookup service checks counterparties. Check the source, permissions and costs before installing.
+
+![Filter the local catalog by legal task](docs/feature.png)
+
+The [catalog](docs/catalog.md) contains 14 skills and 12 MCP entries. Typing filters the built-in catalog. Confirming a combined online search sends the same query to Tencent SkillHub, SkillsMP and Skills.sh. Six website shortcuts open independently. Some databases require a separate subscription.
+
+## Install
+
+Download the [Windows preview](https://github.com/gxz2462519051/LexForge-market/releases/tag/v0.4.0), extract it and open PowerShell 7 in the project directory. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. Choose one target below, then restart the host. Codex requires MCP Apps and a CLI with plugin support.
+
+| Host | Command |
+|---|---|
+| Codex | `./install.ps1 Codex` |
+| Antigravity | `./install.ps1 Antigravity` |
+
+Back up before upgrading. Run `./uninstall.ps1` with the same target using the previous package. User data is retained locally. Never share backups.
+
+## Gallery
+
+Screenshots use simulated hosts and public or fictional examples.
+
+<details>
+<summary>Compare host layouts</summary>
 
 | Codex | Antigravity |
 |:--:|:--:|
 | ![Codex](docs/codex.png) | ![Antigravity](docs/antigravity.png) |
 
-![Legal resources](docs/resources.png)
+</details>
 
-![LexForge Overview](docs/preview.png)
+<details>
+<summary>Website links and MCP entries</summary>
 
-*Both interfaces in simulated hosts with public catalog entries or fictional examples. Click an image to enlarge.*
+| Resources | MCP entries |
+|:--:|:--:|
+| ![Resources](docs/resources.png) | ![MCP entries](docs/sources.png) |
 
-| **Filter by task** | **Browse MCP entries** |
-|:--|:--|
-| ![Filter by task](docs/filter.png) | ![Browse MCP entries](docs/sources.png) |
+</details>
 
-| **Review online destinations** | **Check sensitive queries** |
-|:--|:--|
-| ![Review online destinations](docs/confirm.png) | ![Check sensitive queries](docs/privacy.png) |
+<details>
+<summary>Search by keyword</summary>
 
-Search MCP servers and Agent Skills in Chinese. Review third-party code before installing. Online queries go to the selected provider. Dual installs can modify both hosts.
+![Search](docs/filter.png)
 
-Windows preview. Install uv and PowerShell 7. For Codex, install a CLI with plugin support. Run `uv python install 3.12`, then `./install.ps1 Codex` or `./install.ps1 Antigravity` from the repository root. Restart the host. 
+</details>
 
-Run `./uninstall.ps1` with the same target to disable and archive the installation. Local user data is retained. Never share configuration files or backups. See [README](README.md) for dependency credits. MIT applies to original code.
+<details>
+<summary>Confirm searches and check sensitive queries</summary>
 
+| Destinations | Privacy check |
+|:--:|:--:|
+| ![Destinations](docs/confirm.png) | ![Privacy check](docs/privacy.png) |
 
-Filter curated tools by task and source. The four GitHub references are external links only.
+</details>
 
-![New feature](docs/feature.png)
+<details>
+<summary>Desktop view</summary>
+
+![LexForge](docs/preview.png)
+
+</details>
+
+## Privacy and limitations
+
+Third-party tools may download code or send data externally. Dual installs may change both hosts. Use redacted examples. Pattern checks can miss sensitive information and do not cover attachments or later host actions. See [security](SECURITY.md) and [dependencies](README.md#第三方组件).
+
+[MIT](LICENSE) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+---
+
+Companion project　[LexForge · Legal Workbench](https://github.com/gxz2462519051/LexForge-sidebar)　Use Chinese legal templates in the sidebar.

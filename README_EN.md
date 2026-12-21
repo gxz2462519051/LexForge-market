@@ -2,6 +2,8 @@
 
 **[Download v0.4.0 preview](https://github.com/gxz2462519051/LexForge-market/releases/tag/v0.4.0)**　·　[Install](#install)　·　[26 tools](docs/catalog.md)　·　[Gallery](#gallery)　·　[简体中文](README.md)
 
+Open the market in a wide workspace in Codex or Antigravity to compare tools side by side, check access requirements and manage installed plugins.
+
 ## Find the right tool for a contract
 
 Choose **合同与风控** and **本地精选**. A review skill helps compare obligations, a template library supplies sample clauses, and a company lookup service checks counterparties. Check the source, permissions and costs before installing.
@@ -26,11 +28,16 @@ Back up before upgrading. Run `./uninstall.ps1` with the same target using the p
 Screenshots use simulated hosts and public or fictional examples.
 
 <details>
-<summary>Compare host layouts</summary>
+<summary>Codex · Contract review and risk</summary>
 
-| Codex | Antigravity |
-|:--:|:--:|
-| ![Codex](docs/codex.png) | ![Antigravity](docs/antigravity.png) |
+![Codex · Contract review and risk](docs/codex.png)
+
+</details>
+
+<details>
+<summary>Antigravity · Legislation and case law</summary>
+
+![Antigravity · Legislation and case law](docs/antigravity.png)
 
 </details>
 
@@ -74,4 +81,4 @@ Third-party tools may download code or send data externally. Dual installs may c
 
 ---
 
-Companion project　[LexForge · Legal Workbench](https://github.com/gxz2462519051/LexForge-sidebar)　Use Chinese legal templates in the sidebar.
+Companion project　[LexForge · Legal Workbench](https://github.com/gxz2462519051/LexForge-sidebar)　Draft and review documents with Chinese legal templates.

@@ -2,6 +2,8 @@
 
 **[下载 v0.4.0 预览版](https://github.com/gxz2462519051/LexForge-market/releases/tag/v0.4.0)**　·　[安装指南](#安装)　·　[26 项技能与 MCP 服务](docs/catalog.md)　·　[界面预览](#界面预览)　·　[English](README_EN.md)
 
+在 Codex 或 Antigravity 的宽屏工作区打开市场，按任务筛选工具，并排比较来源和授权要求，再管理已安装的插件。
+
 ## 想审合同，先找对工具
 
 搜「合同」可能找到审查技能、范本库和主体核验服务。先想清楚缺的是哪一步，就能少装几个用不上的插件。
@@ -38,11 +40,16 @@
 以下截图使用模拟宿主和公开或虚构示例。展开查看对应操作。
 
 <details>
-<summary>对比 Codex 与 Antigravity 侧栏</summary>
+<summary>Codex · 并排比较合同与风控工具</summary>
 
-| Codex | Antigravity |
-|:--:|:--:|
-| ![Codex](docs/codex.png) | ![Antigravity](docs/antigravity.png) |
+![Codex · 并排比较合同与风控工具](docs/codex.png)
+
+</details>
+
+<details>
+<summary>Antigravity · 浏览法规与案例工具</summary>
+
+![Antigravity · 浏览法规与案例工具](docs/antigravity.png)
 
 </details>
 
@@ -103,4 +110,4 @@ Antigravity 安装时从 npm 下载并校验 [MCP Apps SDK 2.2.0](https://www.np
 
 ---
 
-配套项目　[LexForge · 法律工作台](https://github.com/gxz2462519051/LexForge-sidebar)　在对话侧栏使用中文法律模板。
+配套项目　[LexForge · 法律工作台](https://github.com/gxz2462519051/LexForge-sidebar)　使用中文法律模板起草和审查文书。
